@@ -11,7 +11,7 @@ The latest U-Boot firmware ([Installation Guide](http://www.utilite-computer.com
 You need of cause a boot media on which you put the Ubuntu 14.04. If you update the U-Boot firmware and environment, this could be any USB storage device, otherwise you need a uSD Card (minimum capacity 4GB, I recommend class 10 or better).   
 # Building the Ubuntu 14.04 environment (userland)
 ## Step 1: Download and unpack the userland
-Having the build environment in place, you can build the Ubuntu Userland issuing the following commands (as root). 
+Having the environment in place, you can build the Ubuntu userland issuing the following commands (as root). 
 
     mkdir ./rootfs
     debootstrap --foreign --include=vim,dialog,apt --variant=minbase --arch=armhf trusty rootfs http://ports.ubuntu.com/
