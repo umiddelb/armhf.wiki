@@ -101,70 +101,78 @@ Exit the chroot shell:
  
 Here you are, the Ubuntu userland should be fine now! The userland should work on other ARMv7 platforms as well (I use this one for the CuBox-i).
 You may enter it again via chroot, as often as you need to (e.g. install the kernel image), but don’t forget the fakemounts before entering. 
+
 # Installing the Linux kernel image and kernel modules
 You may choose between different options:
-
-* Custom Linux kernel provided by utilite and freescale (3.0.35-cm-fx6) (http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Installation_and_Update), either as package (http://utilite-computer.com/download/utilite/kernel/linux-image-imx6_3.0.35-cm-fx6-6.1_all.deb), or as custom build from the source (http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel)
-* Development custom Linux Kernel provided by utilite (3.10.17) either as package or as custom build from the source (http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863)
-* Up to date standard Linux  kernel (3.16), only available as a build from the source
+* Custom Linux kernel provided by utilite and freescale (3.0.35-cm-fx6) ([Link](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Installation_and_Update)), either as package ([Link](http://utilite-computer.com/download/utilite/kernel/linux-image-imx6_3.0.35-cm-fx6-6.1_all.deb)), or as custom build from the source ([Link](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel))
+* Development custom Linux Kernel provided by utilite (3.10.17) either as package or as custom build from the source ([Link](http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863))
+* Up to date standard Linux kernel (3.16), only available as a build from the source
   
-Installation via packages
+## Installation via packages
 Utilite provides packages/archives and scripts for installing the linux kernel image and the kernel modules. You may install it inside the chroot environment.
 
 The kernel image resides in the /boot directory, the modules inside /lib/modules/<kernel-version> .
 
-Installation from source
+## Installation from source
 Building the linux kernel from the source, differs from version to version and requires a working compiler toolchain. 
 
-3.0.35-cm-fx6 (http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel)
+* 3.0.35-cm-fx6 ([Link](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel))
 The default kernel configuration will yield a running kernel, so this is a good starting point for further experiments.
 
-3.10.17 (http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863)
+* 3.10.17 ([Link](http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863))
 I haven’t tried this version so far; the default configuration needs to be modified to get a running kernel.
 
-3.16 (http://www.kernel.org)
-Building the latest standard Linux kernel from source requires some rework of some files for certain reasons. This kernel doesn’t support all of the utilite’s HW devices. At this time, SATA, USB, uSD, eth0(fec), eth1(igb)and serial is supported, WLAN still doesn’t work . I haven’t tried video and audio so far, but it’s very likely that these devices will not work. 
+* 3.16 ([Link](http://www.kernel.org))
+Building the latest standard Linux kernel from source requires some rework of some files for certain reasons. This kernel doesn’t support all of the utilite’s HW devices. At this time, SATA, USB, uSD, eth0(fec), eth1(igb) and serial is supported, WLAN still doesn’t work. I haven’t tried video and audio so far, but it’s very likely that these devices will not work. 
 
-I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kernel hacking when your utilite has successfully booted Ubuntu 14.04. You may try one of the kernels I’ve built. 
-Preparing your boot media
-Create a tar.bz2 archive from your Ubuntu installation 
+I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kernel hacking when your utilite has successfully booted Ubuntu 14.04. You may try one of the kernels I’ve built.
+ 
+# Preparing your boot media
+## Create a tar.bz2 archive from your Ubuntu installation 
 
-cd ./rootfs ↵
-tar --numeric-owner –cpjf …/trusty.tar.bz2 * ↵
+    cd ./rootfs
+    tar --numeric-owner –cpjf …/trusty.tar.bz2 *
 
-Copy the archive to a system from which you can prepare the uSD / USB media
+## Copy the archive to a system from which you can prepare the uSD / USB media
 If you have an utilite with internal SSD, you can compose the Ubuntu installation on the SSD and prepare the uSD on the same device. In the other case, I recommend to use another Linux System (i386, x64 or ARM doesn’t matter) on which you prepare the uSD card. If you have updated the U-Boot firmware und environment, you my use an USB storage device instead of uSD. 
-Partition the boot media
+
+## Partition the boot media
 Older versions of the U-Boot firmware require a vfat partition to load the kernel image from. So you tend to have small vfat partition holding the kernel images only and a large ext4 partition for the rest. On the ARM platform, the first partition usually starts at sector 2048, reserving enough space if you want to put the U-Boot firmware on the uSD afterwards. On the PC platform, you may check this, when you create the partitioning scheme.
 
-echo -e "n\np\n1\n\n+100M\na\n1\nt\nc\nn\np\n2\n\n\nw\neof\n" | fdisk <bootmedia> ↵
+    echo -e "n\np\n1\n\n+100M\na\n1\nt\nc\nn\np\n2\n\n\nw\neof\n" | fdisk <bootmedia>
 
 If you have updated the U-Boot firmware und environment, you don’t need have two separate partitions anymore. Just create one large ext4 partition. 
-Create the file systems
+
+## Create the file systems
 Flash memory based storage devices will have a longer lifetime if you reduce the amount of sustaining write requests. For this reason, it’s recommended to create the ext4 filesystem without the transaction log journal:
 
-mkfs.vfat -n boot <bootmedia>1 ↵
-mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=1024 -b 4096 -L rootfs <bootmedia>2 ↵
-Mount the filesystems in the correct order
-mount /dev/<bootmedia>2 /mnt ↵
-mkdir /mnt/boot ↵
-mount /dev/<bootmedia>1 /mnt/boot ↵
-Extract the archive on the boot media
-tar --numeric-owner –xpjf …/trusty.tar.bz2 –C /mnt ↵
-sync ↵
+    mkfs.vfat -n boot <bootmedia>1
+    mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=1024 -b 4096 -L rootfs <bootmedia>2
+
+## Mount the filesystems in the correct order
+
+    mount /dev/<bootmedia>2 /mnt
+    mkdir /mnt/boot
+    mount /dev/<bootmedia>1 /mnt/boot
+
+## Extract the archive on the boot media
+
+    tar --numeric-owner –xpjf …/trusty.tar.bz2 –C /mnt
+    sync
 
 You may consider to copy the archive file itself to the boot media, if there is enough space. This will simplify the installation on the SSD, when you have booted successfully from the uSD. 
-Choose the default kernel image to be loaded by default
-The U-Boot firmware on the utilte tries to load by default a file called uImage-cm-fx6 from the root of the first partition (first uSD, then SSD). If there is no such file, the firmware will change into interactive mode on the serial line waiting for additional commands. You may change this behaviour modifying the U-boot Environment variable kernel.
-Just copy your preferred kernel image file to /boot/uImage-cm-fx6.
+
+## Choose the default kernel image to be loaded by default
+The U-Boot firmware on the utilite tries to load by default a file called `uImage-cm-fx6` from the root of the first partition (first uSD, then SSD). If there is no such file, the firmware will change into interactive mode on the serial line waiting for further commands. You may change this behaviour modifying the U-boot Environment variable `kernel`. Just copy your preferred kernel image file to `/boot/uImage-cm-fx6`.
 Unmount the filesystems and remove the boot media
-sync ↵
-umount /dev/<bootmedia>1 /mnt/boot ↵
-umount /dev/<bootmedia>2 /mnt ↵
+
+    sync
+    umount /dev/<bootmedia>1 /mnt/boot
+    umount /dev/<bootmedia>2 /mnt
 
 Now it should be safe to remove the boot media.
 
-Boot the utilite from uSD
+# Boot the utilite from uSD
 If everything runs fine, you may want to install the archive in the internal SSD as well.
 
 Have fun. Please send any remarks, comments and improvements to uli@middelberg.de
@@ -174,5 +182,3 @@ Have fun. Please send any remarks, comments and improvements to uli@middelberg.d
 
 
  
-
-
