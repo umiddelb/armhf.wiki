@@ -9,7 +9,7 @@ This How-To assumes, that you are not cross compiling. So you need a viable Linu
 The latest U-Boot firmware ([Installation Guide](http://www.utilite-computer.com/wiki/index.php/U-Boot_Update)) offers some advantages, like booting from USB. If you don’t have an internal SSD, you will love the opportunity to boot from a different device then uSD. When you update the firmware, you should consider to update the U-Boot environment as well ([Forum Post](http://www.utilite-computer.com/forum/viewtopic.php?p=7696&sid=149c42efe44f08f45f21034196aa7dda#p7696)). You should get familiar with the basic U-Boot commands, in order to boot a different kernel or from a different device.  
 ## Have a boot media
 You need of cause a boot media on which you put the Ubuntu 14.04. If you update the U-Boot firmware and environment, this could be any USB storage device, otherwise you need a uSD Card (minimum capacity 4GB, I recommend class 10 or better).   
-# Building the Ubuntu 14.04 Environment (userland)
+# Building the Ubuntu 14.04 environment (userland)
 ## Step 1: Download and unpack the userland
 Having the build environment in place, you can build the Ubuntu Userland issuing the following commands (as root). 
 
@@ -60,7 +60,7 @@ You will need to set the mac address of the `igb` interface (`eth1`), if you pla
     dd if=/sys/bus/i2c/devices/0-0050/eeprom bs=1 count=6 skip=4 2>/dev/null | od -A "n" -t x1
 
 
-Essential is the modification/creation of  /etc/init/ttymxc3.conf otherwise you won’t have a login shell on the serial console:
+Essential is the modification/creation of `/etc/init/ttymxc3.conf` otherwise you won’t have a login shell on the serial console:
 
     # ttymxc3 - getty
     #
@@ -86,30 +86,27 @@ Before you start to install additional Ubuntu packages, you need to mock the `/s
     dpkg-divert --local --rename --add /sbin/initctl
     ln -s /bin/true /sbin/initctl
 
-
 Now, you may install additional packages (whatever you consider as essential):
 
-apt-get install aptitude make gcc bc lzop ssh man sudo ntp ntpdate usbutils pciutils less lsof most sysfsutils u-boot-tools linux-firmware linux-firmware-nonfree ↵
-
+    apt-get install aptitude make gcc bc lzop ssh man sudo ntp ntpdate usbutils pciutils less lsof most sysfsutils u-boot-tools linux-firmware linux-firmware-nonfree
 
 Remove the  mock:
 
-rm /sbin/initctl ↵
-dpkg-divert --local --rename --remove /sbin/initctl↵
-
+    rm /sbin/initctl
+    dpkg-divert --local --rename --remove /sbin/initctl
 
 Exit the chroot shell:
 
-exit 
+    exit 
  
-
 Here you are, the Ubuntu userland should be fine now! The userland should work on other ARMv7 platforms as well (I use this one for the CuBox-i).
 You may enter it again via chroot, as often as you need to (e.g. install the kernel image), but don’t forget the fakemounts before entering. 
-Installing the Linux kernel image and kernel modules
+# Installing the Linux kernel image and kernel modules
 You may choose between different options:
-•	Custom Linux kernel provided by utilite and freescale (3.0.35-cm-fx6) (http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Installation_and_Update), either as package (http://utilite-computer.com/download/utilite/kernel/linux-image-imx6_3.0.35-cm-fx6-6.1_all.deb), or as custom build from the source (http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel)
-•	Development custom Linux Kernel provided by utilite (3.10.17) either as package or as custom build from the source (http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863)
-•	Up to date standard Linux  kernel (3.16), only available as a build from the source
+
+* Custom Linux kernel provided by utilite and freescale (3.0.35-cm-fx6) (http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Installation_and_Update), either as package (http://utilite-computer.com/download/utilite/kernel/linux-image-imx6_3.0.35-cm-fx6-6.1_all.deb), or as custom build from the source (http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel)
+* Development custom Linux Kernel provided by utilite (3.10.17) either as package or as custom build from the source (http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863)
+* Up to date standard Linux  kernel (3.16), only available as a build from the source
   
 Installation via packages
 Utilite provides packages/archives and scripts for installing the linux kernel image and the kernel modules. You may install it inside the chroot environment.
