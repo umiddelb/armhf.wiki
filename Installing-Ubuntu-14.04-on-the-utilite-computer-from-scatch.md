@@ -163,7 +163,7 @@ Flash memory based storage devices will have a longer lifetime if you reduce the
 You may consider to copy the archive file itself to the boot media, if there is enough space. This will simplify the installation on the SSD, when you have booted successfully from the uSD. 
 
 ## Choose the default kernel image to be loaded by default
-The U-Boot firmware on the utilite tries to load by default a file called `uImage-cm-fx6` from the root of the first partition (first uSD, then SSD). If there is no such file, the firmware will change into interactive mode on the serial line waiting for further commands. You may change this behaviour modifying the U-boot Environment variable `kernel`. Just copy your preferred kernel image file to `/boot/uImage-cm-fx6`.
+Just copy your preferred kernel image file to `/boot/uImage-cm-fx6`. The U-Boot firmware on the utilite tries to load by default a file called `uImage-cm-fx6` from the root of the first partition (first uSD, then SSD). If there is no such file, the firmware will change into interactive mode on the serial line waiting for further commands. You may change this behaviour modifying the U-boot Environment variable `kernel`. 
 ## Unmount the filesystems and remove the boot media
 
     sync
