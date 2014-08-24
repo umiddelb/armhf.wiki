@@ -16,7 +16,7 @@ Having the build environment in place, you can build the Ubuntu Userland issuing
     mkdir ./rootfs
     debootstrap --foreign --include=vim,dialog,apt --variant=minbase --arch=armhf trusty rootfs http://ports.ubuntu.com/
 
-This will take some time, debootstrap will download an install the packages required for the minimal Ubuntu installation inside the target directory (./rootfs).  If you prefer another text editor like `nano`, you may append this package to the `–include=…` command line parameter.
+This will take some time, debootstrap will download an install the packages required for the minimal Ubuntu installation inside the target directory (`./rootfs`).  If you prefer another text editor like `nano`, you may append this package to the `–include=…` command line parameter.
 
 ## Step 2:  Configure the new userland from inside
 The next step requires a `chroot` into the new Userland:
@@ -30,34 +30,34 @@ The next step requires a `chroot` into the new Userland:
 
 Now you finish the installation:
 
-/debootstrap/debootstrap --second-stage ↵
-localedef -i en_GB -c -f UTF-8 en_GB.UTF-8 ↵ 
-localedef -i de_DE -c -f UTF-8 de_DE.UTF-8 ↵
-dpkg-reconfigure locales ↵
-dpkg-reconfigure tzdata ↵
+    /debootstrap/debootstrap --second-stage
+    localedef -i en_GB -c -f UTF-8 en_GB.UTF-8
+    localedef -i de_DE -c -f UTF-8 de_DE.UTF-8
+    dpkg-reconfigure locales
+    dpkg-reconfigure tzdata
 
-Before you are able to install additional Ubuntu packages you need to modify /etc/apt/sources.list like this (you are still inside the new environment):
+Before you are able to install additional Ubuntu packages you need to modify `/etc/apt/sources.list` like this (you are still inside the new environment):
 
-deb http://ports.ubuntu.com/ trusty main restricted universe multiverse ↵
-deb http://ports.ubuntu.com/ trusty-security main restricted universe multiverse ↵
-deb http://ports.ubuntu.com/ trusty-updates main restricted universe multiverse ↵
-deb http://ports.ubuntu.com/ trusty-backports main restricted universe multiverse ↵
+    deb http://ports.ubuntu.com/ trusty main restricted universe multiverse
+    deb http://ports.ubuntu.com/ trusty-security main restricted universe multiverse
+    deb http://ports.ubuntu.com/ trusty-updates main restricted universe multiverse
+    deb http://ports.ubuntu.com/ trusty-backports main restricted universe multiverse
 
-You may want to add some entries to the /etc/fstab (boot partition, swap space), but this could also be done, when you have booted into the new environment.
+You may want to add some entries to the `/etc/fstab` (boot partition, swap space), but this could also be done, when you have booted into the new environment.
 
-You may also want to modify /etc/network/interfaces in order to have the network interfaces  up and running, a sample configuration is here:
+You may also want to modify `/etc/network/interfaces` in order to have the network interfaces up and running, a sample configuration is here:
 
-# interfaces(5) file used by ifup(8) and ifdown(8)
-auto lo eth0 
-iface lo inet loopback
-iface eth0 inet dhcp
-iface eth1 inet dhcp
-#hwaddress ether 00:01:c0:13:fb:ef
-iface mlan0 inet dhcp
+    # interfaces(5) file used by ifup(8) and ifdown(8)
+    auto lo eth0 
+    iface lo inet loopback
+    iface eth0 inet dhcp
+    iface eth1 inet dhcp
+    #hwaddress ether 00:01:c0:13:fb:ef
+    iface mlan0 inet dhcp
 
-You will need to set the mac address of the igb interface (eth1), if you plan to boot a standard Linux kernel built from source. The following command will give you the mac address of your utilite:
+You will need to set the mac address of the `igb` interface (`eth1`), if you plan to boot a standard Linux kernel built from source. The following command will give you the mac address of your `igb` interface:
 
-dd if=/sys/bus/i2c/devices/0-0050/eeprom bs=1 count=6 skip=4 2>/dev/null | od -A "n" -t x1 ↵
+    dd if=/sys/bus/i2c/devices/0-0050/eeprom bs=1 count=6 skip=4 2>/dev/null | od -A "n" -t x1
 
 
 Essential is the modification/creation of  /etc/init/ttymxc3.conf otherwise you won’t have a login shell on the serial console:
