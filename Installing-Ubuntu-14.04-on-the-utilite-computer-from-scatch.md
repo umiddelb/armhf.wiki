@@ -35,6 +35,8 @@ Now you finish the installation:
     localedef -i de_DE -c -f UTF-8 de_DE.UTF-8
     dpkg-reconfigure locales
     dpkg-reconfigure tzdata
+    echo utilite > /etc/hostname
+    echo "127.0.0.1       localhost" >> /etc/hosts
 
 Before you are able to install additional Ubuntu packages you need to modify `/etc/apt/sources.list` like this (you are still inside the new environment):
 
