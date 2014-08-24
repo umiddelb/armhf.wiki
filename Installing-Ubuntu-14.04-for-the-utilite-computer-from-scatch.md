@@ -177,6 +177,10 @@ If everything runs fine, you may want to install the archive to the internal SSD
 
 Have fun. Please send any remarks, comments and improvements to uli@middelberg.de
 
+# To be continued
+* Set up cypto
+* Set up the X Window System, window manager, etc.
+
 
 
 
