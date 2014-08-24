@@ -122,12 +122,12 @@ Building the linux kernel from the source, differs from version to version and r
 The default kernel configuration will yield a running kernel, so this is a good starting point for further experiments.
 
 * 3.10.17 ([Link](http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863))
-I haven’t tried this version so far; the default configuration needs to be modified to get a running kernel.
+This version is still under development, but the WiFi interface seems to be working now.
 
 * 3.16 ([Link](http://www.kernel.org))
 Building the latest standard Linux kernel from source requires some rework of some files for certain reasons. This kernel doesn’t support all of the utilite’s HW devices. At this time, SATA, USB, uSD, eth0(fec), eth1(igb) and serial is supported, WLAN still doesn’t work. I haven’t tried video and audio so far, but it’s very likely that these devices will not work. 
 
-I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kernel hacking when your utilite has successfully booted Ubuntu 14.04. You may try one of the kernels I’ve built.
+I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kernel hacking when your utilite has successfully booted Ubuntu 14.04. You may try one of the kernels I’ve built ([Link](http://https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0)).
  
 # Preparing your boot media
 ## Create a tar.bz2 archive from your Ubuntu installation 
