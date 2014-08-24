@@ -88,7 +88,7 @@ Before you start to install additional Ubuntu packages, you need to mock the `/s
 
 Now, you may install additional packages (whatever you consider as essential):
 
-    apt-get install aptitude make gcc bc lzop ssh man sudo ntp ntpdate usbutils pciutils less lsof most sysfsutils u-boot-tools linux-firmware linux-firmware-nonfree
+    apt-get install aptitude make gcc bc lzop ssh man sudo ntp ntpdate usbutils pciutils less lsof most sysfsutils u-boot-tools linux-firmware linux-firmware-nonfree isc-dhcp-client net-tools
 
 Remove the  mock:
 
