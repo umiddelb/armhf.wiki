@@ -137,14 +137,14 @@ I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kerne
 If you have an utilite with internal SSD, you can compose the Ubuntu installation on the SSD and prepare the uSD on the same device. In the other case, I recommend to use another Linux System (i386, x64 or ARM doesn’t matter) on which you prepare the uSD card. If you have updated the U-Boot firmware und environment, you my use an USB storage device instead of uSD. 
 
 ## Partition the boot media
-Older versions of the U-Boot firmware require a vfat partition to load the kernel image from. So you tend to have small vfat partition holding the kernel images only and a large ext4 partition for the rest. On the ARM platform, the first partition usually starts at sector 2048, reserving enough space if you want to put the U-Boot firmware on the uSD afterwards. On the PC platform, you may check this, when you create the partitioning scheme.
+Older versions of the U-Boot firmware require a `vfat` partition to load the kernel image from. So you tend to have small `vfat` partition holding the kernel images only and a large `ext4` partition for the rest. On the ARM platform, the first partition usually starts at sector 2048, reserving enough space if you want to put the U-Boot firmware on the uSD afterwards. On the PC platform, you may check this, when you create the partitioning scheme.
 
     echo -e "n\np\n1\n\n+100M\na\n1\nt\nc\nn\np\n2\n\n\nw\neof\n" | fdisk <bootmedia>
 
-If you have updated the U-Boot firmware und environment, you don’t need have two separate partitions anymore. Just create one large ext4 partition. 
+If you have updated the U-Boot firmware und environment, you don’t need have two separate partitions anymore. Just create one large `ext4` partition. 
 
 ## Create the file systems
-Flash memory based storage devices will have a longer lifetime if you reduce the amount of sustaining write requests. For this reason, it’s recommended to create the ext4 filesystem without the transaction log journal:
+Flash memory based storage devices will have a longer lifetime if you reduce the amount of sustaining write requests. For this reason, it’s recommended to create the `ext4` filesystem without the transaction log journal:
 
     mkfs.vfat -n boot <bootmedia>1
     mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=1024 -b 4096 -L rootfs <bootmedia>2
@@ -173,7 +173,7 @@ Unmount the filesystems and remove the boot media
 Now it should be safe to remove the boot media.
 
 # Boot the utilite from uSD
-If everything runs fine, you may want to install the archive in the internal SSD as well.
+If everything runs fine, you may want to install the archive to the internal SSD as well.
 
 Have fun. Please send any remarks, comments and improvements to uli@middelberg.de
 
