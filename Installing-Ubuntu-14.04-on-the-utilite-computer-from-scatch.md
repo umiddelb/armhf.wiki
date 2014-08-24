@@ -164,7 +164,7 @@ You may consider to copy the archive file itself to the boot media, if there is 
 
 ## Choose the default kernel image to be loaded by default
 The U-Boot firmware on the utilite tries to load by default a file called `uImage-cm-fx6` from the root of the first partition (first uSD, then SSD). If there is no such file, the firmware will change into interactive mode on the serial line waiting for further commands. You may change this behaviour modifying the U-boot Environment variable `kernel`. Just copy your preferred kernel image file to `/boot/uImage-cm-fx6`.
-Unmount the filesystems and remove the boot media
+## Unmount the filesystems and remove the boot media
 
     sync
     umount /dev/<bootmedia>1 /mnt/boot
