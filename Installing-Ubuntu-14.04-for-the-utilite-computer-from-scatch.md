@@ -16,19 +16,18 @@ Having the build environment in place, you can build the Ubuntu Userland issuing
     mkdir ./rootfs
     debootstrap --foreign --include=vim,dialog,apt --variant=minbase --arch=armhf trusty rootfs http://ports.ubuntu.com/
 
-This will take some time, debootstrap will download an install the packages required for the minimal Ubuntu installation inside the target directory (./rootfs).  If you prefer another text editor like nano, you may append this package to the –include=… command line parameter.
-Step 2:  Configure the new userland from inside
-The next step requires a chroot into the new Userland:
+This will take some time, debootstrap will download an install the packages required for the minimal Ubuntu installation inside the target directory (./rootfs).  If you prefer another text editor like `nano`, you may append this package to the `–include=…` command line parameter.
 
-mount -o bind /dev ./rootfs/dev ↵
-mount -o bind /dev/pts ./rootfs/dev/pts ↵
-mount -t sysfs /sys ./rootfs/sys ↵
-mount -t proc /proc ./rootfs/proc ↵
-cp /proc/mounts ./rootfs/etc/mtab ↵
-chroot ./rootfs ↵
+## Step 2:  Configure the new userland from inside
+The next step requires a `chroot` into the new Userland:
+    mount -o bind /dev ./rootfs/dev
+    mount -o bind /dev/pts ./rootfs/dev/pts
+    mount -t sysfs /sys ./rootfs/sys
+    mount -t proc /proc ./rootfs/proc
+    cp /proc/mounts ./rootfs/etc/mtab
+    chroot ./rootfs
 
 Now you finish the installation: 
-
 /debootstrap/debootstrap --second-stage ↵
 localedef -i en_GB -c -f UTF-8 en_GB.UTF-8 ↵ 
 localedef -i de_DE -c -f UTF-8 de_DE.UTF-8 ↵
