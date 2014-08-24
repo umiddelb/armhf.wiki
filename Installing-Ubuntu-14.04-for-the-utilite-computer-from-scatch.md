@@ -2,11 +2,11 @@
 This How-To describes a way to built and install Ubuntu 14.04 from scratch on the ARMv7 based (Freescale imx.6) utilite computer.
 # Before you start
 ## Get a serial connection to the utilite computer
-The utilite has two serial connectors, one at the front (`/dev/ttymxc3`) and one at the rear side (`/dev/ttymxc1`).  The one at the front (`/dev/ttymxc3`) is the default console for the firmware (U-Boot), kernel messages und the Linux environment.  I strongly recommend having a serial connection in place; otherwise you cannot interact with the firmware or see what happed when something went wrong. You need a null modem cable (and a serial to USB converter if you computers doesn't have a serial connector).  I’m using minicom (Linux) and putty (Windows) as terminal emulators when I connect to a serial console.
+The utilite has two serial connectors, one at the front (`/dev/ttymxc3`) and one at the rear side (`/dev/ttymxc1`).  The one at the front (`/dev/ttymxc3`) is the default console for the firmware (U-Boot), kernel messages und the Linux environment.  I strongly recommend having a serial connection in place; otherwise you cannot interact with the firmware or see what happed when something went wrong. You need a null modem cable (and a serial to USB converter if you computers doesn't have a serial connector).  I’m using `minicom` (Linux) and `putty` (Windows) as terminal emulators when I connect to a serial console.
 ## Have a ARMv7 build environment
 This How-To assumes, that you are not cross compiling. So you need a viable Linux environment on the ARMv7 platform for building Ubuntu 14.04 and compiling the linux kernel. This environment doesn’t need to be an utilite, you may take any other ARMv7 based device as well. I used the official Ubuntu release (12.04) from utilite on the utilite pro ([Installation Guide](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Installation_and_Update)). You will need the debootstrap package installed and a working compiler chain as well.
 ## Update the U-Boot firmware to the latest release (optional)
-The latest U-Boot firmware (http://www.utilite-computer.com/wiki/index.php/U-Boot_Update) offers some advantages, like booting form USB.  If you don’t have an internal SSD, you will love the opportunity to boot from a different device then uSD. When you update the firmware, you should consider to update the U-Boot environment as well (http://www.utilite-computer.com/forum/viewtopic.php?p=7696&sid=149c42efe44f08f45f21034196aa7dda#p7696). You should get familiar with the basic U-Boot commands, in order to boot a different kernel or from a different device.  
+The latest U-Boot firmware ([Installation Guide](http://www.utilite-computer.com/wiki/index.php/U-Boot_Update)) offers some advantages, like booting form USB. If you don’t have an internal SSD, you will love the opportunity to boot from a different device then uSD. When you update the firmware, you should consider to update the U-Boot environment as well ([Forum Post](http://www.utilite-computer.com/forum/viewtopic.php?p=7696&sid=149c42efe44f08f45f21034196aa7dda#p7696)). You should get familiar with the basic U-Boot commands, in order to boot a different kernel or from a different device.  
 Have a boot media
 You need of cause a boot media on which you put the Ubuntu 14.04. If you update the U-Boot firmware and environment, this could be any USB storage device, otherwise you need a uSD Card (minimum capacity 4GB, I recommend class 10 or better).   
 Building the Ubuntu 14.04 Environment (userland)
@@ -177,7 +177,6 @@ Have fun. Please send any remarks, comments and improvements to uli@middelberg.d
 
 
  
-
 
 
 
