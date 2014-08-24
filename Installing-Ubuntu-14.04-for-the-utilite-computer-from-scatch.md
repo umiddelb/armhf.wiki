@@ -14,8 +14,7 @@ You need of cause a boot media on which you put the Ubuntu 14.04. If you update 
 Having the build environment in place, you can build the Ubuntu Userland issuing the following commands (as root). 
 
     mkdir ./rootfs ↵
-    debootstrap --foreign --include=vim,dialog,apt --variant=minbase --arch=armhf 
-    trusty rootfs    http://ports.ubuntu.com/ ↵
+    debootstrap --foreign --include=vim,dialog,apt --variant=minbase --arch=armhf trusty rootfs    http://ports.ubuntu.com/ ↵
 
 This will take some time, debootstrap will download an install the packages required for the minimal Ubuntu installation inside the target directory (./rootfs).  If you prefer another text editor like nano, you may append this package to the –include=… command line parameter.
 Step 2:  Configure the new userland from inside
