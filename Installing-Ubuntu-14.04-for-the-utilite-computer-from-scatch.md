@@ -62,30 +62,29 @@ You will need to set the mac address of the `igb` interface (`eth1`), if you pla
 
 Essential is the modification/creation of  /etc/init/ttymxc3.conf otherwise you won’t have a login shell on the serial console:
 
-# ttymxc3 - getty
-#
-# This service maintains a getty on ttymxc3
+    # ttymxc3 - getty
+    #
+    # This service maintains a getty on ttymxc3
+    
+    description	"Get a getty on ttymxc3"
 
-description	"Get a getty on ttymxc3"
-
-start on runlevel [2345]
-stop on runlevel [016]
-
-respawn
-
-exec /sbin/getty -L 115200 ttymxc3
-#exec /sbin/getty -l /usr/bin/autologin -n 115200 ttymxc3 
+    start on runlevel [2345]
+    stop on runlevel [016]
+    
+    respawn
+    
+    exec /sbin/getty -L 115200 ttymxc3
+    #exec /sbin/getty -l /usr/bin/autologin -n 115200 ttymxc3 
 
 Now it’s time to create additional user accounts:
 
-adduser <user> ↵
-usermod -aG adm,cdrom,sudo,plugdev <user> ↵
+    adduser <user>
+    usermod -aG adm,cdrom,sudo,plugdev <user>
 
+Before you start to install additional Ubuntu packages, you need to mock the `/sbin/init` environment (due to the `chroot`).
 
-Before you start to install additional Ubuntu packages, you need to mock the /sbin/init environment (due to the chroot).
-
-dpkg-divert --local --rename --add /sbin/initctl ↵
-ln -s /bin/true /sbin/initctl ↵
+    dpkg-divert --local --rename --add /sbin/initctl
+    ln -s /bin/true /sbin/initctl
 
 
 Now, you may install additional packages (whatever you consider as essential):
@@ -178,6 +177,5 @@ Have fun. Please send any remarks, comments and improvements to uli@middelberg.d
 
 
  
-
 
 
