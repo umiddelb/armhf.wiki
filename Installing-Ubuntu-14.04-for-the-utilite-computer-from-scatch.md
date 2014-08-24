@@ -20,6 +20,7 @@ This will take some time, debootstrap will download an install the packages requ
 
 ## Step 2:  Configure the new userland from inside
 The next step requires a `chroot` into the new Userland:
+
     mount -o bind /dev ./rootfs/dev
     mount -o bind /dev/pts ./rootfs/dev/pts
     mount -t sysfs /sys ./rootfs/sys
@@ -27,7 +28,8 @@ The next step requires a `chroot` into the new Userland:
     cp /proc/mounts ./rootfs/etc/mtab
     chroot ./rootfs
 
-Now you finish the installation: 
+Now you finish the installation:
+
 /debootstrap/debootstrap --second-stage ↵
 localedef -i en_GB -c -f UTF-8 en_GB.UTF-8 ↵ 
 localedef -i de_DE -c -f UTF-8 de_DE.UTF-8 ↵
