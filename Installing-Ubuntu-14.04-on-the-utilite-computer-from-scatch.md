@@ -141,7 +141,7 @@ will give you the chance to add / remove specific configuration options (e.g. ip
     make -j 4 uImage modules                                                 
     make modules_install                  
     cp arch/arm/boot/uImage /boot/uImage-cm-fx6_3.0.35-6.1
-will compile and install the kernel. If you want to install the kernel modules to a different location, let's say `/mnt/lib/modules/...` just specify the base directory (`/mnt`) within the environment variable `INSTALL_MOD_PATH`:
+will compile and install the kernel and the kernel modules. If you want to install the kernel modules to a different location, let's say `/mnt/lib/modules/...` just specify the base directory (`/mnt`) within the environment variable `INSTALL_MOD_PATH`:
 
     INSTALL_MOD_PATH=/mnt/ make modules_install
 
