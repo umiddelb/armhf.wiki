@@ -135,7 +135,7 @@ inside the `utilite` directory.
 will create utilite tailored kernel configuration file (`.config`).
 
     make menuconfig
-will give you the chance to add / remove specific configuration options (e.g. iptables support). There is no version history, when you are changing options. If you want to revert specific changes, you may consider to use `ci` and `co` from the `rcs` package ([Link](http://oreilly.com/perl/excerpts/system-admin-with-perl/five-minute-rcs-tutorial.html)).
+will give you the chance to add / remove specific configuration options (e.g. iptables support). There is no version history, when you are changing options. If you want to revert specific changes, you may consider to use `ci` and `co` from the `rcs` package ([Link](http://oreilly.com/perl/excerpts/system-admin-with-perl/five-minute-rcs-tutorial.html)). You can pick the config, I've used to compile this kernel [here](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0).
 
     make -j 4 clean                                                          
     make -j 4 uImage modules                                                 
