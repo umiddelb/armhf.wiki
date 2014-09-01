@@ -129,9 +129,25 @@ Building the latest standard Linux kernel from source requires some rework of so
 
 I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kernel hacking when your utilite has successfully booted Ubuntu 14.04. You may try one of the kernels I’ve built ([Link](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0)).
 
-# Download a prebuild image with kernels included
-If you don't want to start at the very beginning, you may just download the image file instead of building your own one ([Link](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0)) 
+# Download a prebuilt archive with kernels included
+If you don't want to start at the very beginning, you may just download the archive (trusty.tar.bz2) file instead of building your own one ([Link](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0))
+This archive comes with the following settings:
 
+    login: utilite
+    passwd: 111111
+
+    eth0: dhcp
+    eth1: dhcp (but not actived by default)
+    mlan0: not actived by default (not working with the uImage-cm-fx6_3.16.1 kernel)
+
+    serial (ttymxc3): active
+
+You may choose between the kernels
+* uImage-cm-fx6_3.0.35-6.1
+* uImage-cm-fx6_3.10.17b1
+* uImage-cm-fx6_3.16.1
+
+After extracting the image, you need to set the kernel, you want to boot by default.
  
 # Preparing your boot media
 ## Create a tar.bz2 archive from your Ubuntu installation 
