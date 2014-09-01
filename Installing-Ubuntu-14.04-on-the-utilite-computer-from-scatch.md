@@ -147,7 +147,7 @@ You may choose between the kernels
 * uImage-cm-fx6_3.10.17b1
 * uImage-cm-fx6_3.16.1
 
-After extracting the image, you need to set the kernel, you want to boot by default.
+After extracting the image, you need to set the kernel, you want to boot by default ([Link](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#choose-the-default-kernel-image-to-be-loaded-by-default)), unless you are using a recent U-Boot firmware ().
  
 # Preparing your boot media
 ## Create a tar.bz2 archive from your Ubuntu installation 
