@@ -132,16 +132,18 @@ will download the latests source files into a directory called `utilite`. To upd
 inside the `utilite` directory.
 
     make utilite_defconfig
-will create utilite tailored kernel configuration (`.config`)
+will create utilite tailored kernel configuration file (`.config`).
 
     make menuconfig
-will give you the chance to add / remove specific configuration options (e.g. iptables support)
+will give you the chance to add / remove specific configuration options (e.g. iptables support). There is no version history, when you are changing options. If you want to revert specific changes, you may consider to use `ci` and `co` from the `rcs` package ([Link](http://oreilly.com/perl/excerpts/system-admin-with-perl/five-minute-rcs-tutorial.html)).
 
     make -j 4 clean                                                          
     make -j 4 uImage modules                                                 
     make modules_install                  
     cp arch/arm/boot/uImage /boot/uImage-cm-fx6_3.0.35-6.1
-will compile and install the kernel 
+will compile and install the kernel. If you want to install the kernel modules to a different location, let's say `/mnt/lib/modules/...` just specify the base directory (`/mnt`) within the environment variable `INSTALL_MOD_PATH`:
+
+    INSTALL_MOD_PATH=/mnt/ make modules_install
 
 ### 3.10.17 ([Link](http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863))
 This version is still under development, but the WiFi interface seems to be working now.
