@@ -126,7 +126,7 @@ The default kernel configuration will yield a running kernel, so this is a good 
 
     git clone git://gitorious.org/utilite/utilite.git
 
-will download the latests source files into a directory called `utilite`. To update the source files, just enter          
+will download the latests source files into a directory called `utilite`. To update the source files you've downloaded so time ago, just enter          
 
     git pull origin
 inside the `utilite` directory.
