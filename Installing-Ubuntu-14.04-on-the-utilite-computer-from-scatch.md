@@ -122,7 +122,26 @@ The kernel image resides in the /boot directory, the modules inside /lib/modules
 Building the linux kernel from the source, differs from version to version and requires a working compiler toolchain. 
 
 ### 3.0.35-cm-fx6 ([Link](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel))
-The default kernel configuration will yield a running kernel, so this is a good starting point for further experiments.
+The default kernel configuration will yield a running kernel, so this is a good starting point for further experiments. The following steps will help you to compile the kernel:
+
+    git clone git://gitorious.org/utilite/utilite.git
+
+will download the latests source files into a directory called `utilite`. To update the source files, just enter          
+
+    git pull origin
+inside the `utilite` directory.
+
+    make utilite_defconfig
+will create utilite tailored kernel configuration (`.config`)
+
+    make menuconfig
+will give you the chance to add / remove specific configuration options (e.g. iptables support)
+
+    make -j 4 clean                                                          
+    make -j 4 uImage modules                                                 
+    make modules_install                  
+    cp arch/arm/boot/uImage /boot/uImage-cm-fx6_3.0.35-6.1
+will compile and install the kernel 
 
 ### 3.10.17 ([Link](http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863))
 This version is still under development, but the WiFi interface seems to be working now.
