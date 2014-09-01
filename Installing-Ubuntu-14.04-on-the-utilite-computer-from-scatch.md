@@ -135,7 +135,7 @@ inside the `utilite` directory.
 will create utilite tailored kernel configuration file (`.config`).
 
     make menuconfig
-will give you the chance to add / remove specific configuration options (e.g. iptables support). There is no version history, when you are changing options. If you want to revert specific changes, you may consider to use `ci` and `co` from the `rcs` package ([Link](http://oreilly.com/perl/excerpts/system-admin-with-perl/five-minute-rcs-tutorial.html)). You can pick the config, I've used to compile this kernel [here](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0).
+will give you the chance to add / remove specific configuration options (e.g. iptables support). There is no version history, when you are changing options. If you want to revert specific changes, you may consider to use `ci` and `co` from the `rcs` package (especially `ci -l <file>`)([Link](http://oreilly.com/perl/excerpts/system-admin-with-perl/five-minute-rcs-tutorial.html)). You can pick the config I've used to compile this kernel [here](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0).
 
     make -j 4 clean                                                          
     make -j 4 uImage modules                                                 
@@ -146,7 +146,21 @@ will compile and install the kernel and the kernel modules. If you want to insta
     INSTALL_MOD_PATH=/mnt/ make modules_install
 
 ### 3.10.17 ([Link](http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863))
-This version is still under development, but the WiFi interface seems to be working now.
+This version is still under development, this is how I build the kernel:
+
+    git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel
+    git pull origin 'utilite/devel' (for updating the sources)
+    make cm_fx6_defconfig
+    make menuconfig                                                          
+    make clean                                                          
+    make -j 4 zImage modules
+    make modules_install
+    make imx6q-sbc-fx6m.dtb
+    cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /tmp/zImage-cm-fx6
+    mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta1 -d /tmp/zImage-cm-fx6 /boot/uImage-cm-fx6_3.10.17b1
+    rm -f /tmp/zImage-cm-fx6
+
+
 
 ### 3.16 ([Link](http://www.kernel.org))
 Building the latest standard Linux kernel from source requires some rework of some files for certain reasons. This kernel doesn’t support all of the utilite’s HW devices. At this time, SATA, USB, uSD, eth0(fec), eth1(igb) and serial is supported, WLAN still doesn’t work. I haven’t tried video and audio so far, but it’s very likely that these devices will not work. 
