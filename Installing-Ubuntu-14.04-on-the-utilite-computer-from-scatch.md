@@ -133,7 +133,7 @@ I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kerne
 ## Create a tar.bz2 archive from your Ubuntu installation 
 
     cd ./rootfs
-    tar –cpjf …/trusty.tar.bz2 --numeric-owner *
+    tar --numeric-owner –cpjf …/trusty.tar.bz2 *
 
 ## Copy the archive to a system from which you can prepare the uSD / USB media
 If you have an utilite with internal SSD, you can compose the Ubuntu installation on the SSD and prepare the uSD on the same device. In the other case, I recommend to use another Linux System (i386, x64 or ARM doesn’t matter) on which you prepare the uSD card. If you have updated the U-Boot firmware und environment, you my use an USB storage device instead of uSD. 
