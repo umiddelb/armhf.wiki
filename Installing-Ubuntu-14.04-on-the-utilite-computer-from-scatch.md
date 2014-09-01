@@ -152,7 +152,7 @@ This version is still under development, this is how I build the kernel:
     git pull origin 'utilite/devel' (for updating the sources)
     make cm_fx6_defconfig
     make menuconfig                                                          
-    make clean                                                          
+    make -j 4 clean                                                          
     make -j 4 zImage modules
     make modules_install
     make imx6q-sbc-fx6m.dtb
@@ -160,7 +160,7 @@ This version is still under development, this is how I build the kernel:
     mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta1 -d /tmp/zImage-cm-fx6 /boot/uImage-cm-fx6_3.10.17b1
     rm -f /tmp/zImage-cm-fx6
 
-
+You can pick the config I've used to compile this kernel [here](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0).
 
 ### 3.16 ([Link](http://www.kernel.org))
 Building the latest standard Linux kernel from source requires some rework of some files for certain reasons. This kernel doesn’t support all of the utilite’s HW devices. At this time, SATA, USB, uSD, eth0(fec), eth1(igb) and serial is supported, WLAN still doesn’t work. I haven’t tried video and audio so far, but it’s very likely that these devices will not work. 
