@@ -167,7 +167,7 @@ Building the latest standard Linux kernel from source requires some rework of so
 
 I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kernel hacking when your utilite has successfully booted Ubuntu 14.04. You may try one of the kernels I’ve built ([Link](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0)).
 
-# Download a prebuilt archive with kernels included
+### (Exhibit) Download a prebuilt archive with kernels included
 If you don't want to start at the very beginning, you may just download the archive (trusty.tar.bz2) file instead of building your own one ([Link](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0))
 This archive comes with the following settings:
 
@@ -187,7 +187,7 @@ You may choose between the kernels
 
 After extracting the image, you need to set the kernel, you want to boot by default ([Link](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#choose-the-default-kernel-image-to-be-loaded-by-default)), unless you are using a recent U-Boot firmware ([Link](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#update-the-u-boot-firmware-to-the-latest-release-optional)).
 
-# Download a minimal rootfs (userland only)
+### (Exhibit) Download a minimal rootfs (userland only)
 The [Ubuntu Core](https://wiki.ubuntu.com/Core) project offers a minimal root fs for [download](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04/release/) if you feel more comfortable with an official download source. You need to add the kernel image and the kernel modules by yourself.
 
 # Preparing your boot media
