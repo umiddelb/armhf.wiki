@@ -122,14 +122,14 @@ The kernel image resides in the /boot directory, the modules inside /lib/modules
 Building the linux kernel from the source, differs from version to version and requires a working compiler toolchain. You may want to update to the latest gcc version (4.9.2) in order to compile recent kernels:
 
     sudo apt-get install software-properties-common python-software-properties
-    add-apt-repository ppa:ubuntu-toolchain-r/test
-    apt-get update
-    apt-get install gcc-4.9
-    update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 60 --slave /usr/bin/g++ g++ /usr/bin/g++-4.8
-    update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.9 40 --slave /usr/bin/g++ g++ /usr/bin/g++-4.9
-    update-alternatives --config gcc
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+    sudo apt-get update
+    sudo apt-get install gcc-4.9
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 60 --slave /usr/bin/g++ g++ /usr/bin/g++-4.8
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.9 40 --slave /usr/bin/g++ g++ /usr/bin/g++-4.9
+    sudo update-alternatives --config gcc
 
-`update-alternatives --config gcc` will give you the choice which compiler version should be used when issuing `gcc`
+`sudo update-alternatives --config gcc` will give you the choice which compiler version should be used when issuing `gcc`
 
 ### 3.0.35-cm-fx6 ([Link](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel))
 The default kernel configuration will yield a running kernel, so this is a good starting point for further experiments. The following steps will help you to compile the kernel:
