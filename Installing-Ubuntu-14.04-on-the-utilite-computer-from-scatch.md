@@ -191,11 +191,17 @@ This archive comes with the following settings:
     serial (ttymxc3): active
 
 You may choose between the kernels
-* uImage-cm-fx6_3.0.35-6.1
-* uImage-cm-fx6_3.10.17b1
+* uImage-cm-fx6_3.0.35-6.3
+* uImage-cm-fx6_3.10.17b2 with [aufs](http://aufs.sourceforge.net/) support (default) 
 * uImage-cm-fx6_3.16.1
 
-After extracting the image, you need to set the kernel, you want to boot by default ([Link](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#choose-the-default-kernel-image-to-be-loaded-by-default)), unless you are using a recent U-Boot firmware ([Link](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#update-the-u-boot-firmware-to-the-latest-release-optional)).
+You can extract the archive like this:
+
+    sudo mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=1024 -b 4096 -L rootfs /dev/sdb1
+    sudo mount /dev/sdb1 /mnt
+    curl -L https://www.dropbox.com/sh/1ln93hvod4tki5s/AACovafORlsmXUO3fsahJpD1a/trusty.tar.bz2?dl=0 | sudo tar --numeric-owner -xpjf - -C /mnt
+
+This archive comes with docker support (version 1.4.0) included. You may find more interesting things about running docker ARMv7 devices [here](https://github.com/umiddelb/armhf/wiki/Installing---Running---Using-docker-on-armhf-(ARMv7)-devices).  
 
 ### (Exhibit) Download a minimal rootfs (userland only)
 The [Ubuntu Core](https://wiki.ubuntu.com/Core) project offers a minimal root fs for [download](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04/release/) if you feel more comfortable with an official download source. You need to add the kernel image and the kernel modules by yourself.
