@@ -201,7 +201,7 @@ You can extract the archive like this:
     sudo mount /dev/sdb1 /mnt
     curl -L https://www.dropbox.com/sh/1ln93hvod4tki5s/AACovafORlsmXUO3fsahJpD1a/trusty.tar.bz2?dl=0 | sudo tar --numeric-owner -xpjf - -C /mnt
 
-This archive comes with docker support (version 1.4.0) included. You may find more interesting things about running docker ARMv7 devices [here](https://github.com/umiddelb/armhf/wiki/Installing---Running---Using-docker-on-armhf-(ARMv7)-devices).  
+This archive comes with [docker](https://www.docker.com/) support (version 1.4.0) included. You may find more interesting things about running docker ARMv7 devices [here](https://github.com/umiddelb/armhf/wiki/Installing---Running---Using-docker-on-armhf-(ARMv7)-devices).  
 
 ### (Exhibit) Download a minimal rootfs (userland only)
 The [Ubuntu Core](https://wiki.ubuntu.com/Core) project offers a minimal root fs for [download](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04/release/) if you feel more comfortable with an official download source. You need to add the kernel image and the kernel modules by yourself.
