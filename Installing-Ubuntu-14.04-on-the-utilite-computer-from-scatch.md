@@ -1,5 +1,8 @@
 # Synopsis
 This How-To describes a way to built and install Ubuntu 14.04 from scratch on the ARMv7 based (Freescale imx.6) utilite computer.
+
+Note a completed binary archive image of Ubuntu 14.04 is referenced within this document. Thus you don't strictly have to follow all these steps yourself to operate Ubuntu 14.04 on the Utilite.
+
 # Before you start
 ## Get a serial connection to the utilite computer
 The utilite has two serial connectors, one at the front (`/dev/ttymxc3`) and one at the rear side (`/dev/ttymxc1`).  The one at the front (`/dev/ttymxc3`) is the default console for the firmware (U-Boot), kernel messages und the Linux environment.  I strongly recommend having a serial connection in place; otherwise you cannot interact with the firmware or see what happed when something went wrong. You need a null modem cable (and a serial to USB converter if you computers doesn't have a serial connector).  I’m using `minicom` (Linux) and `putty` (Windows) as terminal emulators when I connect to a serial console. You may read these links als well
