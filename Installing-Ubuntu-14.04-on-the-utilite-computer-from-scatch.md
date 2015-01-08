@@ -168,6 +168,8 @@ This version is still under development, this is how I build the kernel:
     make -j 4 clean                                                          
     make -j 4 zImage modules
     make modules_install
+    make headers_install
+    make firmware_install
     make imx6q-sbc-fx6m.dtb
     cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /tmp/zImage-cm-fx6
     mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta1 -d /tmp/zImage-cm-fx6 /boot/uImage-cm-fx6_3.10.17b1
