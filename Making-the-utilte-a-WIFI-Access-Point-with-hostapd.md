@@ -78,6 +78,7 @@ If you want to let the utilite operate as a WIFI Access Point you need to bridge
       dns-nameservers 10.0.0.253
       bridge-ports eth0 mlan0
 
+The `pre-up` command is necessary due to this [issue](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/20)
 
   
 
