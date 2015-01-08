@@ -22,7 +22,7 @@ You may verify the device's ability to run the AP-mode with `sudo iw list` and l
 This package isn't included in the minimal image, you need to install it separately:
 
     sudo apt-get install hostapd
-    sudo echo "/etc/hostapd/hostapd.conf" >/etc/default/hostapd
+    sudo echo 'DAEMON_CONF="/etc/hostapd/hostapd.conf"' >/etc/default/hostapd
 
 The `hostapd` configuration file is quite self-explaining, here you find the differences between the shipped version and my recent configuration:
 
@@ -60,6 +60,24 @@ The `hostapd` configuration file is quite self-explaining, here you find the dif
     ---
     > wpa_key_mgmt=WPA-PSK WPA-PSK-SHA256
  
+# Set-up bridging
+
+If you want to let the utilite operate as a WIFI Access Point you need to bridge the WIFI device and the ethernet device (the necessary package (`bridge-utils`) is already installed). Here you find the network configuration (`/etc/network/interfaces`) doing this on the utilite:
+
+    auto lo br0
+    
+    iface lo inet loopback
+    
+    iface br0 inet static
+      pre-up iw phy phy0 interface add uap0 type __ap
+      address 10.0.0.251
+      netmask 255.255.255.0
+      network 10.0.0.0
+      broadcast 10.0.0.255
+      gateway 10.0.0.253
+      dns-nameservers 10.0.0.253
+      bridge-ports eth0 mlan0
+
 
   
 
