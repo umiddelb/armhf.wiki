@@ -19,7 +19,7 @@ You may verify the device's ability to run the AP-mode with `sudo iw list` and l
 
 # Install and configure `hostapd`
 
-This package isn't included in the minimal image, you need to install it separately:
+This package isn't included in the install image, you need to install it separately:
 
     sudo apt-get install hostapd
     sudo echo 'DAEMON_CONF="/etc/hostapd/hostapd.conf"' >/etc/default/hostapd
