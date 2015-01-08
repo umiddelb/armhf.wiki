@@ -17,7 +17,9 @@ You may verify the device's ability to run the AP-mode with `sudo iw list` and l
         * AP
 	...
 
-# Install and configure `hostapd`
+# Set-up the Access Point
+
+## Install and configure `hostapd`
 
 This package isn't included in the install image, you need to install it separately:
 
@@ -60,7 +62,7 @@ The `hostapd` configuration file is quite self explanatory, here you find the di
     ---
     > wpa_key_mgmt=WPA-PSK WPA-PSK-SHA256
  
-# Set-up bridging
+## Set-up bridging
 
 If you want to let the utilite operate as a WiFi Access Point you need to bridge the WiFi device and the ethernet device (the necessary package (`bridge-utils`) is already installed). Here you find the network configuration (`/etc/network/interfaces`) doing this on the utilite:
 
@@ -84,7 +86,7 @@ The `pre-up` command creates the AP management interface (`uap0`) for `mlan0` an
 
 (for further details see [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/20)). If you add other WiFi USB devices, the numbering for the phy0, phy1, ... device may change.
 
-# Have fun
+## Have fun
 
     service hostapd restart
   
