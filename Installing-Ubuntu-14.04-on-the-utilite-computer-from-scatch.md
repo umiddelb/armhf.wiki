@@ -178,7 +178,7 @@ Building the latest standard Linux kernel from source requires some rework of so
 I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kernel hacking when your utilite has successfully booted Ubuntu 14.04. You may try one of the kernels I’ve built ([Link](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0)).
 
 ### (Exhibit) Download a prebuilt archive with kernels included
-If you don't want to start at the very beginning, you may just download the archive (trusty.tar.bz2) file instead of building your own one ([Link](https://www.dropbox.com/sh/1ln93hvod4tki5s/AABMO2SGv8PJ2dTaQRV4DmROa?dl=0))
+If you don't want to start at the very beginning, you may just download the archive (trusty.tar.bz2) file instead of building your own one ([Link](http://utilite.middelberg.de))
 This archive comes with the following settings:
 
     login: utilite
