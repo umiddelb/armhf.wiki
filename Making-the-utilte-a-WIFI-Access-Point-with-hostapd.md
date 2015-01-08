@@ -24,7 +24,7 @@ This package isn't included in the install image, you need to install it separat
     sudo apt-get install hostapd
     sudo echo 'DAEMON_CONF="/etc/hostapd/hostapd.conf"' >/etc/default/hostapd
 
-The `hostapd` configuration file is quite self-explaining, here you find the differences between the shipped version and my recent configuration:
+The `hostapd` configuration file is quite self explanatory, here you find the differences between the shipped version and my recent configuration:
 
     root@armh0:/etc/hostapd# rcsdiff -r1.1 hostapd.conf
     ===================================================================
@@ -85,6 +85,8 @@ The `pre-up` command creates the AP management interface (`uap0`) for `mlan0` an
 (for further details see [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/20))
 
 # Have fun
+
+    service hostapd restart
   
 
 
