@@ -79,7 +79,7 @@ If you want to let the utilite operate as a WIFI Access Point you need to bridge
       bridge-ports eth0 mlan0
 
 The `pre-up` command creates the AP management interface (`uap0`) for `mlan0` and prevents the following error:
-    ieee80211 phy0: mlan0: changing to 3 not supported
+     ieee80211 phy0: mlan0: changing to 3 not supported
 (for further details see [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/20))
 
 # Have fun
