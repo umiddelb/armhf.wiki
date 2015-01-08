@@ -261,7 +261,7 @@ Have fun. Please send any remarks, comments and improvements to uli@middelberg.d
 
 # To be continued ... 
 * Set up cypto
-* Set up WiFi
+* Set up [WiFi](https://github.com/umiddelb/armhf/wiki/Setting-up-hostapd-on-the-utilite)
 * Set up docker
 
 
