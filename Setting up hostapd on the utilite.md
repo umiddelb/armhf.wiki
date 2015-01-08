@@ -82,7 +82,7 @@ The `pre-up` command creates the AP management interface (`uap0`) for `mlan0` an
 
     ieee80211 phy0: mlan0: changing to 3 not supported
 
-(for further details see [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/20))
+(for further details see [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/20)). If you add other WIFI USB devices, the numbering for the phy0, phy1, ... device may change.
 
 # Have fun
 
