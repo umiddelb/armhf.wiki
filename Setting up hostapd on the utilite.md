@@ -1,13 +1,13 @@
 # Synopsis
-This article describes how-to enable the utilte as a WIFI Access Point.
+This article describes how-to enable the utilte as a WiFi Access Point.
 
 # Before you start
 
 ## Install ubuntu 14.04.1
 
-Get and install the ubuntu 14.04.1 install image mentioned [here](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#exhibit-download-a-prebuilt-archive-with-kernels-included). This archive comes with the linux 3.10.17 kernel image (default kernel) and the necessary kernel modules needed to run `hostapd (8)`. Newer mainline kernels (3.15, 3.16, etc. ) still lack the support for the build-in Marvell SDIO WIFI interface (`mwifiex`).  
+Get and install the ubuntu 14.04.1 install image mentioned [here](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#exhibit-download-a-prebuilt-archive-with-kernels-included). This archive comes with the linux 3.10.17 kernel image (default kernel) and the necessary kernel modules needed to run `hostapd (8)`. Newer mainline kernels (3.15, 3.16, etc. ) still lack the support for the build-in Marvell SDIO WiFi interface (`mwifiex`).  
 
-## Verify that your WIFI device is AP-mode capable
+## Verify that your WiFi device is AP-mode capable
 
 You may verify the device's ability to run the AP-mode with `sudo iw list` and look for the section starting with
 
@@ -62,7 +62,7 @@ The `hostapd` configuration file is quite self explanatory, here you find the di
  
 # Set-up bridging
 
-If you want to let the utilite operate as a WIFI Access Point you need to bridge the WIFI device and the ethernet device (the necessary package (`bridge-utils`) is already installed). Here you find the network configuration (`/etc/network/interfaces`) doing this on the utilite:
+If you want to let the utilite operate as a WiFi Access Point you need to bridge the WiFi device and the ethernet device (the necessary package (`bridge-utils`) is already installed). Here you find the network configuration (`/etc/network/interfaces`) doing this on the utilite:
 
     auto lo br0
     
@@ -82,7 +82,7 @@ The `pre-up` command creates the AP management interface (`uap0`) for `mlan0` an
 
     ieee80211 phy0: mlan0: changing to 3 not supported
 
-(for further details see [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/20)). If you add other WIFI USB devices, the numbering for the phy0, phy1, ... device may change.
+(for further details see [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/20)). If you add other WiFi USB devices, the numbering for the phy0, phy1, ... device may change.
 
 # Have fun
 
