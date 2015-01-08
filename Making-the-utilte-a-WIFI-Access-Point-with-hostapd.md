@@ -16,7 +16,52 @@ You may verify the device's ability to run the AP-mode with `sudo iw list` and l
         ...
         * AP
 	...
-    ...
+
+# Install and configure `hostapd`
+
+This package isn't included in the minimal image, you need to install it separately:
+
+    sudo apt-get install hostapd
+    sudo echo "/etc/hostapd/hostapd.conf" >/etc/default/hostapd
+
+The `hostapd` configuration file is quite self-explaining, here you find the differences between the shipped version and my recent configuration:
+
+    root@armh0:/etc/hostapd# rcsdiff -r1.1 hostapd.conf
+    ===================================================================
+    RCS file: hostapd.conf,v
+    retrieving revision 1.1
+    diff -r1.1 hostapd.conf
+    6c6
+    < interface=wlan0
+    ---
+    > interface=uap0
+    19c19
+    < #bridge=br0
+    ---
+    > bridge=br0
+    25c25
+    < # driver=hostap
+    ---
+    > driver=nl80211
+    629c629
+    < #ieee8021x=1
+    ---
+    > ieee8021x=0
+    991c991
+    < #wpa=1
+    ---
+    > wpa=2
+    1000c1000
+    < #wpa_passphrase=secret passphrase
+    ---
+    > wpa_passphrase=0123456789
+    1021c1021
+    < #wpa_key_mgmt=WPA-PSK WPA-EAP
+    ---
+    > wpa_key_mgmt=WPA-PSK WPA-PSK-SHA256
+ 
+
+  
 
 
 
