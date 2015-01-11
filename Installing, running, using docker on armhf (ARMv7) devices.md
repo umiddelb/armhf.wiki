@@ -25,14 +25,16 @@ will be you friend.
 
 # Compile your custom linux kernel
 
-Many vendors publish their (slightly) modified kernel sources for their ARM devices, usually on github and instructions how to install the compiled kernel image.
+Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may make a backup of your actual kernel.  
 
 ## Utilite Pro
 
     git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel 
     make cm_fx6_defconfig
+    make menuconfig
     make clean                                                          
-    make -j 4 zImage modules
+    make -j 4 zImage 
+    make -j 4 modules
     make modules_install
     make firmware_install
     make headers_install
@@ -46,6 +48,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     git pull origin
     cd linux-linaro-stable-mx6
     make imx_v7_defconfig
+    make menuconfig
     make clean
     make -j 4 zImage
     make -j 4 modules
@@ -55,6 +58,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     sudo make firmware_install
     sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
 
+`make menuconfig`
 ## aufs integration
 
     cd <kernel source directory>
