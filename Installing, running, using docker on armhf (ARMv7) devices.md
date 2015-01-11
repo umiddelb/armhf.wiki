@@ -42,6 +42,18 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
 ## CuBox-i Pro
 
+    git clone -b 'linux-linaro-lsk-3.10.42-mx6' --single-branch https://github.com/linux4kix/linux-linaro-stable-mx6.git
+    git pull origin
+    cd linux-linaro-stable-mx6
+    make imx_v7_defconfig
+    make clean
+    make -j 4 zImage
+    make -j 4 modules
+    make -j 4 imx6q-cubox-i.dtb imx6dl-cubox-i.dtb imx6dl-hummingboard.dtb
+    sudo make modules_install
+    sudo make headers_install
+    sudo make firmware_install
+    sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
 
 ## aufs integration
 
@@ -56,4 +68,3 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
 
    
-
