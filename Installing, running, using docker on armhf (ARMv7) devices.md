@@ -25,8 +25,35 @@ will be you friend.
 
 # Compile your custom linux kernel
 
-Many vendors publish their (slightly) modified kernel sources for their ARM devices, usually on github and instructions how to install the compiled kernel image.   
+Many vendors publish their (slightly) modified kernel sources for their ARM devices, usually on github and instructions how to install the compiled kernel image.
+
+## Utilite Pro
+
+    git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel 
+    make cm_fx6_defconfig
+    make clean                                                          
+    make -j 4 zImage modules
+    make modules_install
+    make firmware_install
+    make headers_install
+    make imx6q-sbc-fx6m.dtb
+    cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /boot/zImage-cm-fx6
+    (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta2-aufs -d zImage-cm-fx6 uImage-cm-fx6; rm -f zImage-cm-fx6)
+
+## CuBox-i Pro
+
+
+## aufs integration
+
+    cd <kernel source directory>
+    git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
+    cd aufs3-standalone.git
+    git checkout origin/aufs3.10
+    cp -rp *.patch fs include Documentation ../
+    cd ..
+    cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
+    # make oldconfig
+
 
    
-
 
