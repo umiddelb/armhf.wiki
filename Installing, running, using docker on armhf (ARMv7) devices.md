@@ -19,19 +19,22 @@ will install the binary, start-up scripts, etc.. But it very likely that the doc
 
 Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why docker refuses to start. The docker developers provide a (bash-) shell script querying if the requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified in the environment variable `CONFIG`. So 
 
-    curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | CONFIG=/path/to/config /bin/bash
+    curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | CONFIG=/path/to/.config /bin/bash
 
 will be you friend.
 
 # Compile your custom linux kernel
 
-Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may make a backup of your actual kernel.  
+Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may make a backup of your actual kernel. 
+`make menuconfig` gives you a much more user-friendly interface then editing the `.config` with you preferred text editor.
 
 ## Utilite Pro
 
     git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel 
     make cm_fx6_defconfig
+
     make menuconfig
+
     make clean                                                          
     make -j 4 zImage 
     make -j 4 modules
