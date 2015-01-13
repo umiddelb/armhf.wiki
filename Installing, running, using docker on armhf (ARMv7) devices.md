@@ -17,7 +17,7 @@ will install the binary, start-up scripts, etc.. But it very likely that the doc
 
 # See what's missing
 
-Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why docker refuses to start. The docker developers provide a (bash-) shell script querying if the requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified in the environment variable `CONFIG`. So 
+Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why docker refuses to start. The docker developers provide a (bash-) shell script querying if all docker related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified in the environment variable `CONFIG`. So 
 
     curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | CONFIG=/path/to/.config /bin/bash
 
@@ -25,7 +25,7 @@ will be you friend.
 
 # Compile your custom linux kernel
 
-Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may make a backup of your actual kernel. 
+Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may consider to take a backup of your actual kernel. 
 `make menuconfig` gives you a much more user-friendly interface then editing the `.config` with you preferred text editor.
 
 ## [Utilite Pro](http://www.compulab.co.il/utilite-computer/web/utilite-overview)
@@ -63,9 +63,12 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     sudo make firmware_install
     sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
 
-`make menuconfig`
-## aufs integration
+## [aufs integration]
 
+As I sad before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
+
+Integration into the linux kernel sources: 
+  
     cd <kernel source directory>
     git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
     cd aufs3-standalone.git
@@ -73,7 +76,11 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     cp -rp *.patch fs include Documentation ../
     cd ..
     cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
+
+The aufs release numbering corresponds to the kernel version, so you may checkout `origin/aufs3.14` for a linux 3.14.x kernel source code. The `3.10` aufs comes with two branches, `3.10` and `3.10.x`. Unfortunately, the aufs developers decided to discontinue the support for kernels below 3.14 with the beginning of 2015 and removed the information that `3.10.x` is to be used with kernel versions starting with 3.10.26.  
+
     # make oldconfig
 
+This will add the aufs related kernel configuration items to your existing config. Please choose 'yes' for the aufs support and the default settings for the subsequent questions. 
 
    
