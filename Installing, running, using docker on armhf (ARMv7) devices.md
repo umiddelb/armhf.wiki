@@ -13,17 +13,14 @@ Ubuntu 14.04.1 includes a docker.io package (which is actually version 1.0.1).
 
     sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
 
-will install the binary, start-up scripts, etc.. But it very likely that the docker service won't start successfully after installing. Usually there is a specific kernel feature not available on which docker depends on.
+will install the binary, start-up scripts, etc.. But it very likely that the docker service won't start successfully after installing. Usually there is a specific kernel feature not available on which docker relies on.
 
 # See what's missing
 
-Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why docker refuses to start, but most of the requirements are covered by `lxc-checkconfig`. `lxc-checkconfig` will either check the config of the running kernel accessible via `/proc/config.gz` or will try to read the kernel source's config file form the environment variable `CONFIG`. So 
+Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why docker refuses to start. The docker developers provide a (bash-) shell script querying if the requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified in the environment variable `CONFIG`. So 
 
-    CONFIG=/path/to/config /usr/bin/lxc-checkconfig
+    curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | CONFIG=/path/to/config /bin/bash
 
-or even
-
-    CONFIG=/path/to/config [./check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh)
 will be you friend.
 
 # Compile your custom linux kernel
