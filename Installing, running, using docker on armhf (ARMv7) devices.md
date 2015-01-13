@@ -63,7 +63,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     sudo make firmware_install
     sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
 
-## [aufs integration]
+## [aufs integration](http://aufs.sourceforge.net/)
 
 As I sad before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
 
