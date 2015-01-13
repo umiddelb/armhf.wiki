@@ -28,7 +28,7 @@ will be you friend.
 Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may make a backup of your actual kernel. 
 `make menuconfig` gives you a much more user-friendly interface then editing the `.config` with you preferred text editor.
 
-## Utilite Pro
+## Utilite Pro <http://www.compulab.co.il/utilite-computer/web/utilite-overview>
 
     git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel 
     make cm_fx6_defconfig
@@ -45,7 +45,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /boot/zImage-cm-fx6
     (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta2-aufs -d zImage-cm-fx6 uImage-cm-fx6; rm -f zImage-cm-fx6)
 
-## CuBox-i Pro
+## CuBox-i Pro <http://www.solid-run.com/products/cubox-i-mini-computer/>
 
     git clone -b 'linux-linaro-lsk-3.10.42-mx6' --single-branch https://github.com/linux4kix/linux-linaro-stable-mx6.git
     git pull origin
