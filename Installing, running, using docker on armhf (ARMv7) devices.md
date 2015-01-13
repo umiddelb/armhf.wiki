@@ -21,6 +21,9 @@ Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, wh
 
     CONFIG=/path/to/config /usr/bin/lxc-checkconfig
 
+or even
+
+    CONFIG=/path/to/config [./check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh)
 will be you friend.
 
 # Compile your custom linux kernel
