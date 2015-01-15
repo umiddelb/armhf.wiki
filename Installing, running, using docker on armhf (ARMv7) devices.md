@@ -166,6 +166,16 @@ This time I've used a different device which hasn't downloaded the image before.
     REPOSITORY                TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
     armv7/armhf-ubuntu_core   latest              c3802ac1b0ad        About an hour ago   163.5 MB
 
+## Become more familiar with docker
+
+There are lots of excellent resources helping you to get a better understanding of docker. You may visit,
+
+* <http://docs.docker.com/userguide/>
+* <http://kencochrane.net/blog/2013/08/the-docker-guidebook/>
+* ...
+
+and subscribe to the weekly docker [newsletter](https://www.docker.com/subscribe_newsletter/)
+
 
 
  
