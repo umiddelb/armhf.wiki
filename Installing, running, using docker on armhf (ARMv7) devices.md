@@ -153,8 +153,20 @@ Most of the docker images for ARMv7 devices in the docker registry have a name s
 
 I publish my docker images using the `armv7` profile. So let's try the same with `armv7/armhf-ubuntu_core`:
 
-    root@armh0:~# sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
+    cubox@cbxi:~$ sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
+    Unable to find image 'armv7/armhf-ubuntu_core:latest' locally
+    Pulling repository armv7/armhf-ubuntu_core
+    c3802ac1b0ad: Download complete 
+    Status: Downloaded newer image for armv7/armhf-ubuntu_core:latest
     Hello world
+
+This time I've used a different device which hasn't downloaded the image before. It will be part of the local image cache now:
+
+    cubox@cbxi:~$ sudo docker images
+    REPOSITORY                TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
+    armv7/armhf-ubuntu_core   latest              c3802ac1b0ad        About an hour ago   163.5 MB
+
+
 
  
 
