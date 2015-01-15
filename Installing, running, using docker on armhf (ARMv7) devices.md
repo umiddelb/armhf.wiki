@@ -188,8 +188,17 @@ This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in do
 
     FATA[0000] The Docker runtime currently only supports amd64 (not arm). This will change in the future. Aborting.
 
+The docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) will guide you how to build the docker binary from source, but you may start with
 
+    git clone https://github.com/umiddelb/docker.git
+    cd docker
+    sudo make build
+    ... 
 
+The binary is statically linked
+
+    utilite@armh0:/usr/bin# file docker
+    docker: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=9cd5e6aa0821ee3129eea367a3362725e6fa4bee, not stripped
 
  
 
