@@ -202,6 +202,22 @@ The binary itself is linked statically:
     utilite@armh0:/usr/bin# file docker
     docker: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=9cd5e6aa0821ee3129eea367a3362725e6fa4bee, not stripped
 
+Just replace the existing docker binary in `/usr/bin` with the new one and you're done:
+
+    utilite@armh0:~# sudo docker version
+    Client version: 1.4.0-dev
+    Client API version: 1.16
+    Go version (client): go1.3.3
+    Git commit (client): 5fa4392-dirty
+    OS/Arch (client): linux/arm
+    Server version: 1.4.0-dev
+    Server API version: 1.16
+    Go version (server): go1.3.3
+    Git commit (server): 5fa4392-dirty
+
+
+
+
 
 
 
