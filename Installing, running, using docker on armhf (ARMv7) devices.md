@@ -183,7 +183,10 @@ You may have discovered a tedious bug in docker 1.0.1 which from time to time pr
     utilite@armh0:~# sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     2015/01/15 17:57:10 finalize namespace drop capabilities operation not permitted
 
-This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in docker version 1.4.0. You can build docker 1.4.0 with docker 1.0.1 but you need [patched sources](https://github.com/umiddelb/docker) (thanks to <https://github.com/resin-io/docker>) removing build in fuse:
+This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in docker version 1.4.0. You can build docker 1.4.0 with docker 1.0.1 but you need [patched sources](https://github.com/umiddelb/docker) (thanks to <https://github.com/resin-io/docker>), otherwise the build-in fuse will prevent docker from starting:
+
+    FATA[0000] The Docker runtime currently only supports amd64 (not arm). This will change in the future. Aborting.
+
 
  
 
