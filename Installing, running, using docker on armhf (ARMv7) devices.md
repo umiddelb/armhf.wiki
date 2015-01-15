@@ -153,7 +153,9 @@ Most of the docker images for ARMv7 devices in the docker registry have a name s
 
 I publish my docker images using the `armv7` profile. So let's try the same with `armv7/armhf-ubuntu_core`:
 
-    sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
+    root@armh0:~# sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
+    Hello world
+
  
 
    
