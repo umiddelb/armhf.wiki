@@ -28,7 +28,7 @@ will be you friend.
 Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may consider to take a backup of your actual kernel. 
 `make menuconfig` gives you a much more user-friendly interface then editing the `.config` with you preferred text editor.
 
-## [Utilite Pro](http://www.compulab.co.il/utilite-computer/web/utilite-overview)
+## [Utilite Pro](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel)
 
     git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel 
     make cm_fx6_defconfig
@@ -45,7 +45,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /boot/zImage-cm-fx6
     (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta2-aufs -d zImage-cm-fx6 uImage-cm-fx6; rm -f zImage-cm-fx6)
 
-## [CuBox-i Pro](http://www.solid-run.com/products/cubox-i-mini-computer/)
+## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
 
     git clone -b 'linux-linaro-lsk-3.10.42-mx6' --single-branch https://github.com/linux4kix/linux-linaro-stable-mx6.git
     git pull origin
@@ -83,6 +83,77 @@ The aufs release numbering corresponds to the kernel version, so you may checkou
 
 This will add the aufs related kernel configuration items to your existing config. Please choose 'yes' for the aufs support and the accept the default settings for the subsequent questions.
 
+## OverlayFS
+
+Nowadays docker also supports OverlayFS introduced with the 3.18 linux kernel. So if you've managed to run linux 3.18 on your arm device OverlayFS could be a replacement for aufs. 
+
 Now it's time to recompile and install the new kernel.
+
+# First steps with docker
+
+## Try docker with your customized kernel
+
+If everything went well the docker service will run on your device and listens for service requests. 
+
+    root@armh0:~# sudo docker info
+    Containers: 1
+    Images: 27
+    Storage Driver: aufs
+     Root Dir: /var/lib/docker/aufs
+     Dirs: 29
+    Execution Driver: native-0.2
+    Kernel Version: 3.10.17-cm-fx6-1-beta2-aufs-uli-00001-g7e3884f-dirty
+    Operating System: Ubuntu 14.04.1 LTS
+    CPUs: 4
+    Total Memory: 1.965 GiB
+    Name: armh0
+    ID: QI6U:MTAS:MG7O:J3IT:UEJ4:WG4Y:ESCM:AYDQ:UZ3M:2ECW:SYIH:KAUX
+    Username: armv7
+    Registry: [https://index.docker.io/v1/]
+
+## Which docker base image to take?
+
+Most of the docker images are made for the x86 platform, so running
+
+    sudo docker run ubuntu /bin/echo 'Hello world'
+
+will yield
+
+    FATA[0205] Error response from daemon: Cannot start container 9b55520a44ad4c069cc577afa51983713afb8e96ebe55a736e0819706b94f10b: exec format error 
+
+Most of the docker images for ARMv7 devices in the docker registry have a name starting with `armhf-...`. You may search for them:
+
+    root@armh0:~# sudo docker search armhf-
+    NAME                          DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
+    mazzolino/armhf-ubuntu        Ubuntu-Core images for armhf (ARMv7) devices    4                    
+    mazzolino/armhf-debian        Debian Wheezy base image for armhf devices      4                    
+    armbuild/ubuntu-debootstrap   ARMHF port of ubuntu-debootstrap                1                    [OK]
+    onlinelabs/armhf-debian                                                       1                    
+    hominidae/armhf-ubuntu        ubuntu trusty/14.04 image (minbase) for ar...   1                    
+    mazzolino/armhf-tiddlywiki    Tiddywiki5 on NodeJS for armhf (ARMv7) dev...   0                    
+    zsoltm/ubuntu-armhf           Ubuntu 14.04.1 minimal install, latest upd...   0                    
+    hominidae/armhf-wheezy        armhf image of Debian Wheezy, made with de...   0                    
+    dpniel/dekko-armhf            armhf utopic image to build dekko click pa...   0                    
+    chanwit/fedora-armhf          Fedora for the armhf architecture               0                    
+    hominidae/armhf-supervisord   ubuntu trusty/14.04 for armhf architecure ...   0                    
+    hominidae/armhf-cupsd         armhf image Wheezy, with sshd and cups pri...   0                    
+    mazzolino/armhf-twister       Twister for armhf / armv7 devices               0                    
+    hominidae/armhf-archlinux     ArchLinux base image for armhf architectur...   0                    
+    onlinelabs/armhf-ubuntu                                                       0                    
+    pshouse/armhf-guacamole       armhf-ubuntu version of hall/guacamole          0                    
+    mazzolino/armhf-butterfly     Butterfly for armhf (ARMv7) devices             0                    
+    ericvh/armhf-ubuntu           Base image for armv7l (aka armhf) Ubuntu s...   0                    
+    jimmyken793/armhf-ubuntu                                                      0                    
+    vikbez/armhf-minecraft                                                        0                    
+    jalessio/armhf-ubuntu         Cloned from mazzolino/armhf-ubuntu              0                    
+    mazzolino/armhf-prosody       Secured Prosody XMPP server for armhf (ARM...   0                    
+    dehy/armhf-couchdb            ARMHF port of klaemo/couchdb                    0                    
+    armv7/armhf-baseimage         ubuntu docker images for the ARMv7(armhf) ...   0                    
+    armv7/armhf-ubuntu_core       ubuntu core docker images for the ARMv7(ar...   0                    
+
+I publish my docker images using the `armv7` profile. So let`s try the same with `armv7/armhf-ubuntu_core`:
+
+    sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
+ 
 
    
