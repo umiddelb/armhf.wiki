@@ -151,7 +151,7 @@ Most of the docker images for ARMv7 devices in the docker registry have a name s
     armv7/armhf-baseimage         ubuntu docker images for the ARMv7(armhf) ...   0                    
     armv7/armhf-ubuntu_core       ubuntu core docker images for the ARMv7(ar...   0                    
 
-I publish my docker images using the `armv7` profile. So let`s try the same with `armv7/armhf-ubuntu_core`:
+I publish my docker images using the `armv7` profile. So let's try the same with `armv7/armhf-ubuntu_core`:
 
     sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
  
