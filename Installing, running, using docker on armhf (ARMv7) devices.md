@@ -95,7 +95,7 @@ Now it's time to recompile and install the new kernel.
 
 If everything went well the docker service will run on your device and listens for service requests. 
 
-    root@armh0:~# sudo docker info
+    utilite@armh0:~# sudo docker info
     Containers: 1
     Images: 27
     Storage Driver: aufs
@@ -123,7 +123,7 @@ will yield
 
 Most of the docker images for ARMv7 devices in the docker registry have a name starting with `armhf-...`. You may search for them:
 
-    root@armh0:~# sudo docker search armhf-
+    utilite@armh0:~# sudo docker search armhf-
     NAME                          DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
     mazzolino/armhf-ubuntu        Ubuntu-Core images for armhf (ARMv7) devices    4                    
     mazzolino/armhf-debian        Debian Wheezy base image for armhf devices      4                    
@@ -151,7 +151,7 @@ Most of the docker images for ARMv7 devices in the docker registry have a name s
     armv7/armhf-baseimage         ubuntu docker images for the ARMv7(armhf) ...   0                    
     armv7/armhf-ubuntu_core       ubuntu core docker images for the ARMv7(ar...   0                    
 
-I publish my docker images using the `armv7` profile on [dockerhub](https://registry.hub.docker.com/repos/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
+I publish my docker images using the armv7 profile on [dockerhub](https://registry.hub.docker.com/repos/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
 
     cubox@cbxi:~$ sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     Unable to find image 'armv7/armhf-ubuntu_core:latest' locally
