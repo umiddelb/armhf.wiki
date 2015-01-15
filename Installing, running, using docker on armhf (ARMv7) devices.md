@@ -81,6 +81,8 @@ The aufs release numbering corresponds to the kernel version, so you may checkou
 
     # make oldconfig
 
-This will add the aufs related kernel configuration items to your existing config. Please choose 'yes' for the aufs support and the default settings for the subsequent questions. 
+This will add the aufs related kernel configuration items to your existing config. Please choose 'yes' for the aufs support and the accept the default settings for the subsequent questions.
+
+Now it's time to recompile and install the new kernel.
 
    
