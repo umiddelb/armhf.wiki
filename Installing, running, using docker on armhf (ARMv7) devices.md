@@ -25,7 +25,8 @@ will be you friend.
 
 # Compile your custom linux kernel
 
-Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may consider to take a backup of your actual kernel. 
+Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may consider to take a backup of your actual kernel.
+
 `make menuconfig` gives you a much more user-friendly interface then editing the `.config` with you preferred text editor.
 
 ## [Utilite Pro](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel)
