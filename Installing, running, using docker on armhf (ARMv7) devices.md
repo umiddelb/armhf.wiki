@@ -77,7 +77,7 @@ Integration into the linux kernel sources:
     cd ..
     cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
 
-The aufs release numbering corresponds to the kernel version, so you may checkout `origin/aufs3.14` for a linux 3.14.x kernel source code. The `3.10` aufs comes with two branches, `3.10` and `3.10.x`. Unfortunately, the aufs developers decided to discontinue the support for kernels below 3.14 with the beginning of 2015 and removed the information that `3.10.x` is to be used with kernel versions starting with 3.10.26.  
+The aufs release numbering corresponds to the kernel version, so you may checkout `origin/aufs3.14` for a linux 3.14.x kernel source code. The `3.10` aufs comes with two branches, `3.10` and `3.10.x`. Unfortunately, the aufs developers decided to discontinue the support for kernels below 3.14 with the beginning of 2015 and removed the information that `3.10.x` branch has to be used for kernel versions starting with 3.10.26.  
 
     # make oldconfig
 
@@ -183,9 +183,11 @@ You may have discovered a tedious bug in docker 1.0.1 which from time to time pr
     utilite@armh0:~# sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     2015/01/15 17:57:10 finalize namespace drop capabilities operation not permitted
 
-This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in docker version 1.4.0. You can build docker 1.4.0 with docker 1.0.1 but you need [patched sources](https://github.com/umiddelb/docker) (thanks to <https://github.com/resin-io/docker>), otherwise the build-in fuse will prevent docker from starting:
+This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in docker version 1.4.0. You can build docker 1.4.0 from source with docker 1.0.1 but you need [patched sources](https://github.com/umiddelb/docker) (thanks to <https://github.com/resin-io/docker>), otherwise the build-in fuse will prevent docker from starting:
 
     FATA[0000] The Docker runtime currently only supports amd64 (not arm). This will change in the future. Aborting.
+
+
 
 
  
