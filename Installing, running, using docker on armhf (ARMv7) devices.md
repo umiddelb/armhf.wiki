@@ -168,13 +168,24 @@ This time I've used a different device which hasn't downloaded the image before.
 
 ## Become more familiar with docker
 
-There are lots of excellent resources helping you to get a better understanding of docker. You may visit,
+There are lots of excellent resources helping you to get a better understanding of docker. You may visit
 
 * <http://docs.docker.com/userguide/>
 * <http://kencochrane.net/blog/2013/08/the-docker-guidebook/>
 * ...
 
-and subscribe to the weekly docker [newsletter](https://www.docker.com/subscribe_newsletter/)
+and subscribe to the weekly docker [newsletter](https://www.docker.com/subscribe_newsletter/).
+
+# Updating docker from 1.0.1 to 1.4.0
+
+You may have discovered a tedious bug in docker 1.0.1 which from time to time prevents containers from starting:
+
+    utilite@armh0:~# sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
+    2015/01/15 17:57:10 finalize namespace drop capabilities operation not permitted
+
+This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in docker version 1.4.0. You can build docker 1.4.0 with docker 1.0.1 but you need [patched sources](https://github.com/umiddelb/docker) (thanks to <https://github.com/resin-io/docker>) removing build in fuse:
+
+ 
 
 
 
