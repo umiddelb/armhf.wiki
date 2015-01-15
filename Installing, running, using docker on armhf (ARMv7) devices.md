@@ -195,12 +195,13 @@ The docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) wi
     sudo make build
     ... 
 
+It is very likely that the bug mentioned above will interrupt the build process, you may have to issue the `sudo make build` more than once.   
+
 The binary itself is linked statically:
 
     utilite@armh0:/usr/bin# file docker
     docker: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=9cd5e6aa0821ee3129eea367a3362725e6fa4bee, not stripped
 
-It is very likely that the bug mentioned above will interrupt the build process, you may have to issue the `sudo make build` more than once.   
 
 
 
