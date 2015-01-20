@@ -197,7 +197,7 @@ The docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) wi
 
 It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final docker binary [here](https://github.com/umiddelb/docker/raw/master/bin/docker), if you start feeling tired.  
 
-The binary itself is linked statically:
+The binary itself is linked statically, it will run on other linux flavours as well (e.g. Fedora):
 
     utilite@armh0:/usr/bin# file docker
     docker: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=9cd5e6aa0821ee3129eea367a3362725e6fa4bee, not stripped
