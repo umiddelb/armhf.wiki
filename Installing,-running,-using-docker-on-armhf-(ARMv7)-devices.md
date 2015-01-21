@@ -160,15 +160,17 @@ Most of the docker images for ARMv7 devices in the docker registry have a name s
 
     utilite@armh0:~# sudo docker search armhf-
     NAME                          DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
-    mazzolino/armhf-ubuntu        Ubuntu-Core images for armhf (ARMv7) devices    4                    
     mazzolino/armhf-debian        Debian Wheezy base image for armhf devices      4                    
-    armbuild/ubuntu-debootstrap   ARMHF port of ubuntu-debootstrap                1                    [OK]
-    onlinelabs/armhf-debian                                                       1                    
+    mazzolino/armhf-ubuntu        Ubuntu-Core images for armhf (ARMv7) devices    4                    
     hominidae/armhf-ubuntu        ubuntu trusty/14.04 image (minbase) for ar...   1                    
+    armbuild/ubuntu-debootstrap   ARMHF port of ubuntu-debootstrap                1                    [OK]
+    dehy/armhf-couchdb            ARMHF port of klaemo/couchdb                    0                    
     mazzolino/armhf-tiddlywiki    Tiddywiki5 on NodeJS for armhf (ARMv7) dev...   0                    
+    armv7/armhf-baseimage         ubuntu docker images for the ARMv7(armhf) ...   0                    
+    armv7/armhf-archlinux         archlinux arm docker image for the ARMv7(a...   0                    
     zsoltm/ubuntu-armhf           Ubuntu 14.04.1 minimal install, latest upd...   0                    
     hominidae/armhf-wheezy        armhf image of Debian Wheezy, made with de...   0                    
-    dpniel/dekko-armhf            armhf utopic image to build dekko click pa...   0                    
+    jalessio/armhf-ubuntu         Cloned from mazzolino/armhf-ubuntu              0                    
     chanwit/fedora-armhf          Fedora for the armhf architecture               0                    
     hominidae/armhf-supervisord   ubuntu trusty/14.04 for armhf architecure ...   0                    
     hominidae/armhf-cupsd         armhf image Wheezy, with sshd and cups pri...   0                    
@@ -179,12 +181,10 @@ Most of the docker images for ARMv7 devices in the docker registry have a name s
     mazzolino/armhf-butterfly     Butterfly for armhf (ARMv7) devices             0                    
     ericvh/armhf-ubuntu           Base image for armv7l (aka armhf) Ubuntu s...   0                    
     jimmyken793/armhf-ubuntu                                                      0                    
-    vikbez/armhf-minecraft                                                        0                    
-    jalessio/armhf-ubuntu         Cloned from mazzolino/armhf-ubuntu              0                    
-    mazzolino/armhf-prosody       Secured Prosody XMPP server for armhf (ARM...   0                    
-    dehy/armhf-couchdb            ARMHF port of klaemo/couchdb                    0                    
-    armv7/armhf-baseimage         ubuntu docker images for the ARMv7(armhf) ...   0                    
+    dpniel/dekko-armhf            armhf utopic image to build dekko click pa...   0                    
     armv7/armhf-ubuntu_core       ubuntu core docker images for the ARMv7(ar...   0                    
+    armv7/armhf-fedora            fedora arm docker image for the ARMv7(armh...   0                    
+    mazzolino/armhf-prosody       Secured Prosody XMPP server for armhf (ARM...   0 
 
 I publish my docker images using the armv7 profile on [dockerhub](https://registry.hub.docker.com/repos/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
 
@@ -213,7 +213,7 @@ and subscribe to the weekly docker [newsletter](https://www.docker.com/subscribe
 
 # Updating docker from 1.0.1 to 1.4.0
 
-You may have discovered a tedious bug in docker 1.0.1 which from time to time prevents containers from starting:
+You may have discovered a tedious bug in docker 1.0.1 which will from time to time prevent containers from starting:
 
     utilite@armh0:~# sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     2015/01/15 17:57:10 finalize namespace drop capabilities operation not permitted
@@ -248,15 +248,6 @@ Just replace the existing docker binary in `/usr/bin` with the new one and you'r
     Server API version: 1.16
     Go version (server): go1.3.3
     Git commit (server): 5fa4392-dirty
-
-
-
-
-
-
-
- 
-
 
 
  
