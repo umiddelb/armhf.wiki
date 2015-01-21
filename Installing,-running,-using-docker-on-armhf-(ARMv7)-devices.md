@@ -213,7 +213,7 @@ and subscribe to the weekly docker [newsletter](https://www.docker.com/subscribe
 
 # Updating docker from 1.0.1 to 1.4.0
 
-You may have discovered a tedious bug in docker 1.0.1 which will from time to time prevent containers from starting:
+You may have experinced a tedious bug in docker 1.0.1 which will from time to time prevent containers from starting:
 
     utilite@armh0:~# sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     2015/01/15 17:57:10 finalize namespace drop capabilities operation not permitted
