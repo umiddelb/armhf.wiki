@@ -91,8 +91,32 @@ Integration into the linux kernel sources (3.14.x):
 The aufs release numbering corresponds to the kernel version, so you may checkout `origin/aufs3.14` for a linux 3.14.x kernel source code. The `3.10` aufs comes with two branches, `3.10` and `3.10.x`. Unfortunately, the aufs developers decided to discontinue the support for kernels below 3.14 with the beginning of 2015 and removed the information that `3.10.x` branch has to be used for kernel versions starting with 3.10.26.  
 
     # make oldconfig
+    ...
+      Aufs (Advanced multi layered unification filesystem) support (AUFS_FS) [N/m/y/?] (NEW) m
+        Maximum number of branches
+        > 1. 127 (AUFS_BRANCH_MAX_127) (NEW)
+          2. 511 (AUFS_BRANCH_MAX_511) (NEW)
+          3. 1023 (AUFS_BRANCH_MAX_1023) (NEW)
+          4. 32767 (AUFS_BRANCH_MAX_32767) (NEW)
+        choice[1-4?]: 1
+        Detect direct branch access (bypassing aufs) (AUFS_HNOTIFY) [N/y/?] (NEW) y
+          method
+          > 1. fsnotify (AUFS_HFSNOTIFY) (NEW)
+          choice[1]: 1
+        NFS-exportable aufs (AUFS_EXPORT) [N/y/?] (NEW) y
+        support for XATTR/EA (including Security Labels) (AUFS_XATTR) [N/y/?] (NEW) y
+        File-based Hierarchical Storage Management (AUFS_FHSM) [N/y/?] (NEW) y
+        Readdir in userspace (AUFS_RDU) [N/y/?] (NEW) y
+        Show whiteouts (AUFS_SHWH) [N/y/?] (NEW) y
+        Ramfs (initramfs/rootfs) as an aufs branch (AUFS_BR_RAMFS) [N/y/?] (NEW) y
+        Fuse fs as an aufs branch (AUFS_BR_FUSE) [N/y/?] (NEW) y
+        Hfsplus as an aufs branch (AUFS_BR_HFSPLUS) [Y/n/?] (NEW) y
+        Debug aufs (AUFS_DEBUG) [N/y/?] (NEW) n
+    #
+    # configuration written to .config
+    #
 
-This will add the aufs related kernel configuration items to your existing config. Please choose 'yes' for the aufs support and the accept the default settings for the subsequent questions.
+This will add the aufs related kernel configuration items to your existing config. Please choose 'm' for the aufs support.
 
 ## OverlayFS
 
