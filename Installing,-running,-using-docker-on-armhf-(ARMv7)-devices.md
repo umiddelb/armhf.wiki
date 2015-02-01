@@ -222,19 +222,6 @@ This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in do
 
     FATA[0000] The Docker runtime currently only supports amd64 (not arm). This will change in the future. Aborting.
 
-## Updating docker to HEAD 
-
-The docker developers [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making docker 32 bit safe. You can build docker for ARMv7 with the original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform:
-
-    git clone https://github.com/docker/docker.git
-    cd docker
-    curl -L https://github.com/umiddelb/armhf/raw/master/Dockerfile.armv7 > Dockerfile
-    make build
-    make binary
-    ...
-
-I expect this 'feature' will find its way into the docker 1.5.0 release.
-
 The docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) will guide you how to build the docker binary from source, but you may start with
 
     git clone https://github.com/umiddelb/docker.git
@@ -262,7 +249,15 @@ Just replace the existing docker binary in `/usr/bin` with the new one and you'r
     Go version (server): go1.3.3
     Git commit (server): 5fa4392-dirty
 
+# Updating docker to HEAD 
 
- 
+The docker developers [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making docker 32 bit safe. You can build docker for ARMv7 with the original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform:
 
-   
+    git clone https://github.com/docker/docker.git
+    cd docker
+    curl -L https://github.com/umiddelb/armhf/raw/master/Dockerfile.armv7 > Dockerfile
+    make build
+    make binary
+    ...
+
+I expect this 'feature' will find its way into the docker 1.5.0 release.
