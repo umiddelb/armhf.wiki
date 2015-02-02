@@ -94,7 +94,8 @@ As I sad before, docker will speed up significantly if the kernel supports the [
     git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
     cd aufs3-standalone.git
     git checkout origin/aufs3.14
-    cp -rp *.patch fs include Documentation ../
+    cp -rp *.patch fs Documentation ../
+    cp include/uapi/linux/aufs_type.h ../include/linux/
     cd ..
     cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
 
@@ -130,7 +131,28 @@ This will add the aufs related kernel configuration items to your existing confi
 
 ### What if you get compiler/make errors
 
-I've experienced in two of three kernel integrations that not all make target can be build successfully with the 
+I've experienced in two of three kernel integrations that not all make target can be build successfully with the [complete integration](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#full-integration-into-the-linux-kernel-sources-310x) of the aufs sources. In this case you may step ahead in the following order:
+
+    start with an unpatched kernel
+    sudo make clean
+    sudo make zImage
+    sudo make modules
+    sudo make <model>.dtb
+    sudo make headers_install
+    sudo make firmware_install
+    sudo cp <model>.dtb /boot (or /media/boot)
+    sudo make clean
+
+continue with the minimal aufs integration
+
+    sudo make clean
+    sudo make [uz]Image
+    sudo cp [uz]Image /boot (or /media/boot)
+
+    # copy the missing include files
+    (cd aufs3-standalone.git; cp -rp include ../)
+    make modules
+    make modules_install
 
 ## OverlayFS
 
