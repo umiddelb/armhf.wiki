@@ -3,7 +3,7 @@ This How-To describes useful things if you want to run [docker](https://www.dock
 
 # Before you start
 
-I'm running ubuntu 14.04.1 on my ARMv7 based devices, which makes it easier to install and run docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc.). I've created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland and compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>).
+I'm running ubuntu 14.04.1 on my ARMv7 based devices, which makes it easier to install and run docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc.). I've created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland and compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
 
 You shouldn't be afraid of compiling a customized linux kernel, since the most vendor specific linux kernels don't include support for the aufs filesystem. Although docker will run on kernels without aufs, but it will speed-up significantly when aufs support is available. Furthermore some vendors may not include all features needed for docker to run properly with their default kernel configuration.  
 
@@ -63,6 +63,18 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     sudo make headers_install
     sudo make firmware_install
     sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
+
+## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
+
+    git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
+    cd linux
+    make odroidc_defconfig
+    make clean
+    make -j 4 uImage modules
+    make meson8b_odroidc.dtb
+    sudo make modules_install
+    sudo cp arch/arm/boot/uImage /media/boot
+    sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
 
 ## [aufs integration](http://aufs.sourceforge.net/)
 
