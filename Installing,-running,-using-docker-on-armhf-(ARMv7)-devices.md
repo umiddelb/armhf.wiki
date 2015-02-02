@@ -48,21 +48,19 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
 ## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
 
-    git clone -b 'linux-linaro-lsk-3.10.42-mx6' --single-branch https://github.com/linux4kix/linux-linaro-stable-mx6.git
-    git pull origin
-    cd linux-linaro-stable-mx6
-    make imx_v7_defconfig
-
+    git clone https://github.com/SolidRun/linux-imx6-3.14
+    cd linux-imx6-3.14
+    make imx_v7_cbi_hb_defconfig
     make menuconfig
-
     make clean
     make -j 4 zImage
+    make -j 4 imx6q-cubox-i.dtb imx6dl-cubox-i.dtb imx6dl-hummingboard.dtb imx6q-hummingboard.dtb
     make -j 4 modules
-    make -j 4 imx6q-cubox-i.dtb imx6dl-cubox-i.dtb imx6dl-hummingboard.dtb
+    sudo cp arch/arm/boot/zImage /boot
+    sudo cp arch/arm/boot/dts/*.dtb /boot
     sudo make modules_install
     sudo make headers_install
     sudo make firmware_install
-    sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
 
