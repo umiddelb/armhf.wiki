@@ -78,7 +78,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
 As I sad before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
 
-Integration into the linux kernel sources (3.10.x): 
+### Full integration into the linux kernel sources (3.10.x): 
   
     cd <kernel source directory>
     git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
@@ -88,7 +88,7 @@ Integration into the linux kernel sources (3.10.x):
     cd ..
     cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
 
-Integration into the linux kernel sources (3.14.x): 
+### Minimal integration into the linux kernel sources (3.14.x): 
   
     cd <kernel source directory>
     git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
@@ -127,6 +127,10 @@ The aufs release numbering corresponds to the kernel version, so you may checkou
     #
 
 This will add the aufs related kernel configuration items to your existing config. Please choose 'm' for the aufs support.
+
+### What if you get compiler/make errors
+
+I've experienced in two of three kernel integrations that not all make target can be build successfully with the 
 
 ## OverlayFS
 
