@@ -11,7 +11,7 @@ You shouldn't be afraid of compiling a customized linux kernel, since the most v
 
 Ubuntu 14.04.1 includes a docker.io package (which is actually version 1.0.1).
 
-    sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
+    $ sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
 
 will install the binary, start-up scripts, etc.. But it is very likely that the docker service won't start successfully after installing. Usually there is a specific kernel feature not available on which docker relies on.
 
@@ -19,7 +19,7 @@ will install the binary, start-up scripts, etc.. But it is very likely that the 
 
 Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why the docker daemon refuses to start. The docker developers provide a (bash-) shell script querying if all docker related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified in the environment variable `CONFIG`. So 
 
-    curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | CONFIG=/path/to/.config /bin/bash
+    $ curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | CONFIG=/path/to/.config /bin/bash
 
 will be you friend.
 
@@ -31,48 +31,48 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
 ## [Utilite Pro](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel)
 
-    git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel 
-    make cm_fx6_defconfig
+    $ git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel 
+    $ make cm_fx6_defconfig
 
-    make menuconfig
+    $ make menuconfig
 
-    make clean                                                          
-    make -j 4 zImage 
-    make -j 4 modules
-    make modules_install
-    make firmware_install
-    make headers_install
-    make imx6q-sbc-fx6m.dtb
-    cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /boot/zImage-cm-fx6
-    (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta2-aufs -d zImage-cm-fx6 uImage-cm-fx6; rm -f zImage-cm-fx6)
+    $ make clean                                                          
+    $ make -j 4 zImage 
+    $ make -j 4 modules
+    $ make modules_install
+    $ make firmware_install
+    $ make headers_install
+    $ make imx6q-sbc-fx6m.dtb
+    $ cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /boot/zImage-cm-fx6
+    $ (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta2-aufs -d zImage-cm-fx6 uImage-cm-fx6; rm -f zImage-cm-fx6)
 
 ## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
 
-    git clone https://github.com/SolidRun/linux-imx6-3.14
-    cd linux-imx6-3.14
-    make imx_v7_cbi_hb_defconfig
-    make menuconfig
-    make clean
-    make -j 4 zImage
-    make -j 4 imx6q-cubox-i.dtb imx6dl-cubox-i.dtb imx6dl-hummingboard.dtb imx6q-hummingboard.dtb
-    make -j 4 modules
-    sudo cp arch/arm/boot/zImage /boot
-    sudo cp arch/arm/boot/dts/*.dtb /boot
-    sudo make modules_install
-    sudo make headers_install
-    sudo make firmware_install
+    $ git clone https://github.com/SolidRun/linux-imx6-3.14
+    $ cd linux-imx6-3.14
+    $ make imx_v7_cbi_hb_defconfig
+    $ make menuconfig
+    $ make clean
+    $ make -j 4 zImage
+    $ make -j 4 imx6q-cubox-i.dtb imx6dl-cubox-i.dtb imx6dl-hummingboard.dtb imx6q-hummingboard.dtb
+    $ make -j 4 modules
+    $ sudo cp arch/arm/boot/zImage /boot
+    $ sudo cp arch/arm/boot/dts/*.dtb /boot
+    $ sudo make modules_install
+    $ sudo make headers_install
+    $ sudo make firmware_install
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
 
-    git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
-    cd linux
-    make odroidc_defconfig
-    make clean
-    make -j 4 uImage modules
-    make meson8b_odroidc.dtb
-    sudo make modules_install
-    sudo cp arch/arm/boot/uImage /media/boot
-    sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
+    $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
+    $ cd linux
+    $ make odroidc_defconfig
+    $ make clean
+    $ make -j 4 uImage modules
+    $ make meson8b_odroidc.dtb
+    $ sudo make modules_install
+    $ sudo cp arch/arm/boot/uImage /media/boot
+    $ sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
 
 ## [aufs integration](http://aufs.sourceforge.net/)
 
@@ -80,28 +80,28 @@ As I sad before, docker will speed up significantly if the kernel supports the [
 
 ### Full integration into the linux kernel sources (3.10.x): 
   
-    cd <kernel source directory>
-    git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
-    cd aufs3-standalone.git
-    git checkout origin/aufs3.10
-    cp -rp *.patch fs include Documentation ../
-    cd ..
-    cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
+    $ cd <kernel source directory>
+    $ git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
+    $ cd aufs3-standalone.git
+    $ git checkout origin/aufs3.10
+    $ cp -rp *.patch fs include Documentation ../
+    $ cd ..
+    $ cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
 
 ### Minimal integration into the linux kernel sources (3.14.x): 
   
-    cd <kernel source directory>
-    git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
-    cd aufs3-standalone.git
-    git checkout origin/aufs3.14
-    cp -rp *.patch fs Documentation ../
-    cp include/uapi/linux/aufs_type.h ../include/linux/
-    cd ..
-    cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
+    $ cd <kernel source directory>
+    $ git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
+    $ cd aufs3-standalone.git
+    $ git checkout origin/aufs3.14
+    $ cp -rp *.patch fs Documentation ../
+    $ cp include/uapi/linux/aufs_type.h ../include/linux/
+    $ cd ..
+    $ cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
 
 The aufs release numbering corresponds to the kernel version, so you may checkout `origin/aufs3.14` for a linux 3.14.x kernel source code. The `3.10` aufs comes with two branches, `3.10` and `3.10.x`. Unfortunately, the aufs developers decided to discontinue the support for kernels below 3.14 with the beginning of 2015 and removed the information that `3.10.x` branch has to be used for kernel versions starting with 3.10.26.  
 
-    # make oldconfig
+    $ make oldconfig
     ...
       Aufs (Advanced multi layered unification filesystem) support (AUFS_FS) [N/m/y/?] (NEW) m
         Maximum number of branches
@@ -123,9 +123,8 @@ The aufs release numbering corresponds to the kernel version, so you may checkou
         Fuse fs as an aufs branch (AUFS_BR_FUSE) [N/y/?] (NEW) y
         Hfsplus as an aufs branch (AUFS_BR_HFSPLUS) [Y/n/?] (NEW) y
         Debug aufs (AUFS_DEBUG) [N/y/?] (NEW) n
-    #
-    # configuration written to .config
-    #
+    
+    $ configuration written to .config
 
 This will add the aufs related kernel configuration items to your existing config. Please choose 'm' for the aufs support.
 
@@ -135,26 +134,26 @@ I've experienced in two of three kernel integrations that not all make targets c
 
 Start with an unpatched kernel
 
-    sudo make clean
-    sudo make zImage
-    sudo make modules
-    sudo make <model>.dtb
-    sudo make headers_install
-    sudo make firmware_install
-    sudo cp <model>.dtb /boot (or /media/boot)
-    sudo make clean
+    $ sudo make clean
+    $ sudo make zImage
+    $ sudo make modules
+    $ sudo make <model>.dtb
+    $ sudo make headers_install
+    $ sudo make firmware_install
+    $ sudo cp <model>.dtb /boot (or /media/boot)
+    $ sudo make clean
 
 Continue with the [minimal aufs integration] (https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#minimal-integration-into-the-linux-kernel-sources-314x) and build the kernel image.
 
-    sudo make clean
-    sudo make [uz]Image
-    sudo cp [uz]Image /boot (or /media/boot)
+    $ sudo make clean
+    $ sudo make [uz]Image
+    $ sudo cp [uz]Image /boot (or /media/boot)
 
 Copy the missing include files and build the modules
 
-    (cd aufs3-standalone.git; cp -rp include ../)
-    make modules
-    make modules_install
+    $ (cd aufs3-standalone.git; cp -rp include ../)
+    $ make modules
+    $ make modules_install
 
 ## OverlayFS
 
@@ -168,7 +167,7 @@ Now it's time to recompile and install the new kernel.
 
 If everything went well the docker service will run on your device and listens for service requests. 
 
-    utilite@armh0:~# sudo docker info
+    $ sudo docker info
     Containers: 1
     Images: 27
     Storage Driver: aufs
@@ -186,9 +185,19 @@ If everything went well the docker service will run on your device and listens f
 
 ## Which docker base image to take?
 
-Most of the docker images are made for the x86 platform, so running
+Most of the docker images are made for the x86 platform and docker itself isn't platform aware, although the docker images know on which platform they have been created
 
-    sudo docker run ubuntu /bin/echo 'Hello world'
+    $ sudo docker images
+    REPOSITORY                TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
+    <none>                    <none>              d8115ff9b785        22 hours ago        301.5 MB
+    armv7/armhf-ubuntu_core   14.04               c11f1521cacf        2 weeks ago         159 MB
+    $ sudo docker inspect d8115ff9b785 | jq '.[] | .Architecture'
+    "arm"
+
+
+So running
+
+    $ sudo docker run ubuntu /bin/echo 'Hello world'
 
 will yield
 
@@ -196,7 +205,7 @@ will yield
 
 Most of the docker images for ARMv7 devices in the docker registry have a name starting with `armhf-...`. You may search for them:
 
-    utilite@armh0:~# sudo docker search armhf-
+    $ sudo docker search armhf-
     NAME                          DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
     mazzolino/armhf-debian        Debian Wheezy base image for armhf devices      4                    
     mazzolino/armhf-ubuntu        Ubuntu-Core images for armhf (ARMv7) devices    4                    
@@ -226,7 +235,7 @@ Most of the docker images for ARMv7 devices in the docker registry have a name s
 
 I publish my docker images using the armv7 profile on [dockerhub](https://registry.hub.docker.com/repos/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
 
-    cubox@cbxi:~$ sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
+    $ sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     Unable to find image 'armv7/armhf-ubuntu_core:latest' locally
     Pulling repository armv7/armhf-ubuntu_core
     c3802ac1b0ad: Download complete 
@@ -235,7 +244,7 @@ I publish my docker images using the armv7 profile on [dockerhub](https://regist
 
 This time I've used a different device which hasn't downloaded the image before. It will be part of the local image cache now:
 
-    cubox@cbxi:~$ sudo docker images
+    $ sudo docker images
     REPOSITORY                TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
     armv7/armhf-ubuntu_core   latest              c3802ac1b0ad        About an hour ago   163.5 MB
 
@@ -249,53 +258,46 @@ There are lots of excellent resources helping you to get a better understanding 
 
 and subscribe to the weekly docker [newsletter](https://www.docker.com/subscribe_newsletter/).
 
-# Updating docker from 1.0.1 to 1.4.0
+# Updating from docker version 1.0.1
 
-You may have experinced a tedious bug in docker 1.0.1 which will from time to time prevent containers from starting:
+You may have experienced a tedious bug in docker 1.0.1 which will from time to time prevent containers from starting:
 
-    utilite@armh0:~# sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
+    $ sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     2015/01/15 17:57:10 finalize namespace drop capabilities operation not permitted
 
-This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in docker version 1.4.0. You can build docker 1.4.0 from source with docker 1.0.1 but you need [patched sources](https://github.com/umiddelb/docker) (thanks to <https://github.com/resin-io/docker>), otherwise the build-in fuse will prevent docker from starting:
+This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in docker version 1.4.0. You can build docker 1.4.0 from source with docker 1.0.1 but you need [patched sources](https://github.com/resin-io/docker), otherwise the build-in fuse will prevent docker from starting:
 
     FATA[0000] The Docker runtime currently only supports amd64 (not arm). This will change in the future. Aborting.
 
-The docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) will guide you how to build the docker binary from source, but you may start with
+The docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) will guide you how to build the docker binary from source.
 
-    git clone https://github.com/umiddelb/docker.git
-    cd docker
-    sudo make build
-    ... 
+The docker developers recently [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making docker 32 bit safe. You can build docker for ARMv7 with the latest original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform and then:
+
+    $ git clone https://github.com/docker/docker.git
+    $ cd docker
+    $ curl -L https://github.com/umiddelb/armhf/raw/master/Dockerfile.armv7 > Dockerfile
+    $ make build
+    $ make binary
+    ...
+
+I expect this 'feature' will find its way into the docker 1.5.0 release.
 
 It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final docker binary [here](https://github.com/umiddelb/docker/raw/master/bin/docker), if you start feeling tired.  
 
 The binary itself is linked statically, it will run on other linux flavours as well (e.g. fedora or archlinux):
 
-    utilite@armh0:/usr/bin# file docker
+    $ file /usr/bin/docker
     docker: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=9cd5e6aa0821ee3129eea367a3362725e6fa4bee, not stripped
 
 Just replace the existing docker binary in `/usr/bin` with the new one and you're done:
 
-    utilite@armh0:~# sudo docker version
-    Client version: 1.4.0-dev
-    Client API version: 1.16
+    $ sudo docker version
+    Client version: 1.4.1-dev
+    Client API version: 1.17
     Go version (client): go1.3.3
-    Git commit (client): 5fa4392-dirty
+    Git commit (client): 18d8fe1-dirty
     OS/Arch (client): linux/arm
-    Server version: 1.4.0-dev
-    Server API version: 1.16
+    Server version: 1.4.1-dev
+    Server API version: 1.17
     Go version (server): go1.3.3
-    Git commit (server): 5fa4392-dirty
-
-# Updating docker to HEAD 
-
-The docker developers [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making docker 32 bit safe. You can build docker for ARMv7 with the original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform:
-
-    git clone https://github.com/docker/docker.git
-    cd docker
-    curl -L https://github.com/umiddelb/armhf/raw/master/Dockerfile.armv7 > Dockerfile
-    make build
-    make binary
-    ...
-
-I expect this 'feature' will find its way into the docker 1.5.0 release.
+    Git commit (server): 18d8fe1-dirty
