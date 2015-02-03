@@ -51,7 +51,9 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ git clone https://github.com/SolidRun/linux-imx6-3.14
     $ cd linux-imx6-3.14
     $ make imx_v7_cbi_hb_defconfig
+
     $ make menuconfig
+
     $ make clean
     $ make -j 4 zImage
     $ make -j 4 imx6q-cubox-i.dtb imx6dl-cubox-i.dtb imx6dl-hummingboard.dtb imx6q-hummingboard.dtb
@@ -67,6 +69,9 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     $ cd linux
     $ make odroidc_defconfig
+
+    $ make menuconfig
+
     $ make clean
     $ make -j 4 uImage modules
     $ make meson8b_odroidc.dtb
