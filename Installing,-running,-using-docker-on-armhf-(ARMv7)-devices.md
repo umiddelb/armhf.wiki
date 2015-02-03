@@ -193,7 +193,7 @@ If everything went well the docker service will run on your device and listens f
 
 ## Which docker base image to take?
 
-Most of the docker images are made for the x86 platform and docker itself isn't platform aware, although the docker images know on which platform they have been created
+Most of the docker images are made for the x86 platform and docker itself isn't platform aware, although the docker images know on which platform they have been created:
 
     $ sudo docker images
     REPOSITORY                TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
