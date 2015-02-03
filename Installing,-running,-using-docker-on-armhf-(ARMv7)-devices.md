@@ -23,6 +23,7 @@ Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, wh
 
 will be you friend.
 
+![output of check-config](https://raw.githubusercontent.com/umiddelb/armhf/master/img/check-config.png)
 
 
 # Compile your custom linux kernel
