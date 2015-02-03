@@ -285,14 +285,12 @@ The docker developers recently [removed](https://github.com/docker/docker/commit
     $ make binary
     ...
 
-I expect this 'feature' will find its way into the docker 1.5.0 release.
-
 It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final docker binary [here](https://github.com/umiddelb/docker/raw/master/bin/docker), if you start feeling tired.  
 
 The binary itself is linked statically, it will run on other linux flavours as well (e.g. fedora or archlinux):
 
     $ file /usr/bin/docker
-    docker: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=9cd5e6aa0821ee3129eea367a3362725e6fa4bee, not stripped
+    /usr/bin/docker-1.4.1: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=99d81b435c19058c32cb735ce8321282ff59ee63, not stripped
 
 Just replace the existing docker binary in `/usr/bin` with the new one and you're done:
 
