@@ -310,18 +310,54 @@ Just replace the existing docker binary in `/usr/bin` with the new one and you'r
 
 # Installing docker on fedora 21 (armhfp)
 
-Unfortunately there is no rpm package for docker available on armhfp, you can start with. So the installation procedure is a little bit longer:
+Unfortunately there is no rpm package for docker available on armhfp, you can start with. So the installation procedure is a little bit longer (most of the steps can be adapted from the source package):
 
-    sudo yum install rpm-build
-    sudo yum install glibc-static
-    sudo rpmbuild --rebuild http://copr-be.cloud.fedoraproject.org/results/gipawu/kernel-aufs/fedora-21-x86_64/aufs-util-3.9-1.fc20/aufs-util-3.9-1.fc21.src.rpm
-    sudo rpm -i /root/rpmbuild/RPMS/armv7hl/aufs-util-3.9-1.fc21.armv7hl.rpm 
-    sudo yum install lxc bridge-utils device-mapper device-mapper-libs libsqlite3x docker-registry docker-storage-setup
-    mkdir docker
-    cd docker
-    wget ftp://fr2.rpmfind.net/linux/fedora/linux/development/rawhide/source/SRPMS/d/docker-io-1.4.1-7.fc22.src.rpm
-    rpm2cpio docker-io-1.4.1-7.fc22.src.rpm | cpio -idmv
-    tar -xzf v1.4.1.tar.gz
+    $ sudo yum install rpm-build
+    $ sudo yum install glibc-static
+    $ sudo rpmbuild --rebuild http://copr-be.cloud.fedoraproject.org/results/gipawu/kernel-aufs/fedora-21-x86_64/aufs-util-3.9-1.fc20/aufs-util-3.9-1.fc21.src.rpm
+    $ sudo rpm -i /root/rpmbuild/RPMS/armv7hl/aufs-util-3.9-1.fc21.armv7hl.rpm 
+    $ sudo yum install lxc bridge-utils device-mapper device-mapper-libs libsqlite3x docker-registry docker-storage-setup
+    $ mkdir docker
+    $ cd docker
+    $ wget ftp://fr2.rpmfind.net/linux/fedora/linux/development/rawhide/source/SRPMS/d/docker-io-1.4.1-7.fc22.src.rpm
+    $ rpm2cpio docker-io-1.4.1-7.fc22.src.rpm | cpio -idmv
+    $ tar -xzf v1.4.1.tar.gz
+    $ curl -L https://github.com/umiddelb/armhf/raw/master/bin/docker-1.4.1 > docker
+
+The installation procedure is derived from `docker-io-1.4.1-7.fc22.src.rpm::docker-io.spec`
+
+    # install the docker binary
+    $ sudo install -p -m 755 docker /usr/bin/docker
+
+    # install bash completion
+    $ sudo install -p -m 644 docker-1.4.1/contrib/completion/bash/docker /usr/share/bash-completion/completions
+
+    # install container logrotate cron script
+    $ sudo install -p -m 755 docker-logrotate.sh /etc/cron.daily/docker-logrotate
+
+    # install vim syntax highlighting
+    $ sudo install -p -m 644 docker-1.4.1/contrib/syntax/vim/doc/dockerfile.txt /usr/share/vim/vimfiles/doc
+    $ sudo install -p -m 644 docker-1.4.1/contrib/syntax/vim/ftdetect/dockerfile.vim /usr/share/vim/vimfiles/ftdetect
+    $ sudo install -p -m 644 docker-1.4.1/contrib/syntax/vim/syntax/dockerfile.vim /usr/share/vim/vimfiles/syntax
+
+    # install udev rules
+    $ sudo install -p docker-1.4.1/contrib/udev/80-docker.rules /etc/udev/rules.d
+
+    # install systemd/init scripts
+    $ sudo install -p -m 644 docker.service /usr/lib/systemd/system
+
+    # for additional args
+    $ sudo install -p -m 644 docker.sysconfig /etc/sysconfig/docker
+    $ sudo install -p -m 644 docker-network.sysconfig /etc/sysconfig/docker-network
+    $ sudo install -p -m 644 docker-storage.sysconfig /etc/sysconfig/docker-storage
+
+    # install docker config directory
+    $ sudo install -dp /etc/docker
+
+    $ getent passwd dockerroot > /dev/null || sudo /usr/sbin/useradd -r -d /var/lib/docker -s /sbin/nologin -c "Docker User" dockerroot
+    $ sudo /bin/systemctl enable docker.service
+
+
  
 
        
