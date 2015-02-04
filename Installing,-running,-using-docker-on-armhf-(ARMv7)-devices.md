@@ -310,7 +310,7 @@ Just replace the existing docker binary in `/usr/bin` with the new one and you'r
 
 # Installing docker on fedora 21 (armhfp)
 
-Unfortunately there is no rpm package for docker available on armhfp, you can start with. So the installation procedure is a little bit longer (most of the steps can be adapted from the source package):
+Unfortunately there is no rpm package for docker available on armhfp, you can start with. So the installation procedure is a little bit longer (most of the steps can be derived from the source package `docker-io-1.4.1-7.fc22.src.rpm`):
 
     $ sudo yum install rpm-build
     $ sudo yum install glibc-static
