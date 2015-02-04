@@ -307,3 +307,21 @@ Just replace the existing docker binary in `/usr/bin` with the new one and you'r
     Server API version: 1.17
     Go version (server): go1.3.3
     Git commit (server): 18d8fe1-dirty
+
+# Installing docker on fedora 21 (armhfp)
+
+Unfortunately there is no rpm package for docker available on armhfp, you can start with. So the installation procedure is a little bit longer:
+
+    sudo yum install rpm-build
+    sudo yum install glibc-static
+    sudo rpmbuild --rebuild http://copr-be.cloud.fedoraproject.org/results/gipawu/kernel-aufs/fedora-21-x86_64/aufs-util-3.9-1.fc20/aufs-util-3.9-1.fc21.src.rpm
+    sudo rpm -i /root/rpmbuild/RPMS/armv7hl/aufs-util-3.9-1.fc21.armv7hl.rpm 
+    sudo yum install lxc bridge-utils device-mapper device-mapper-libs libsqlite3x docker-registry docker-storage-setup
+    mkdir docker
+    cd docker
+    wget ftp://fr2.rpmfind.net/linux/fedora/linux/development/rawhide/source/SRPMS/d/docker-io-1.4.1-7.fc22.src.rpm
+    rpm2cpio docker-io-1.4.1-7.fc22.src.rpm | cpio -idmv
+    tar -xzf v1.4.1.tar.gz
+ 
+
+       
