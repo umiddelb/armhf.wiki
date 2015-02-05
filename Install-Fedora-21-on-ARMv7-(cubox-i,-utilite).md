@@ -13,5 +13,7 @@
     sudo mount -t proc /proc ./rootfs/proc
     sudo cp /proc/mounts ./rootfs/etc/mtab
     sudo chroot ./rootfs
-    
-    
+
+    echo nameserver 8.8.8.8 > /etc/resolv.conf
+    yum -y upgrade
+    yum -y install gcc make git
