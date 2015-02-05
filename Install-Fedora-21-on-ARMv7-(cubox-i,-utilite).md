@@ -27,6 +27,10 @@
     echo nameserver 8.8.8.8 > /etc/resolv.conf
 
     (cd /etc/systemd/system/getty.target.wants; ln -sf /usr/lib/systemd/system/serial-getty\@.service serial-getty@ttyS0.service)
+    echo DEVICE=eth0 > /etc/sysconfig/network-scripts/ifcfg-eth0
+    echo BOOTPROTO=dhcp >> /etc/sysconfig/network-scripts/ifcfg-eth0
+    echo ONBOOT=yes >> /etc/sysconfig/network-scripts/ifcfg-eth0
+    echo USERCTL=no >> /etc/sysconfig/network-scripts/ifcfg-eth0
 
     yum -y upgrade
     yum -y install gcc make git
@@ -45,3 +49,10 @@
     make modules_install firmware_install
     cp arch/arm/boot/uImage /media/boot
     sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
+    exit
+
+    sudo umount  ./rootfs/dev/pts
+    sudo umount  ./rootfs/dev
+    sudo umount  ./rootfs/sys
+    sudo umount  ./rootfs/proc
+
