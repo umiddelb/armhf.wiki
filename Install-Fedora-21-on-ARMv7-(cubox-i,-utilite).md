@@ -27,3 +27,13 @@
     make modules_install headers_install firmware_install
     cp arch/arm/boot/uImage /media/boot
     sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
+
+    localedef -i en_GB -c -f UTF-8 en_GB.UTF-8
+    localedef -i de_DE -c -f UTF-8 de_DE.UTF-8
+    localectl set-locale LANG=en_GB.utf8
+    ln -sf /usr/share/zoneinfo/right/Europe/Berlin localtime
+    echo odroid-c1 > /etc/hostname
+    echo "127.0.0.1       odroid-c localhost" >> /etc/hosts
+    adduser odroid
+    passwd odroid
+    usermod -aG adm,cdrom odroid
