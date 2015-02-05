@@ -17,3 +17,10 @@
     echo nameserver 8.8.8.8 > /etc/resolv.conf
     yum -y upgrade
     yum -y install gcc make git
+    cd /root
+    mkdir kernel
+    cd kernel
+    git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
+    cd linux
+    make odroidc_defconfig
+    
