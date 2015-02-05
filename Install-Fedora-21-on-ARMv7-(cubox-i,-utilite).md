@@ -23,4 +23,8 @@
     git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     cd linux
     make odroidc_defconfig
-    
+    make -j 4 uImage modules
+    make meson8b_odroidc.dtb
+    make modules_install headers_install firmware_install
+    cp arch/arm/boot/uImage /media/boot
+    sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
