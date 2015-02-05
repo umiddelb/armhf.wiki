@@ -26,6 +26,8 @@
     echo "127.0.0.1       odroid-c localhost" >> /etc/hosts
     echo nameserver 8.8.8.8 > /etc/resolv.conf
 
+    (cd /etc/systemd/system/getty.target.wants; ln -sf /usr/lib/systemd/system/getty\@.service serial-getty@ttyS0.service)
+
     yum -y upgrade
     yum -y install gcc make git
     yum -y install screen wireless-tools ncurses-devel rcs bc lzop ntp usbutils most sysfsutils kernel-tools
