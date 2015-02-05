@@ -6,7 +6,7 @@
     sudo losetup -r /dev/loop3 Fedora-Minimal-armhfp-21-5-sda.raw -o $((1251328*512))
     sudo mount /dev/loop3 /mnt
     cd /mnt
-    sudo find * | sudo cpio -dump ./rootfs
+    sudo find * | sudo cpio -dump .../rootfs
     sudo mount -o bind /dev ./rootfs/dev
     sudo mount -o bind /dev/pts ./rootfs/dev/pts
     sudo mount -t sysfs /sys ./rootfs/sys
