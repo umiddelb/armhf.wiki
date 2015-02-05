@@ -13,9 +13,24 @@
     sudo cp /proc/mounts ./rootfs/etc/mtab
     sudo chroot ./rootfs
 
+    localedef -i en_GB -c -f UTF-8 en_GB.UTF-8
+    localedef -i de_DE -c -f UTF-8 de_DE.UTF-8
+    localectl set-locale LANG=en_GB.utf8
+    ln -sf /usr/share/zoneinfo/right/Europe/Berlin localtime
+
+    adduser odroid
+    passwd odroid
+    usermod -aG adm,cdrom odroid
+
+    echo odroid-c1 > /etc/hostname
+    echo "127.0.0.1       odroid-c localhost" >> /etc/hosts
     echo nameserver 8.8.8.8 > /etc/resolv.conf
+
     yum -y upgrade
     yum -y install gcc make git
+    yum -y install screen wireless-tools ncurses-devel rcs bc lzop ntp usbutils most sysfsutils kernel-tools
+    yum clean all
+
     cd /root
     mkdir kernel
     cd kernel
@@ -28,13 +43,3 @@
     make modules_install firmware_install
     cp arch/arm/boot/uImage /media/boot
     sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
-
-    localedef -i en_GB -c -f UTF-8 en_GB.UTF-8
-    localedef -i de_DE -c -f UTF-8 de_DE.UTF-8
-    localectl set-locale LANG=en_GB.utf8
-    ln -sf /usr/share/zoneinfo/right/Europe/Berlin localtime
-    echo odroid-c1 > /etc/hostname
-    echo "127.0.0.1       odroid-c localhost" >> /etc/hosts
-    adduser odroid
-    passwd odroid
-    usermod -aG adm,cdrom odroid
