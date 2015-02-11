@@ -289,7 +289,7 @@ The docker developers recently [removed](https://github.com/docker/docker/commit
     $ make binary
     ...
 
-It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final docker binary [here](https://github.com/umiddelb/armhf/raw/master/bin/docker-1.4.1), if you start feeling tired.  
+It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final docker binary [here](https://github.com/umiddelb/armhf/raw/master/bin/docker-1.5.0), if you start feeling tired.  
 
 The binary itself is linked statically, it will run on other linux flavours as well (e.g. fedora or archlinux):
 
@@ -323,7 +323,7 @@ Unfortunately there is no rpm package for docker available on armhfp, you can st
     $ wget ftp://fr2.rpmfind.net/linux/fedora/linux/development/rawhide/source/SRPMS/d/docker-io-1.4.1-7.fc22.src.rpm
     $ rpm2cpio docker-io-1.4.1-7.fc22.src.rpm | cpio -idmv
     $ tar -xzf v1.4.1.tar.gz
-    $ curl -L https://github.com/umiddelb/armhf/raw/master/bin/docker-1.4.1 > docker
+    $ curl -L https://github.com/umiddelb/armhf/raw/master/bin/docker-1.5.0 > docker
 
 The installation procedure is derived from `docker-io-1.4.1-7.fc22.src.rpm::docker-io.spec`
 
