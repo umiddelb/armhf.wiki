@@ -9,7 +9,7 @@ Get and install the ubuntu 14.04.1 install image mentioned [here](https://github
 
 ## Verify that your WiFi device is AP-mode capable
 
-You may verify the device's ability to run the AP-mode with `sudo iw list` and look for the section starting with
+You may verify the device's ability to run in AP-mode with `sudo iw list` and look for the section starting with
 
     ...
     Supported interface modes:
