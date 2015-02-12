@@ -177,20 +177,19 @@ Now it's time to recompile and install the new kernel.
 If everything went well the docker service will run on your device and listens for service requests. 
 
     $ sudo docker info
-    Containers: 1
-    Images: 27
+    Containers: 0
+    Images: 0
     Storage Driver: aufs
      Root Dir: /var/lib/docker/aufs
-     Dirs: 29
+     Backing Filesystem: extfs
+     Dirs: 0
     Execution Driver: native-0.2
-    Kernel Version: 3.10.17-cm-fx6-1-beta2-aufs-uli-00001-g7e3884f-dirty
+    Kernel Version: 3.10.66-aufs
     Operating System: Ubuntu 14.04.1 LTS
     CPUs: 4
-    Total Memory: 1.965 GiB
-    Name: armh0
-    ID: QI6U:MTAS:MG7O:J3IT:UEJ4:WG4Y:ESCM:AYDQ:UZ3M:2ECW:SYIH:KAUX
-    Username: armv7
-    Registry: [https://index.docker.io/v1/]
+    Total Memory: 983.4 MiB
+    Name: odroid-c1
+    ID: 324D:YXY2:2XQP:CATB:KIQD:AFXA:UZBQ:IEPO:WSB5:3Y2R:O5QU:FRDU
 
 ## Which docker base image to take?
 
