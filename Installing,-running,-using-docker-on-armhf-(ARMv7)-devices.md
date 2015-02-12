@@ -280,34 +280,40 @@ This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in do
 
 The docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) will guide you how to build the docker binary from source.
 
-The docker developers recently [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making docker 32 bit safe. You can build docker for ARMv7 with the latest original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform and then:
+Starting with [release 1.5.0](http://blog.docker.com/2015/02/docker-1-5-ipv6-support-read-only-containers-stats-named-dockerfiles-and-more/) the docker developers [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making docker 32 bit safe. You can build docker for ARMv7 with the latest original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform and then:
 
-    $ git clone https://github.com/docker/docker.git
+    $ git clone -b 'v1.5.0' --single-branch https://github.com/docker/docker.git
     $ cd docker
     $ curl -L https://github.com/umiddelb/armhf/raw/master/Dockerfile.armv7 > Dockerfile
     $ make build
     $ make binary
+    $ sudo service docker.io stop
+    $ sudo cp bundles/1.5.0/binary/docker-1.5.0 /usr/bin
+    $ (cd /usr/bin; sudo mv docker _docker; sudo ln -s docker-1.5.0 docker) 
+    $ sudo service docker.io start
     ...
 
 It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final docker binary [here](https://github.com/umiddelb/armhf/raw/master/bin/docker-1.5.0), if you start feeling tired.  
 
 The binary itself is linked statically, it will run on other linux flavours as well (e.g. fedora or archlinux):
 
-    $ file /usr/bin/docker
-    /usr/bin/docker-1.4.1: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=99d81b435c19058c32cb735ce8321282ff59ee63, not stripped
+    $ file /usr/bin/docker-1.5.0 
+    /usr/bin/docker-1.5.0: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=eef157201c4e1d888d09770a8187edf956605176, not stripped
+
 
 Just replace the existing docker binary in `/usr/bin` with the new one and you're done:
 
     $ sudo docker version
-    Client version: 1.4.1-dev
+    [sudo] password for umiddelb: 
+    Client version: 1.5.0
     Client API version: 1.17
-    Go version (client): go1.3.3
-    Git commit (client): 18d8fe1-dirty
+    Go version (client): go1.4.1
+    Git commit (client): a8a31ef-dirty
     OS/Arch (client): linux/arm
-    Server version: 1.4.1-dev
+    Server version: 1.5.0
     Server API version: 1.17
-    Go version (server): go1.3.3
-    Git commit (server): 18d8fe1-dirty
+    Go version (server): go1.4.1
+    Git commit (server): a8a31ef-dirty
 
 # Installing docker on fedora 21 (armhfp)
 
