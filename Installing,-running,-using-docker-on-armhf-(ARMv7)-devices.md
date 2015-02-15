@@ -14,7 +14,7 @@ Ubuntu 14.04.1 includes a docker.io package (which is actually version 1.0.1).
 
     $ sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
 
-will install the binary, start-up scripts, etc.. But it is very likely that the docker service won't start successfully after installing. Usually there is a specific kernel feature not available on which docker relies on.
+will install the binary, start-up scripts, etc.. But it is very likely that the docker service won't start successfully after installing. Usually there is a specific kernel feature not available which docker relies on.
 
 # See what's missing
 
