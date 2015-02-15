@@ -22,7 +22,7 @@ Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, wh
 
     $ curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | CONFIG=/path/to/.config /bin/bash
 
-will be you friend.
+will be your friend.
 
 ![output of check-config](https://raw.githubusercontent.com/umiddelb/armhf/master/img/check-config.png)
 
