@@ -85,7 +85,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
 ## [aufs integration](http://aufs.sourceforge.net/)
 
-As I sad before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
+As I said before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
 
 ### Full integration into the linux kernel sources (3.10.x): 
   
