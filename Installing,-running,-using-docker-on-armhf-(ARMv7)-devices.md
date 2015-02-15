@@ -1,5 +1,5 @@
 # Synopsis
-This How-To describes useful things if you want to run [docker](https://www.docker.com/) on the ARMv7 based devices. I don't aim to compete with existing tutorials, they do all a great job. But you shouldn't expect to run the examples mentioned in these tutorials on you ARM device. At the end you should be able to run the examples in a slightly modified way. 
+This How-To describes useful things if you want to run [docker](https://www.docker.com/) on ARMv7 based devices. I don't aim to compete with existing tutorials, they all do a great job. But you shouldn't expect to run the examples mentioned in these tutorials on you ARM device. At the end you should be able to run the examples in a slightly modified way. 
 
 
 # Before you start
