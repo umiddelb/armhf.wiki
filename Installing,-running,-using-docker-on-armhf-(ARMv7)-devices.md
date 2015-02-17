@@ -97,6 +97,19 @@ The ODROID kernel sources für U3 have already integrated aufs support!
     $ sudo make modules_install
     $ sudo cp arch/arm/boot/zImage /media/boot
 
+## [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
+
+    $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroidxu3-3.10.y
+    $ cd linux 
+    $ make odroidxu3_defconfig
+
+    $ make menuconfig
+
+    $ make clean
+    $ make -j 4
+    $ sudo make modules_install
+    $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/exynos5422-odroidxu3.dtb /media/boot
+
 ## [aufs integration](http://aufs.sourceforge.net/)
 
 As I said before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
