@@ -83,6 +83,20 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ sudo cp arch/arm/boot/uImage /media/boot
     $ sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
 
+## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
+The ODROID kernel sources für U3 have already integrated aufs support!
+
+    $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroid-3.8.y
+    $ cd linux 
+    $ make odroidu_defconfig
+
+    $ make menuconfig
+
+    $ make clean
+    $ make -j 4
+    $ sudo make modules_install
+    $ sudo cp arch/arm/boot/zImage /media/boot
+
 ## [aufs integration](http://aufs.sourceforge.net/)
 
 As I said before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
@@ -362,8 +376,3 @@ The installation procedure is derived from `docker-io-1.4.1-7.fc22.src.rpm::dock
 
     $ getent passwd dockerroot > /dev/null || sudo /usr/sbin/useradd -r -d /var/lib/docker -s /sbin/nologin -c "Docker User" dockerroot
     $ sudo /bin/systemctl enable docker.service
-
-
- 
-
-       
