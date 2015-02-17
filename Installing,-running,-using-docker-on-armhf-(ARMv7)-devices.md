@@ -143,26 +143,26 @@ I've experienced in two of three kernel integrations that not all of the make ta
 
 Start with an unpatched kernel
 
-    $ sudo make clean
-    $ sudo make zImage
-    $ sudo make modules
-    $ sudo make <model>.dtb
+    $ make clean
+    $ make zImage
+    $ make modules
+    $ make <model>.dtb
     $ sudo make headers_install
     $ sudo make firmware_install
     $ sudo cp <model>.dtb /boot (or /media/boot)
-    $ sudo make clean
+    $ make clean
 
 Continue with the [minimal aufs integration] (https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#minimal-integration-into-the-linux-kernel-sources-314x) and build the kernel image.
 
-    $ sudo make clean
-    $ sudo make [uz]Image
+    $ make clean
+    $ make [uz]Image
     $ sudo cp [uz]Image /boot (or /media/boot)
 
 Copy the missing include files and build the modules
 
     $ (cd aufs3-standalone.git; cp -rp include ../)
     $ make modules
-    $ make modules_install
+    $ sudo make modules_install
 
 ## OverlayFS
 
