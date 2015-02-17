@@ -1,7 +1,7 @@
     sudo mkfs.vfat -L boot /dev/mmcblk0p1 
     sudo mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=1024 -b 4096 -L rootfs -U e139ce78-9841-40fe-8823-96a304a09859 /dev/mmcblk0p2 
     sudo mount /dev/mmcblk0p2 ./rootfs
-    mkdir -p ./rootfs/media/boot
+    sudo mkdir -p ./rootfs/media/boot
     sudo mount /dev/mmcblk0p1 ./rootfs/media/boot
 
     curl -L http://cdimage.ubuntu.com/ubuntu-core/releases/14.04/release/ubuntu-core-14.04.1-core-armhf.tar.gz | sudo tar --numeric-owner -xpzvf - -C rootfs/
