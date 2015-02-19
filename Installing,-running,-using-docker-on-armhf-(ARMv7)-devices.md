@@ -78,7 +78,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
     $ make clean
     $ make -j 4 uImage modules
-    $ make meson8b_odroidc.dtb
+    $ make dtbs
     $ sudo make modules_install
     $ sudo cp arch/arm/boot/uImage /media/boot
     $ sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
