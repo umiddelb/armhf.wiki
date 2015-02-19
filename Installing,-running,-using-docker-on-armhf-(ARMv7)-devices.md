@@ -166,7 +166,7 @@ This will add the aufs related kernel configuration items to your existing confi
 
 ### What if you get compiler/make errors
 
-I've experienced in two of three kernel integrations that not all of the make targets can be build successfully with the [complete integration](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#full-integration-into-the-linux-kernel-sources-310x) of the aufs sources. In this case you may step ahead in the following order:
+I've experienced in two of four kernel integrations that not all of the make targets can be build successfully with the [complete integration](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#full-integration-into-the-linux-kernel-sources-310x) of the aufs sources. In this case you may step ahead in the following order:
 
 Start with an unpatched kernel
 
