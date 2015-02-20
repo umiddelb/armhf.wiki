@@ -122,7 +122,7 @@ As I said before, docker will speed up significantly if the kernel supports the 
     $ git checkout origin/aufs3.10.x
     $ cp -rp *.patch fs include Documentation ../
     $ cd ..
-    $ cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
+    $ cat aufs3-kbuild.patch aufs3-base.patch aufs3-mmap.patch aufs3-standalone.patch | patch -p1
 
 ### Minimal integration into the linux kernel sources (3.14.x): 
   
@@ -133,7 +133,7 @@ As I said before, docker will speed up significantly if the kernel supports the 
     $ cp -rp *.patch fs Documentation ../
     $ cp include/uapi/linux/aufs_type.h ../include/linux/
     $ cd ..
-    $ cat ./aufs3-kbuild.patch ./aufs3-base.patch ./aufs3-mmap.patch ./aufs3-standalone.patch | patch -p1
+    $ cat aufs3-kbuild.patch aufs3-base.patch aufs3-mmap.patch aufs3-standalone.patch | patch -p1
 
 The aufs release numbering corresponds to the kernel version, so you may checkout `origin/aufs3.14` for a linux 3.14.x kernel source code. The `3.10` aufs comes with two branches, `3.10` and `3.10.x`. Unfortunately, the aufs developers decided to discontinue the support for kernels below 3.14 with the beginning of 2015 and removed the information that `3.10.x` branch has to be used for kernel versions starting with 3.10.26.  
 
