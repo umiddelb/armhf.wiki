@@ -8,7 +8,7 @@ I'm running ubuntu 14.04.1 on my ARMv7 based devices, which makes it easier to i
 
 You shouldn't be afraid of compiling a customized linux kernel, since the most vendor specific linux kernels don't include support for the aufs filesystem. Although docker will run on kernels without aufs, it will love aufs enabled platforms (and you will love them as well). Furthermore some vendors may not include all features needed for docker to run properly with their default kernel configuration.  
 
-# Install Docker form the ubuntu Repository
+# Install Docker from the ubuntu Repository
 
 Ubuntu 14.04.1 includes a docker.io package (which is actually version 1.0.1).
 
