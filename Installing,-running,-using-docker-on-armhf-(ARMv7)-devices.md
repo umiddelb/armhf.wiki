@@ -69,7 +69,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ sudo make firmware_install
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
-The latest ODROID kernel sources für C1 have integrated docker and aufs support now! 
+The latest ODROID kernel sources für C1 have integrated docker and aufs support now! There is no need to alter any of the kernel options via `make menuconfig`.
 
     $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     $ cd linux
