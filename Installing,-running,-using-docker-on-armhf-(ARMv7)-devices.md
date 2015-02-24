@@ -20,7 +20,7 @@ will install the binary, start-up scripts, etc.. But it is very likely that the 
 
 Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why the docker daemon refuses to start. The docker developers provide a (bash-) shell script querying if all docker related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified in the environment variable `CONFIG`. So 
 
-    $ curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | CONFIG=/path/to/.config /bin/bash
+    $ curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | /bin/bash /path/to/.config
 
 will be your friend.
 
