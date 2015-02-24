@@ -114,27 +114,16 @@ The ODROID kernel sources für U3 have already integrated aufs support!
 
 As I said before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
 
-### Full integration into the linux kernel sources (3.10.26 and above): 
+### Integration into the linux kernel sources (3.10.26 and above): 
   
     $ cd <kernel source directory>
     $ git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
     $ cd aufs3-standalone.git
-    $ git checkout origin/aufs3.10.x
-    $ rm include/uapi/linux/Kbuild # this will keep your kernel sources config management from being damaged 
+    $ git checkout origin/aufs3.10   # 3.10 .. 3.10.25
+    $ git checkout origin/aufs3.10.x # 3.10.26 and above
+    $ git checkout origin/aufs3.14   # 3.14
+    $ rm include/uapi/linux/Kbuild   # this will keep your kernel sources config management from being damaged 
     $ cp -rp *.patch fs include Documentation ../
-    $ cd ..
-    $ cat aufs3-kbuild.patch aufs3-base.patch aufs3-mmap.patch aufs3-standalone.patch | patch -p1
-
-### Minimal integration into the linux kernel sources (3.14):
-If you experience compiler/make errors, this integration will help you to compile the kernel image at least. 
-  
-    $ cd <kernel source directory>
-    $ git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
-    $ cd aufs3-standalone.git
-    $ git checkout origin/aufs3.14
-    $ rm include/uapi/linux/Kbuild # this will keep your kernel sources config management from being damaged 
-    $ cp -rp *.patch fs Documentation ../
-    $ cp include/uapi/linux/aufs_type.h ../include/linux/
     $ cd ..
     $ cat aufs3-kbuild.patch aufs3-base.patch aufs3-mmap.patch aufs3-standalone.patch | patch -p1
 
@@ -166,33 +155,6 @@ The aufs release numbering corresponds to the kernel version, so you may checkou
     $ configuration written to .config
 
 This will add the aufs related kernel configuration items to your existing config. Please choose 'm' for the aufs support.
-
-### What if you get compiler/make errors
-
-I've experienced in two of four kernel integrations that not all of the make targets can be build successfully with the [complete integration](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#full-integration-into-the-linux-kernel-sources-310x) of the aufs sources. In this case you may step ahead in the following order:
-
-Start with an unpatched kernel
-
-    $ make clean
-    $ make zImage
-    $ make modules
-    $ make <model>.dtb
-    $ sudo make headers_install
-    $ sudo make firmware_install
-    $ sudo cp <model>.dtb /boot (or /media/boot)
-    $ make clean
-
-Continue with the [minimal aufs integration] (https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#minimal-integration-into-the-linux-kernel-sources-314x) and build the kernel image.
-
-    $ make clean
-    $ make [uz]Image
-    $ sudo cp [uz]Image /boot (or /media/boot)
-
-Copy the missing include files and build the modules
-
-    $ (cd aufs3-standalone.git; cp -rp include ../)
-    $ make modules
-    $ sudo make modules_install
 
 ## OverlayFS
 
