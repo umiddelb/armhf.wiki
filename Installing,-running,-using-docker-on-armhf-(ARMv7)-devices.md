@@ -131,6 +131,7 @@ As I said before, docker will speed up significantly if the kernel supports the 
     $ git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
     $ cd aufs3-standalone.git
     $ git checkout origin/aufs3.14
+    $ rm include/uapi/linux/Kbuild # this will keep your kernel sources config management from being damaged 
     $ cp -rp *.patch fs Documentation ../
     $ cp include/uapi/linux/aufs_type.h ../include/linux/
     $ cd ..
