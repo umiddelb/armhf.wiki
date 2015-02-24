@@ -74,9 +74,6 @@ The latest ODROID kernel sources für C1 have integrated docker and aufs support
     $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     $ cd linux
     $ make odroidc_defconfig
-
-    $ make menuconfig
-
     $ make clean
     $ make -j 4 uImage modules
     $ make dtbs
