@@ -112,7 +112,7 @@ The ODROID kernel sources für U3 have already integrated aufs support!
 
 As I said before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
 
-### Integration into the linux kernel sources (3.10.26 and above): 
+### Integration into the linux kernel sources: 
   
     $ cd <kernel source directory>
     $ git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
