@@ -18,7 +18,7 @@ will install the binary, start-up scripts, etc.. But it is very likely that the 
 
 # See what's missing
 
-Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why the docker daemon refuses to start. The docker developers provide a (bash-) shell script querying if all docker related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified in the environment variable `CONFIG`. So 
+Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why the docker daemon refuses to start. The docker developers provide a (bash-) shell script querying if all docker related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified on the command line. So 
 
     $ curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | /bin/bash /dev/stdin /path/to/.config
 
@@ -69,6 +69,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ sudo make firmware_install
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
+The latest ODROID kernel sources für C1 have integrated docker and aufs support now! 
 
     $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     $ cd linux
