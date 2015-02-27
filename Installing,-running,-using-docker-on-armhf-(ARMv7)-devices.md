@@ -29,7 +29,7 @@ will be your friend.
 
 # Compile your custom linux kernel
 
-Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. Be careful, this will overwrite the default kernel image. You may consider to take a backup of your actual kernel.
+Many vendors publish their (slightly) modified kernel sources for their ARM devices and instructions how to install the compiled kernel image. I use the following instructions for compiling the kernel sources. To do this, you need to install a compiler tool-chain (`make`, `gcc`, ...) and some '3rd party' tools (`bc, lzop`, `u-boot-tools`). Be careful, this will overwrite the default kernel image. You may consider to take a backup of your actual kernel.
 
 `make menuconfig` gives you a much more user-friendly interface then editing the `.config` with you preferred text editor.
 
