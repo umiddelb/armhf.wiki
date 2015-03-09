@@ -4,13 +4,13 @@ This How-To describes useful things if you want to run [docker](https://www.dock
 
 # Before you start
 
-I'm running ubuntu 14.04.1 on my ARMv7 based devices, which makes it easier to install and run docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc., if you run fedora 21 you can continue [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#installing-docker-on-fedora-21-armhfp)). I've created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland and compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
+I'm running ubuntu 14.04.2 on my ARMv7 based devices, which makes it easier to install and run docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc., if you run fedora 21 you can continue [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#installing-docker-on-fedora-21-armhfp)). I've created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland and compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
 
 You shouldn't be afraid of compiling a customized linux kernel, since the most vendor specific linux kernels don't include support for the aufs filesystem. Although docker will run on kernels without aufs, it will love aufs enabled platforms (and you will love them as well). Furthermore some vendors may not include all features needed for docker to run properly with their default kernel configuration.  
 
 # Install Docker from the ubuntu Repository
 
-Ubuntu 14.04.1 includes a docker.io package (which is actually version 1.0.1).
+Ubuntu 14.04.2 includes a docker.io package (which is actually version 1.0.1).
 
     $ sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
 
@@ -175,7 +175,7 @@ If everything went well the docker service will run on your device and listens f
      Dirs: 0
     Execution Driver: native-0.2
     Kernel Version: 3.10.66-aufs
-    Operating System: Ubuntu 14.04.1 LTS
+    Operating System: Ubuntu 14.04.2 LTS
     CPUs: 4
     Total Memory: 983.4 MiB
     Name: odroid-c1
@@ -316,9 +316,13 @@ Unfortunately there is no rpm package for docker available on armhfp, you can st
     $ sudo yum install lxc bridge-utils device-mapper device-mapper-libs libsqlite3x docker-registry docker-storage-setup
     $ mkdir docker
     $ cd docker
-    $ wget ftp://fr2.rpmfind.net/linux/fedora/linux/development/rawhide/source/SRPMS/d/docker-io-1.4.1-7.fc22.src.rpm
-    $ rpm2cpio docker-io-1.4.1-7.fc22.src.rpm | cpio -idmv
-    $ tar -xzf v1.4.1.tar.gz
+    # $ wget ftp://fr2.rpmfind.net/linux/fedora/linux/development/rawhide/source/SRPMS/d/docker-io-1.4.1-7.fc22.src.rpm
+    # $ rpm2cpio docker-io-1.4.1-7.fc22.src.rpm | cpio -idmv
+    # $ tar -xzf v1.4.1.tar.gz
+    $ wget http://fr2.rpmfind.net/linux/fedora/linux/development/rawhide/source/SRPMS/d/docker-io-1.5.0-18.git92e632c.fc23.src.rpm
+    $ rpm2cpio docker-io-1.5.0-18.git92e632c.fc23.src.rpm | cpio -idmv
+    $ tar -xzf docker-92e632c.tar.gz
+
     $ curl -L https://github.com/umiddelb/armhf/raw/master/bin/docker-1.5.0 > docker
 
 The installation procedure is derived from `docker-io-1.4.1-7.fc22.src.rpm::docker-io.spec`
