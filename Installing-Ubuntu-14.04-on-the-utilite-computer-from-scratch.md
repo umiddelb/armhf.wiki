@@ -201,7 +201,7 @@ You can extract the archive like this:
 
     sudo mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=1024 -b 4096 -L rootfs /dev/sdb1
     sudo mount /dev/sdb1 /mnt
-    curl -L https://www.dropbox.com/sh/1ln93hvod4tki5s/AACovafORlsmXUO3fsahJpD1a/trusty.tar.bz2?dl=0 | sudo tar --numeric-owner -xpjf - -C /mnt
+    curl -L https://www.dropbox.com/s/o2f7smyu3kb263d/trusty.tar.bz2?dl=0 | sudo tar --numeric-owner -xpjf - -C /mnt
 
 Please do not forget to regenerate the ssh host keys after booting into the new environment:
 
