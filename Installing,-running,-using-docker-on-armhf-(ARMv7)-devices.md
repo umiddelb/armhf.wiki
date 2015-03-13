@@ -156,7 +156,7 @@ This will add the aufs related kernel configuration items to your existing confi
 
 ## OverlayFS
 
-Nowadays docker also supports OverlayFS introduced with the 3.18 linux kernel. So if you've managed to run linux 3.18 on your arm device OverlayFS could be a replacement for aufs. 
+Nowadays docker also supports OverlayFS introduced with the 3.18 linux kernel. So if you've managed to run linux 3.18 on your arm device OverlayFS could be a replacement for aufs. This [blogpost](http://blog.thestateofme.com/2015/03/09/using-overlay-file-system-with-docker-on-ubuntu/) may help you to set up docker with OverlayFS.
 
 Now it's time to recompile and install the new kernel.
 
