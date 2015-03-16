@@ -4,7 +4,7 @@ This How-To describes useful things if you want to run [docker](https://www.dock
 
 # Before you start
 
-I'm running ubuntu 14.04.2 on my ARMv7 based devices, which makes it easier to install and run docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc., if you run fedora 21 you can continue [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#installing-docker-on-fedora-21-armhfp)). I've created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland and compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
+I'm running ubuntu 14.04.2 on my ARMv7 based devices, which makes it easier to install and run docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc., if you run fedora 21 you can continue [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#installing-docker-on-fedora-21-armhfp)). I created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland, then compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
 
 You shouldn't be afraid of compiling a customized linux kernel, since the most vendor specific linux kernels don't include support for the aufs filesystem. Although docker will run on kernels without aufs, it will love aufs enabled platforms (and you will love them as well). Furthermore some vendors may not include all features needed for docker to run properly with their default kernel configuration.  
 
@@ -14,11 +14,11 @@ Ubuntu 14.04.2 includes a docker.io package (which is actually version 1.0.1).
 
     $ sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
 
-will install the binary, start-up scripts, etc.. But it is very likely that the docker service won't start successfully after installing. Usually there is a specific kernel feature not available which docker relies on.
+will install the binary, start-up scripts, etc.. But, it is very likely that the docker service won't start successfully after installing. Usually there is a specific kernel feature not available which docker relies on.
 
 # See what's missing
 
-Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why the docker daemon refuses to start. The docker developers provide a (bash-) shell script querying if all docker related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified on the command line. So 
+Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why the docker daemon refuses to start. The docker developers provide a (bash-) shell script which queries whether all Docker-related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified on the command line. So 
 
     $ curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | /bin/bash /dev/stdin /path/to/.config
 
