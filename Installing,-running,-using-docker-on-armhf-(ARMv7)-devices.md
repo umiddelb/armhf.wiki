@@ -1,5 +1,7 @@
 # Synopsis
-This tutorial describes useful things if you want to run [docker](https://www.docker.com/) on ARMv7 based devices. I don't aim to compete with existing tutorials, they all do a great job. But you shouldn't expect to run the examples mentioned in these tutorials on you ARM device. At the end you should be able to run the examples in a slightly modified way. The people from the ODROID Magazine kindly published this tutorial in their [2015-03 issue](http://forum.odroid.com/viewtopic.php?f=7&t=11052).   
+This tutorial describes useful things if you want to run [docker](https://www.docker.com/) on ARMv7 based devices. I don't aim to compete with existing tutorials, they all do a great job. But you shouldn't expect to run the examples mentioned in these tutorials on you ARM device. At the end you should be able to run the examples in a slightly modified way. 
+
+The people from the ODROID Magazine kindly published this tutorial in their [2015-03 issue](http://forum.odroid.com/viewtopic.php?f=7&t=11052).   
 
 
 # Before you start
