@@ -277,8 +277,8 @@ Starting with [release 1.5.0](http://blog.docker.com/2015/02/docker-1-5-ipv6-sup
     $ git clone -b 'v1.5.0' --single-branch https://github.com/docker/docker.git
     $ cd docker
     $ curl -L https://github.com/umiddelb/armhf/raw/master/Dockerfile.armv7 > Dockerfile
-    $ make build
-    $ make binary
+    $ sudo make build
+    $ sudo make binary
     $ sudo service docker.io stop
     $ sudo cp bundles/1.5.0/binary/docker-1.5.0 /usr/bin
     $ (cd /usr/bin; sudo mv docker _docker; sudo ln -s docker-1.5.0 docker) 
