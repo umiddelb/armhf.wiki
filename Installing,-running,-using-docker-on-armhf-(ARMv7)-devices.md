@@ -106,7 +106,7 @@ The ODROID kernel sources für U3 have already integrated aufs support!
     $ make menuconfig
 
     $ make clean
-    $ make -j 4
+    $ make -j 8
     $ sudo make modules_install
     $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/exynos5422-odroidxu3.dtb /media/boot
 
