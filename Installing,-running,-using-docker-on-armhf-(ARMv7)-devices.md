@@ -71,7 +71,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ sudo make firmware_install
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
-The latest ODROID kernel sources für C1 have integrated docker and aufs support now! There is no need to alter any of the kernel options via `make menuconfig`.
+The ODROID kernel sources for C1 have integrated docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
 
     $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     $ cd linux
@@ -84,14 +84,11 @@ The latest ODROID kernel sources für C1 have integrated docker and aufs support
     $ sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
-The ODROID kernel sources für U3 have already integrated aufs support!
+The ODROID kernel sources for U3 have integrated docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
 
     $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroid-3.8.y
     $ cd linux 
     $ make odroidu_defconfig
-
-    $ make menuconfig
-
     $ make clean
     $ make -j 4
     $ sudo make modules_install
