@@ -84,7 +84,7 @@ The ODROID kernel sources for C1 have integrated docker and aufs. There is no ne
     $ sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
-The ODROID kernel sources for U3 have integrated docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
+The ODROID kernel sources for U3 have integrated docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. Even more, if you have installed a recent ODROID image on your U3, you don't need to compile the kernel either. Just install the packages and update the docker binary.
 
     $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroid-3.8.y
     $ cd linux 
