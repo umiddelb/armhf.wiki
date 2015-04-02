@@ -1,14 +1,14 @@
 # Synopsis
-This tutorial describes useful things if you want to run [docker](https://www.docker.com/) on ARMv7 based devices. I don't aim to compete with existing tutorials, they all do a great job. But you shouldn't expect to run the examples mentioned in these tutorials on you ARM device. At the end you should be able to run the examples in a slightly modified way. 
+This tutorial describes useful things if you want to run [Docker](https://www.docker.com/) on ARMv7 based devices. I don't aim to compete with existing tutorials, they all do a great job. But you shouldn't expect to run the examples mentioned in these tutorials on you ARM device. At the end you should be able to run the examples in a slightly modified way. 
 
 The people from the ODROID Magazine kindly published this tutorial in their [2015-03 issue](http://forum.odroid.com/viewtopic.php?f=7&t=11052).   
 
 
 # Before you start
 
-I'm running ubuntu 14.04.2 on my ARMv7 based devices, which makes it easier to install and run docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc., if you run fedora 21 you can continue [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#installing-docker-on-fedora-21-armhfp)). I created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland, then compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
+I'm running ubuntu 14.04.2 on my ARMv7 based devices, which makes it easier to install and run Docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc., if you run fedora 21 you can continue [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#installing-docker-on-fedora-21-armhfp)). I created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland, then compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
 
-You shouldn't be afraid of compiling a customized linux kernel, since the most vendor specific linux kernels don't include support for the aufs filesystem. Although docker will run on kernels without aufs, it will love aufs enabled platforms (and you will love them as well). Furthermore some vendors may not include all features needed for docker to run properly with their default kernel configuration.  
+You shouldn't be afraid of compiling a customized linux kernel, since the most vendor specific linux kernels don't include support for the aufs filesystem. Although Docker will run on kernels without aufs, it will love aufs enabled platforms (and you will love them as well). Furthermore some vendors may not include all features needed for Docker to run properly with their default kernel configuration.  
 
 # Install Docker from the ubuntu Repository
 
@@ -16,11 +16,11 @@ Ubuntu 14.04.2 includes a docker.io package (which is actually version 1.0.1).
 
     $ sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
 
-will install the binary, start-up scripts, etc.. But, it is very likely that the docker service won't start successfully after installing. Usually there is a specific kernel feature not available which docker relies on.
+will install the binary, start-up scripts, etc.. But, it is very likely that the Docker service won't start successfully after installing. Usually there is a specific kernel feature not available which Docker relies on.
 
 # See what's missing
 
-Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why the docker daemon refuses to start. The docker developers provide a (bash-) shell script which queries whether all Docker-related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified on the command line. So 
+Running `/usr/bin/docker -D -d` will give you a clue about the actual reason, why the Docker daemon refuses to start. The Docker developers provide a (bash-) shell script which queries whether all Docker-related requirements are met by a particular kernel config. [check-config.sh](https://github.com/docker/docker/blob/master/contrib/check-config.sh) will either check the config of the running kernel (accessible via `/proc/config.gz`) or will try to read the kernel source's config file specified on the command line. So 
 
     $ curl -L https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh | /bin/bash /dev/stdin /path/to/.config
 
@@ -71,7 +71,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ sudo make firmware_install
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
-The ODROID kernel sources for C1 have integrated docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
+The ODROID kernel sources for C1 have integrated Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
 
     $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     $ cd linux
@@ -84,7 +84,7 @@ The ODROID kernel sources for C1 have integrated docker and aufs. There is no ne
     $ sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
-The ODROID kernel sources for U3 have integrated docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. Even more, if you have installed a recent ODROID image on your U3, you don't need to compile the kernel either. Just install the packages and update the docker binary.
+The ODROID kernel sources for U3 have integrated Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. Even more, if you have installed a recent ODROID image on your U3, you don't need to compile the kernel either. Just install the packages and update the Docker binary.
 
     $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroid-3.8.y
     $ cd linux 
@@ -109,7 +109,7 @@ The ODROID kernel sources for U3 have integrated docker and aufs. There is no ne
 
 ## [aufs integration](http://aufs.sourceforge.net/)
 
-As I said before, docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
+As I said before, Docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far. 
 
 ### Integration into the linux kernel sources: 
   
@@ -155,15 +155,15 @@ This will add the aufs related kernel configuration items to your existing confi
 
 ## OverlayFS
 
-Nowadays docker also supports OverlayFS introduced with the 3.18 linux kernel. So if you've managed to run linux 3.18 on your arm device OverlayFS could be a replacement for aufs. This [blogpost](http://blog.thestateofme.com/2015/03/09/using-overlay-file-system-with-docker-on-ubuntu/) may help you to set up docker with OverlayFS.
+Nowadays Docker also supports OverlayFS introduced with the 3.18 linux kernel. So if you've managed to run linux 3.18 on your arm device OverlayFS could be a replacement for aufs. This [blogpost](http://blog.thestateofme.com/2015/03/09/using-overlay-file-system-with-docker-on-ubuntu/) may help you to set up Docker with OverlayFS.
 
 Now it's time to recompile and install the new kernel.
 
-# First steps with docker
+# First steps with Docker
 
-## Try docker with your customized kernel
+## Try Docker with your customized kernel
 
-If everything went well the docker service will run on your device and listens for service requests. 
+If everything went well the Docker service will run on your device and listens for service requests. 
 
     $ sudo docker info
     Containers: 0
@@ -180,9 +180,9 @@ If everything went well the docker service will run on your device and listens f
     Name: odroid-c1
     ID: 324D:YXY2:2XQP:CATB:KIQD:AFXA:UZBQ:IEPO:WSB5:3Y2R:O5QU:FRDU
 
-## Which docker base image to take?
+## Which Docker base image to take?
 
-Most of the docker images are made for the x86 platform and docker itself isn't platform aware, although the docker images know on which platform they have been created:
+Most of the Docker images are made for the x86 platform and docker itself isn't platform aware, although the Docker images know on which platform they have been created:
 
     $ sudo docker images
     REPOSITORY                TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
@@ -200,7 +200,7 @@ will yield
 
     FATA[0205] Error response from daemon: Cannot start container 9b55520a44ad4c069cc577afa51983713afb8e96ebe55a736e0819706b94f10b: exec format error 
 
-Most of the docker images for ARMv7 devices in the docker registry have a name starting with `armhf-...`. You may search for them:
+Most of the Docker images for ARMv7 devices in the Docker registry have a name starting with `armhf-...`. You may search for them:
 
 ```
 $ sudo docker search armhf-
@@ -231,7 +231,7 @@ zsoltm/ubuntu-armhf           Ubuntu 14.04.1 minimal install, latest upd...   0
 armv7/armhf-fedora            minimal fedora docker images for the ARMv7...   0                    
 mazzolino/armhf-prosody       Secured Prosody XMPP server for armhf (ARM...   0      
 ```
-I publish my docker images using the armv7 profile on [dockerhub](https://registry.hub.docker.com/repos/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
+I publish my Docker images using the armv7 profile on [dockerhub](https://registry.hub.docker.com/repos/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
 
     $ sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     Unable to find image 'armv7/armhf-ubuntu_core:latest' locally
@@ -246,30 +246,30 @@ This time I've used a different device which hasn't downloaded the image before.
     REPOSITORY                TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
     armv7/armhf-ubuntu_core   latest              c3802ac1b0ad        About an hour ago   163.5 MB
 
-## Become more familiar with docker
+## Become more familiar with Docker
 
-There are lots of excellent resources helping you to get a better understanding of docker. You may visit
+There are lots of excellent resources helping you to get a better understanding of Docker. You may visit
 
 * <http://docs.docker.com/userguide/>
 * <http://kencochrane.net/blog/2013/08/the-docker-guidebook/>
 * ...
 
-and subscribe to the weekly docker [newsletter](https://www.docker.com/subscribe_newsletter/).
+and subscribe to the weekly Docker [newsletter](https://www.docker.com/subscribe_newsletter/).
 
-# Updating from docker version 1.0.1
+# Updating from Docker version 1.0.1
 
-You may have experienced a tedious bug in docker 1.0.1 which will from time to time prevent containers from starting:
+You may have experienced a tedious bug in Docker 1.0.1 which will from time to time prevent containers from starting:
 
     $ sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     2015/01/15 17:57:10 finalize namespace drop capabilities operation not permitted
 
-This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in docker version 1.4.0. You can build docker 1.4.0 from source with docker 1.0.1 but you need [patched sources](https://github.com/resin-io/docker), otherwise the build-in fuse will prevent docker from starting:
+This [bug](https://github.com/docker/docker/issues/4556) seems to be fixed in Docker version 1.4.0. You can build Docker 1.4.0 from source with Docker 1.0.1 but you need [patched sources](https://github.com/resin-io/docker), otherwise the build-in fuse will prevent Docker from starting:
 
     FATA[0000] The Docker runtime currently only supports amd64 (not arm). This will change in the future. Aborting.
 
-The docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) will guide you how to build the docker binary from source.
+The Docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) will guide you how to build the Docker binary from source.
 
-Starting with [release 1.5.0](http://blog.docker.com/2015/02/docker-1-5-ipv6-support-read-only-containers-stats-named-dockerfiles-and-more/) the docker developers [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making docker 32 bit safe. You can build docker for ARMv7 with the latest original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform and then:
+Starting with [release 1.5.0](http://blog.docker.com/2015/02/docker-1-5-ipv6-support-read-only-containers-stats-named-dockerfiles-and-more/) the Docker developers [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making Docker 32 bit safe. You can build Docker for ARMv7 with the latest original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform and then:
 
     $ git clone -b 'v1.5.0' --single-branch https://github.com/docker/docker.git
     $ cd docker
@@ -282,7 +282,7 @@ Starting with [release 1.5.0](http://blog.docker.com/2015/02/docker-1-5-ipv6-sup
     $ sudo service docker.io start
     ...
 
-It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final docker binary [here](https://github.com/umiddelb/armhf/raw/master/bin/docker-1.5.0), if you start feeling tired.  
+It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final Docker binary [here](https://github.com/umiddelb/armhf/raw/master/bin/docker-1.5.0), if you start feeling tired.  
 
 The binary itself is linked statically, it will run on other linux flavours as well (e.g. fedora or archlinux):
 
@@ -290,7 +290,7 @@ The binary itself is linked statically, it will run on other linux flavours as w
     /usr/bin/docker-1.5.0: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=eef157201c4e1d888d09770a8187edf956605176, not stripped
 
 
-Just replace the existing docker binary in `/usr/bin` with the new one and you're done:
+Just replace the existing Docker binary in `/usr/bin` with the new one and you're done:
 
     $ sudo docker version
     [sudo] password for umiddelb: 
@@ -304,9 +304,9 @@ Just replace the existing docker binary in `/usr/bin` with the new one and you'r
     Go version (server): go1.4.1
     Git commit (server): a8a31ef-dirty
 
-# Installing docker on fedora 21 (armhfp)
+# Installing Docker on fedora 21 (armhfp)
 
-Unfortunately there is no rpm package for docker available on armhfp, you can start with. So the installation procedure is a little bit longer (most of the steps can be derived from the source package `docker-io-1.4.1-7.fc22.src.rpm`):
+Unfortunately there is no rpm package for Docker available on armhfp, you can start with. So the installation procedure is a little bit longer (most of the steps can be derived from the source package `docker-io-1.4.1-7.fc22.src.rpm`):
 
     $ sudo yum install rpm-build
     $ sudo yum install glibc-static
@@ -326,7 +326,7 @@ Unfortunately there is no rpm package for docker available on armhfp, you can st
 
 The installation procedure is derived from `docker-io-1.4.1-7.fc22.src.rpm::docker-io.spec`
 
-    # install the docker binary
+    # install the Docker binary
     $ sudo install -p -m 755 docker /usr/bin/docker
 
     # install bash completion
@@ -351,7 +351,7 @@ The installation procedure is derived from `docker-io-1.4.1-7.fc22.src.rpm::dock
     $ sudo install -p -m 644 docker-network.sysconfig /etc/sysconfig/docker-network
     $ sudo install -p -m 644 docker-storage.sysconfig /etc/sysconfig/docker-storage
 
-    # install docker config directory
+    # install Docker config directory
     $ sudo install -dp /etc/docker
 
     $ getent passwd dockerroot > /dev/null || sudo /usr/sbin/useradd -r -d /var/lib/docker -s /sbin/nologin -c "Docker User" dockerroot
