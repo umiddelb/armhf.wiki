@@ -202,32 +202,33 @@ Most of the Docker images for ARMv7 devices in the Docker registry have a name s
 
 ```
 $ sudo docker search armhf-
+umiddelb@armh0:~$ sudo docker search armhf-
 NAME                          DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
-mazzolino/armhf-debian        Debian Wheezy base image for armhf devices      4                    
-mazzolino/armhf-ubuntu        Ubuntu-Core images for armhf (ARMv7) devices    4                    
-armv7/armhf-archlinux         archlinux arm docker image for the ARMv7(a...   2                    
+mazzolino/armhf-ubuntu        Ubuntu-Core images for armhf (ARMv7) devices    4
+armv7/armhf-ubuntu            'official' ubuntu docker images for the AR...   4
+mazzolino/armhf-debian        Debian Wheezy base image for armhf devices      4
+armv7/armhf-archlinux         archlinux arm docker image for the ARMv7(a...   3
+armv7/armhf-ubuntu_core       ubuntu core docker images for the ARMv7(ar...   2
+hominidae/armhf-ubuntu        ubuntu trusty/14.04 image (minbase) for ar...   2
+armv7/armhf-fedora            minimal fedora 21, 20 docker images for th...   1
+hominidae/armhf-wheezy        armhf image of Debian Wheezy, made with de...   1
 armbuild/ubuntu-debootstrap   ARMHF port of ubuntu-debootstrap                1                    [OK]
-armv7/armhf-ubuntu_core       ubuntu core docker images for the ARMv7(ar...   1                    
-hominidae/armhf-ubuntu        ubuntu trusty/14.04 image (minbase) for ar...   1                    
-dehy/armhf-couchdb            ARMHF port of klaemo/couchdb                    0                    
-mazzolino/armhf-tiddlywiki    Tiddywiki5 on NodeJS for armhf (ARMv7) dev...   0                    
-hominidae/armhf-wheezy        armhf image of Debian Wheezy, made with de...   0                    
-dpniel/dekko-armhf            armhf utopic image to build dekko click pa...   0                    
-hominidae/armhf-supervisord   ubuntu trusty/14.04 for armhf architecure ...   0                    
-chanwit/fedora-armhf          Fedora for the armhf architecture               0                    
-mazzolino/armhf-twister       Twister for armhf / armv7 devices               0                    
-jalessio/armhf-ubuntu         Cloned from mazzolino/armhf-ubuntu              0                    
-hominidae/armhf-archlinux     ArchLinux base image for armhf architectur...   0                    
-pshouse/armhf-guacamole       armhf-ubuntu version of hall/guacamole          0                    
-hominidae/armhf-cupsd         armhf image Wheezy, with sshd and cups pri...   0                    
-onlinelabs/armhf-ubuntu                                                       0                    
-mazzolino/armhf-butterfly     Butterfly for armhf (ARMv7) devices             0                    
+dpniel/dekko-armhf            armhf utopic image to build dekko click pa...   0
+troyfontaine/armhf-haproxy    HAProxy for ARMHF                               0
+hominidae/armhf-supervisord   ubuntu trusty/14.04 for armhf architecure ...   0
+mazzolino/armhf-twister       Twister for armhf / armv7 devices               0
+hominidae/armhf-archlinux     ArchLinux base image for armhf architectur...   0
+onlinelabs/armhf-ubuntu                                                       0
+chanwit/fedora-armhf          Fedora for the armhf architecture               0
 moul/armhf-busybox                                                            0                    [OK]
-armv7/armhf-ubuntu            'official' ubuntu docker images for the AR...   0                    
-armv7/armhf-baseimage         ubuntu docker images for the ARMv7(armhf) ...   0                    
-zsoltm/ubuntu-armhf           Ubuntu 14.04.1 minimal install, latest upd...   0                    
-armv7/armhf-fedora            minimal fedora docker images for the ARMv7...   0                    
-mazzolino/armhf-prosody       Secured Prosody XMPP server for armhf (ARM...   0      
+armv7/armhf-baseimage         ubuntu docker images for the ARMv7(armhf) ...   0
+mazzolino/armhf-prosody       Secured Prosody XMPP server for armhf (ARM...   0
+dehy/armhf-couchdb            ARMHF port of klaemo/couchdb                    0
+mazzolino/armhf-tiddlywiki    Tiddywiki5 on NodeJS for armhf (ARMv7) dev...   0
+zsoltm/ubuntu-armhf           Ubuntu 14.04.1 minimal install, latest upd...   0
+mazzolino/armhf-nginx         Nginx image for armhf devices                   0
+troyfontaine/armhf-nginx      Nginx for ARMHF                                 0
+rcarmo/armhf-ubuntu           Ubuntu 14.04.2 for armhf devices                0
 ```
 I publish my Docker images using the armv7 profile on [dockerhub](https://registry.hub.docker.com/repos/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
 
