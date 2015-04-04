@@ -71,7 +71,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ sudo make firmware_install
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
-The ODROID kernel sources for C1 have integrated Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
+The ODROID kernel sources for C1 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
 
     $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     $ cd linux
@@ -84,7 +84,7 @@ The ODROID kernel sources for C1 have integrated Docker and aufs. There is no ne
     $ sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
-The ODROID kernel sources for U3 have integrated Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. Even more, if you have installed a recent ODROID image on your U3, you don't need to compile the kernel either. Just install the packages and update the Docker binary.
+The ODROID kernel sources for U3 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. Even more, if you have installed a recent ODROID image on your U3, you don't need to compile the kernel either. Just install the packages and update the Docker binary.
 
     $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroid-3.8.y
     $ cd linux 
@@ -95,13 +95,11 @@ The ODROID kernel sources for U3 have integrated Docker and aufs. There is no ne
     $ sudo cp arch/arm/boot/zImage /media/boot
 
 ## [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
+The ODROID kernel sources for XU3 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
 
     $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroidxu3-3.10.y
     $ cd linux 
     $ make odroidxu3_defconfig
-
-    $ make menuconfig
-
     $ make clean
     $ make -j 8
     $ sudo make modules_install
