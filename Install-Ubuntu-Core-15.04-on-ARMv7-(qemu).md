@@ -15,10 +15,10 @@ dpkg-reconfigure tzdata
 echo qemu-arm > /etc/hostname
 echo "127.0.0.1       qemu-arm localhost" >> /etc/hosts
 
-echo "deb http://ports.ubuntu.com/ trusty main restricted universe multiverse" > /etc/apt/sources.list
-echo "deb http://ports.ubuntu.com/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list
-echo "deb http://ports.ubuntu.com/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list
-echo "deb http://ports.ubuntu.com/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list
+echo "deb http://ports.ubuntu.com/ vivid main restricted universe multiverse" > /etc/apt/sources.list
+echo "deb http://ports.ubuntu.com/ vivid-security main restricted universe multiverse" >> /etc/apt/sources.list
+echo "deb http://ports.ubuntu.com/ vivid-updates main restricted universe multiverse" >> /etc/apt/sources.list
+echo "deb http://ports.ubuntu.com/ vivid-backports main restricted universe multiverse" >> /etc/apt/sources.list
 echo "nameserver 8.8.8.8" > /etc/resolv.conf
 
 dpkg-divert --local --rename --add /sbin/initctl
@@ -28,12 +28,10 @@ apt-get update
 apt-get -y upgrade
 apt-get -y dist-upgrade
 apt-get -y install software-properties-common u-boot-tools isc-dhcp-client ubuntu-minimal ssh
-apt-get -y install screen curl libncurses5-dev cpufrequtils rcs aptitude make bc lzop man-db ntp usbutils pciutils lsof most sysfsutils linux-firmware linux-firmware-nonfree
+apt-get -y install gcc screen curl libncurses5-dev cpufrequtils rcs aptitude make bc lzop man-db ntp usbutils pciutils lsof most sysfsutils linux-firmware linux-firmware-nonfree
 
-apt-get -y install python-software-properties
-add-apt-repository ppa:ubuntu-toolchain-r/test
-apt-get update
-apt-get -y install gcc
+apt-get linux-image-3.19.0-12-generic linux-headers-3.19.0-12 linux-headers-3.19.0-12-generic
+ln -sf /boot/vmlinuz-3.19.0-12-generic /boot/vmlinuz
 
 rm /sbin/initctl
 dpkg-divert --local --rename --remove /sbin/initctl
