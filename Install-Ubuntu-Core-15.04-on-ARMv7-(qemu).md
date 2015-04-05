@@ -1,1 +1,57 @@
-.
+```
+curl -L http://cdimage.ubuntu.com/ubuntu-core/releases/15.04/beta-2/ubuntu-core-15.04-beta2-core-armhf.tar.gz | sudo tar --numeric-owner -xpzvf -
+
+sudo mount -o bind /dev ./dev
+sudo mount -o bind /dev/pts ./dev/pts
+sudo mount -t sysfs /sys ./sys
+sudo mount -t proc /proc ./proc
+sudo cp /proc/mounts ./etc/mtab
+sudo chroot ./
+
+localedef -i en_GB -c -f UTF-8 en_GB.UTF-8
+localedef -i de_DE -c -f UTF-8 de_DE.UTF-8
+update-locale LANG=en_GB.UTF-8 LC_MESSAGES=POSIX
+dpkg-reconfigure tzdata
+echo qemu-arm > /etc/hostname
+echo "127.0.0.1       qemu-arm localhost" >> /etc/hosts
+
+echo "deb http://ports.ubuntu.com/ trusty main restricted universe multiverse" > /etc/apt/sources.list
+echo "deb http://ports.ubuntu.com/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list
+echo "deb http://ports.ubuntu.com/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list
+echo "deb http://ports.ubuntu.com/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list
+echo "nameserver 8.8.8.8" > /etc/resolv.conf
+
+dpkg-divert --local --rename --add /sbin/initctl
+ln -s /bin/true /sbin/initctl
+
+apt-get update
+apt-get -y upgrade
+apt-get -y dist-upgrade
+apt-get -y install software-properties-common u-boot-tools isc-dhcp-client ubuntu-minimal ssh
+apt-get -y install screen curl libncurses5-dev cpufrequtils rcs aptitude make bc lzop man-db ntp usbutils pciutils lsof most sysfsutils linux-firmware linux-firmware-nonfree
+
+apt-get -y install python-software-properties
+add-apt-repository ppa:ubuntu-toolchain-r/test
+apt-get update
+apt-get -y install gcc
+
+rm /sbin/initctl
+dpkg-divert --local --rename --remove /sbin/initctl
+
+apt-get clean
+
+# vi /etc/fstab
+echo "auto lo" > /etc/network/interfaces.d/lo
+echo "iface lo inet loopback" >> /etc/network/interfaces.d/lo
+echo "auto eth0" >/etc/network/interfaces.d/eth0
+echo "iface eth0 inet dhcp" >>/etc/network/interfaces.d/eth0
+
+adduser qemu
+usermod -aG adm,cdrom,sudo,plugdev qemu
+exit
+
+sudo umount ./dev/pts
+sudo umount ./sys
+sudo umount ./proc
+sudo umount ./dev
+```
