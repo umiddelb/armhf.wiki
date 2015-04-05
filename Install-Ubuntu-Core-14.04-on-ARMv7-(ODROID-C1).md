@@ -35,8 +35,9 @@
     apt-get -y install software-properties-common u-boot-tools isc-dhcp-client ubuntu-minimal ssh
     apt-get -y install screen wireless-tools iw curl libncurses5-dev cpufrequtils rcs aptitude make bc lzop man-db ntp usbutils pciutils lsof most sysfsutils linux-firmware linux-firmware-nonfree
 
-    sudo apt-get -y install python-software-properties
-    sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+    apt-get -y install python-software-properties
+    add-apt-repository ppa:ubuntu-toolchain-r/test
+    apt-get update
     apt-get -y install gcc
 
     apt-key adv --keyserver keyserver.ubuntu.com --recv-keys AB19BAC9
