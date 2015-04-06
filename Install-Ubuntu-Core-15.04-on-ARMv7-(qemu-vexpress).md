@@ -12,6 +12,7 @@ localedef -i en_GB -c -f UTF-8 en_GB.UTF-8
 localedef -i de_DE -c -f UTF-8 de_DE.UTF-8
 update-locale LANG=en_GB.UTF-8 LC_MESSAGES=POSIX
 dpkg-reconfigure tzdata
+
 echo qemu-arm > /etc/hostname
 echo "127.0.0.1       qemu-arm localhost" >> /etc/hosts
 
@@ -26,11 +27,10 @@ ln -s /bin/true /sbin/initctl
 
 apt-get update
 apt-get -y upgrade
-apt-get -y dist-upgrade
 apt-get -y install software-properties-common u-boot-tools isc-dhcp-client ubuntu-minimal ssh
 apt-get -y install gcc screen curl libncurses5-dev cpufrequtils rcs aptitude make bc lzop man-db ntp usbutils pciutils lsof most sysfsutils linux-firmware linux-firmware-nonfree
 
-apt-get linux-image-3.19.0-12-generic linux-headers-3.19.0-12 linux-headers-3.19.0-12-generic
+apt-get -y install linux-generic-lpae
 ln -sf /boot/vmlinuz-3.19.0-12-generic /boot/vmlinuz
 cp /lib/firmware/3.19.0-12-generic/device-tree/vexpress-v2p-ca15-tc1.dtb /boot
 
@@ -44,6 +44,19 @@ echo "auto lo" > /etc/network/interfaces.d/lo
 echo "iface lo inet loopback" >> /etc/network/interfaces.d/lo
 echo "auto eth0" >/etc/network/interfaces.d/eth0
 echo "iface eth0 inet dhcp" >>/etc/network/interfaces.d/eth0
+
+echo "# ttyAMA0 - getty" >/etc/init/ttyAMA0.conf
+echo "#" >>/etc/init/ttyAMA0.conf
+echo "# This service maintains a getty on ttyAMA0" >>/etc/init/ttyAMA0.conf
+echo "" >>/etc/init/ttyAMA0.conf
+echo 'description     "Get a getty on ttyAMA0"' >>/etc/init/ttyAMA0.conf
+echo "" >>/etc/init/ttyAMA0.conf
+echo "start on runlevel [2345]" >>/etc/init/ttyAMA0.conf
+echo "stop on runlevel [016]" >>/etc/init/ttyAMA0.conf
+echo "" >>/etc/init/ttyAMA0.conf
+echo "respawn" >>/etc/init/ttyAMA0.conf
+echo "" >>/etc/init/ttyAMA0.conf
+echo "exec /sbin/getty -L 38400 ttyAMA0" >>/etc/init/ttyAMA0.conf
 
 adduser qemu
 usermod -aG adm,cdrom,sudo,plugdev qemu
