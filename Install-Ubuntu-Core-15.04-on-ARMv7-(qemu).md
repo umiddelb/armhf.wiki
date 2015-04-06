@@ -52,4 +52,13 @@ sudo umount ./dev/pts
 sudo umount ./sys
 sudo umount ./proc
 sudo umount ./dev
+
+dd if=/dev/zero of=../qemu-arm.img bs=1 count=0 seek=8192M
+mkfs.ext4 -O ^has_journal -b 4096 -L rootfs -F ../qemu-arm.img
+sudo mount -o loop ../qemu-arm.img /mnt
+sudo find . | sudo cpio -dump /mnt/
+sudo umount /mnt/
+
+file ../qemu-arm.img
+
 ```
