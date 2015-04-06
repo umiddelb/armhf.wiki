@@ -32,6 +32,7 @@ apt-get -y install gcc screen curl libncurses5-dev cpufrequtils rcs aptitude mak
 
 apt-get linux-image-3.19.0-12-generic linux-headers-3.19.0-12 linux-headers-3.19.0-12-generic
 ln -sf /boot/vmlinuz-3.19.0-12-generic /boot/vmlinuz
+cp /lib/firmware/3.19.0-12-generic/device-tree/vexpress-v2p-ca15-tc1.dtb /boot
 
 rm /sbin/initctl
 dpkg-divert --local --rename --remove /sbin/initctl
