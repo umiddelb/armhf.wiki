@@ -53,19 +53,16 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
     $ (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta2-aufs -d zImage-cm-fx6 uImage-cm-fx6; rm -f zImage-cm-fx6)
 
 ## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
+This kernel config has already enabled everything you need in order to run docker (with the exception of aufs) when `make imx_v7_cbi_hb_defconfig` has finished.  
 
     $ git clone https://github.com/SolidRun/linux-imx6-3.14
     $ cd linux-imx6-3.14
     $ make imx_v7_cbi_hb_defconfig
-
-    $ make menuconfig
-
     $ make clean
     $ make -j 4 zImage
     $ make -j 4 imx6q-cubox-i.dtb imx6dl-cubox-i.dtb imx6dl-hummingboard.dtb imx6q-hummingboard.dtb
     $ make -j 4 modules
-    $ sudo cp arch/arm/boot/zImage /boot
-    $ sudo cp arch/arm/boot/dts/*.dtb /boot
+    $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
     $ sudo make modules_install
     $ sudo make headers_install
     $ sudo make firmware_install
