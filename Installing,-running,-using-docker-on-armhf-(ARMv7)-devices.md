@@ -105,6 +105,7 @@ The ODROID kernel sources for XU3 have integrated support for Docker and aufs. T
 ## [aufs integration](http://aufs.sourceforge.net/)
 
 As I said before, Docker will speed up significantly if the kernel supports the [aufs filesystem](http://aufs.sourceforge.net/). I've used the standalone version (kernel module only) so far.
+
 If you have one of the ODROID devices mentioned above, you can skip this part. Their kernel sources have integrated support for aufs already.  
 
 ### Integration into the linux kernel sources: 
