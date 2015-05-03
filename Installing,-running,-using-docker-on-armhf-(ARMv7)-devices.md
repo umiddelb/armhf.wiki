@@ -287,7 +287,7 @@ It is very likely that the bug mentioned above will interrupt the build process.
 
 The binary itself is linked statically, it will run on other linux flavours as well (e.g. fedora or archlinux):
 
-    $ file /usr/bin/docker-1.5.0 
+    $ file /usr/bin/docker-1.6.0 
     /usr/bin/docker-1.6.0: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=be99014d20c0d4f2079355ddb60fc578b342c510, not stripped
 
 Just replace the existing Docker binary in `/usr/bin` with the new one and you're done:
