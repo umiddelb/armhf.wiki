@@ -68,7 +68,8 @@ This kernel config has already enabled everything you need in order to run docke
     $ sudo make firmware_install
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
-The ODROID kernel sources for C1 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
+The ODROID kernel sources for C1 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. 
+_In the meantime, the default images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the docker upgrade procedure directly._
 
     $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
     $ cd linux
