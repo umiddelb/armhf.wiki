@@ -308,6 +308,6 @@ OS/Arch (server): linux/arm
 
 # Installing Docker on fedora 21 (armhfp)
 
-The fedora developers issued a Docker rpm package for armhfp recently, thanks to vpavlin:
+The fedora developers issued a Docker rpm package for armhfp recently, thanks to @vpavlin:
 
     $ sudo yum install lxc bridge-utils device-mapper device-mapper-libs libsqlite3x docker-registry docker-storage-setup docker-io
