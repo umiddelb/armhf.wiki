@@ -45,8 +45,9 @@
     echo "deb http://deb.odroid.in/ trusty main" >> /etc/apt/sources.list.d/odroid.list
     apt-get update
     apt-get -y install linux-image-c1 bootini
-    cp /boot/uImage-3.10.65-44 /boot/uImage
-    cp /boot/uInitrd-3.10.65-44 /boot/uInitrd
+    cp /boot/uImage-3.10.* /media/boot/uImage
+    cp /boot/uInitrd-3.10* /media/boot/uInitrd
+    cp /boot/meson8b_odroidc.* /media/boot/
 
     rm /sbin/initctl
     dpkg-divert --local --rename --remove /sbin/initctl
