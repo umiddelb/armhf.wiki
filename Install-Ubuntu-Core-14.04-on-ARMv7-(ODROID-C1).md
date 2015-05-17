@@ -81,11 +81,29 @@ echo "exec /sbin/getty -L 115200 ttyS0 vt102" >> /etc/init/ttyS0.conf
 
 adduser ubuntu
 usermod -aG adm,cdrom,sudo,plugdev ubuntu
-exit
+```
+
+# Install Docker
+
+```
+dpkg-divert --local --rename --add /sbin/initctl
+ln -s /bin/true /sbin/initctl
+
+sudo apt-get -y install lxc aufs-tools cgroup-lite apparmor docker.io
+apt-get clean
+service docker.io stop
+curl -sSL https://github.com/umiddelb/armhf/blob/master/bin/docker-1.6.0?raw=true >/usr/bin/docker
+service docker.io start
+
+rm /sbin/initctl
+dpkg-divert --local --rename --remove /sbin/initctl
+
+usermod -aG docker ubuntu
 ```
 
 # Tidy up
 
+    exit
     sudo umount ./rootfs/dev/pts
     sudo umount ./rootfs/sys
     sudo umount ./rootfs/proc
