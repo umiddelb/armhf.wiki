@@ -81,7 +81,6 @@ usermod -aG adm,cdrom,sudo,plugdev ubuntu
 
 ```
 sudo apt-get -y install lxc aufs-tools cgroup-lite apparmor docker.io
-apt-get clean
 service docker.io stop
 curl -sSL https://github.com/umiddelb/armhf/blob/master/bin/docker-1.6.0?raw=true >/usr/bin/docker
 service docker.io start
