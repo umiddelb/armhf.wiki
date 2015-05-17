@@ -64,12 +64,6 @@ apt-get -y install linux-image-c1 bootini
 cp boot/uInitrd-3.10.* /media/boot/uInitrd 
 cp boot/uImage-3.10.* /media/boot/uImage  
 
-apt-get clean
-
-rm /sbin/initctl
-dpkg-divert --local --rename --remove /sbin/initctl
-
-
 echo "auto lo" > /etc/network/interfaces.d/lo
 echo "iface lo inet loopback" >> /etc/network/interfaces.d/lo
 echo "auto eth0" >/etc/network/interfaces.d/eth0
@@ -86,22 +80,20 @@ usermod -aG adm,cdrom,sudo,plugdev ubuntu
 # Install Docker
 
 ```
-dpkg-divert --local --rename --add /sbin/initctl
-ln -s /bin/true /sbin/initctl
-
 sudo apt-get -y install lxc aufs-tools cgroup-lite apparmor docker.io
 apt-get clean
 service docker.io stop
 curl -sSL https://github.com/umiddelb/armhf/blob/master/bin/docker-1.6.0?raw=true >/usr/bin/docker
 service docker.io start
-
-rm /sbin/initctl
-dpkg-divert --local --rename --remove /sbin/initctl
-
 usermod -aG docker ubuntu
 ```
 
 # Tidy up
+
+    apt-get clean
+
+    rm /sbin/initctl
+    dpkg-divert --local --rename --remove /sbin/initctl
 
     exit
     sudo umount ./rootfs/dev/pts
