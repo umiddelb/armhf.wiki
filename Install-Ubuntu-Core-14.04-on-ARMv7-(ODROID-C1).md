@@ -29,7 +29,8 @@
 ```
 locale-gen en_GB.UTF-8
 locale-gen de_DE.UTF-8
-update-locale LANG=en_GB.UTF-8 LC_MESSAGES=POSIX
+export LC_ALL="en_GB.UTF-8"
+update-locale LC_ALL=en_GB.UTF-8 LANG=en_GB.UTF-8 LC_MESSAGES=POSIX
 dpkg-reconfigure locales
 echo "Europe/Berlin" > /etc/timezone
 dpkg-reconfigure -f noninteractive tzdata
