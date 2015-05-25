@@ -121,7 +121,6 @@ If you have one of the ODROID devices mentioned above, you can skip this part. T
     $ git checkout origin/aufs3.14     # 3.14 .. 3.14.20
     $ git checkout origin/aufs3.14.21+ # 3.14.21 .. 3.14.39
     $ git checkout origin/aufs3.14.40+ # 3.14.40 and above
-    $ git checkout origin/aufs4.0      # 4.0 and above
     $ rm include/uapi/linux/Kbuild     # this will keep your kernel sources config management from being damaged 
     $ cp -rp *.patch fs include Documentation ../
     $ cd ..
