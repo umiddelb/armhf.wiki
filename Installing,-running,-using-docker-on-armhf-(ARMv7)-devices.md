@@ -116,10 +116,13 @@ If you have one of the ODROID devices mentioned above, you can skip this part. T
     $ cd <kernel source directory>
     $ git clone git://git.code.sf.net/p/aufs/aufs3-standalone aufs3-standalone.git
     $ cd aufs3-standalone.git
-    $ git checkout origin/aufs3.10   # 3.10 .. 3.10.25
-    $ git checkout origin/aufs3.10.x # 3.10.26 and above
-    $ git checkout origin/aufs3.14   # 3.14
-    $ rm include/uapi/linux/Kbuild   # this will keep your kernel sources config management from being damaged 
+    $ git checkout origin/aufs3.10     # 3.10 .. 3.10.25
+    $ git checkout origin/aufs3.10.x   # 3.10.26 and above
+    $ git checkout origin/aufs3.14     # 3.14 .. 3.14.20
+    $ git checkout origin/aufs3.14.21+ # 3.14.21 .. 3.14.39
+    $ git checkout origin/aufs3.14.40+ # 3.14.40 and above
+    $ git checkout origin/aufs4.0      # 4.0 and above
+    $ rm include/uapi/linux/Kbuild     # this will keep your kernel sources config management from being damaged 
     $ cp -rp *.patch fs include Documentation ../
     $ cd ..
     $ cat aufs3-kbuild.patch aufs3-base.patch aufs3-mmap.patch aufs3-standalone.patch | patch -p1
