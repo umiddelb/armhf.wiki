@@ -254,7 +254,7 @@ This time I've used a different device which hasn't downloaded the image before.
 There are lots of excellent resources helping you to get a better understanding of Docker. You may visit
 
 * <http://docs.docker.com/userguide/>
-* <http://kencochrane.net/blog/2013/08/the-docker-guidebook/>
+* <https://www.youtube.com/watch?v=pYZPd78F4q4>
 * ...
 
 and subscribe to the weekly Docker [newsletter](https://www.docker.com/subscribe_newsletter/).
