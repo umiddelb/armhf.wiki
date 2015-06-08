@@ -6,9 +6,9 @@ The people from the ODROID Magazine kindly published this tutorial in their [201
 
 # Before you start
 
-I'm running ubuntu 14.04.2 on my ARMv7 based devices, which makes it easier to install and run Docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc., if you run fedora 21 you can continue [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#installing-docker-on-fedora-21-armhfp)). I created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland, then compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
+I'm running ubuntu 14.04.2 on my ARMv7 based devices, which makes it easier to install and run Docker. If you prefer to run a different linux flavor, you might experience little deviations (package naming, etc., if you run Fedora 22 you can continue [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#installing-docker-on-fedora-22-armhfp)). I created my ubuntu userland once from scratch and use it among the different ARMv7 devices. Porting ubuntu to a different device means re-using the userland, then compiling/replacing the vendor specific kernel and bootloader. I regularly push my install images to my dropbox (<http://utilite.middelberg.de>, <http://cubox.middelberg.de>, <http://odroid.middelberg.de>).
 
-You shouldn't be afraid of compiling a customized linux kernel, since the most vendor specific linux kernels don't include support for the aufs filesystem. Although Docker will run on kernels without aufs, it will love aufs enabled platforms (and you will love them as well). Furthermore some vendors may not include all features needed for Docker to run properly with their default kernel configuration.  
+You shouldn't be afraid of compiling a customized linux kernel, since the most vendor specific linux kernels don't include support for the aufs filesystem. Although Docker will run on kernels without aufs, it will speed up significantly on aufs enabled platforms. Furthermore some vendors may not include all features needed for Docker to run properly with their default kernel configuration.  
 
 # Install Docker from the ubuntu Repository
 
@@ -308,8 +308,8 @@ Git commit (server): 4749651-dirty
 OS/Arch (server): linux/arm
 ```
 
-# Installing Docker on fedora 21 (armhfp)
+# Installing Docker on Fedora 22 (armhfp)
 
-The fedora developers issued a Docker rpm package for armhfp recently, thanks to @vpavlin:
+The Fedora developers issued a Docker rpm package for armhfp recently, thanks to @vpavlin:
 
     $ sudo yum install lxc bridge-utils device-mapper device-mapper-libs libsqlite3x docker-registry docker-storage-setup docker-io
