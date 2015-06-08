@@ -1,9 +1,8 @@
 # Synopsis
 This How-To describes a way to built and install Ubuntu 14.04 from scratch on the ARMv7 based (Freescale imx.6) utilite computer.
 
-Note a completed binary archive image of Ubuntu 14.04 is referenced within this document. Thus you don't strictly have to follow all these steps yourself to operate Ubuntu 14.04 on the Utilite.
-
 # Before you start
+
 ## Get a serial connection to the utilite computer
 The utilite has two serial connectors, one at the front (`/dev/ttymxc3`) and one at the rear side (`/dev/ttymxc1`).  The one at the front (`/dev/ttymxc3`) is the default console for the firmware (U-Boot), kernel messages und the Linux environment.  I strongly recommend having a serial connection in place; otherwise you cannot interact with the firmware or see what happed when something went wrong. You need a null modem cable (and a serial to USB converter if you computers doesn't have a serial connector).  I’m using `minicom` (Linux) and `putty` (Windows) as terminal emulators when I connect to a serial console. You may read these links als well
 * [Serial console connection with putty](http://www.utilite-computer.com/wiki/index.php/Utilite:_Android:_Serial_console_connection)
@@ -11,11 +10,15 @@ The utilite has two serial connectors, one at the front (`/dev/ttymxc3`) and one
 
 ## Have an ARMv7 build environment
 This How-To assumes, that you are not cross compiling. So you need a viable Linux environment on the ARMv7 platform for building Ubuntu 14.04 and compiling the linux kernel. This environment doesn’t need to be an utilite, you may take any other ARMv7 based device as well. I used the official Ubuntu release (12.04) from utilite on the utilite pro ([Installation Guide](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Installation_and_Update)). You will need the debootstrap package installed and a working compiler toolchain as well.
+
 ## Update the U-Boot firmware to the latest release (optional)
 The latest U-Boot firmware ([Installation Guide](http://www.utilite-computer.com/wiki/index.php/U-Boot_Update)) offers some advantages, like booting from USB. If you don’t have an internal SSD, you will love the opportunity to boot from a different device then uSD. When you update the firmware, you should consider to update the U-Boot environment as well ([Forum Post](http://www.utilite-computer.com/forum/viewtopic.php?p=7696&sid=149c42efe44f08f45f21034196aa7dda#p7696)). You should get familiar with the basic U-Boot commands, in order to boot a different kernel or from a non-default device (boot from SSD, even when uSD is present at boot time).  
+
 ## Have a boot media
 You need of cause a boot media on which you put the Ubuntu 14.04. If you update the U-Boot firmware and environment, this could be any USB storage device, otherwise you need a uSD Card (minimum capacity 4GB, I recommend class 10 or better).   
+
 # Building the Ubuntu 14.04 environment (userland)
+
 ## Step 1: Download and unpack the userland
 Having the environment in place, you can build the Ubuntu userland issuing the following commands (as root). 
 
@@ -51,7 +54,7 @@ Before you are able to install additional Ubuntu packages you need to modify `/e
     deb http://ports.ubuntu.com/ trusty-updates main restricted universe multiverse
     deb http://ports.ubuntu.com/ trusty-backports main restricted universe multiverse
 
-You may want to add some entries to the `/etc/fstab` (boot partition, swap space), but this could also be done, when you have booted into the new environment.
+You may want to add some entries to the `/etc/fstab` (boot partition, swap space), but this could also be done when you have booted into the new environment.
 
 You may also want to modify `/etc/network/interfaces` in order to have the network interfaces up and running, a sample configuration is here:
 
@@ -63,7 +66,7 @@ You may also want to modify `/etc/network/interfaces` in order to have the netwo
     #hwaddress ether 00:01:c0:13:fb:ef
     iface mlan0 inet dhcp
 
-You will need to set the mac address of the `igb` interface (`eth1`), if you plan to boot a standard Linux kernel built from source. The following command will give you the mac address of your `igb` interface:
+You will need to set the mac address of the `igb` interface (`eth1`), if you plan to boot a standard mainline Linux kernel built from source. The following command will give you the mac address of your `igb` interface:
 
     dd if=/sys/bus/i2c/devices/0-0050/eeprom bs=1 count=6 skip=4 2>/dev/null | od -A "n" -t x1
 
@@ -108,7 +111,7 @@ Exit the chroot shell:
     exit 
  
 Here you are, the Ubuntu userland should be fine now! The userland should work on other ARMv7 platforms as well (I use this one for the CuBox-i).
-You may enter it again via chroot, as often as you need to (e.g. install the kernel image), but don’t forget the fakemounts before entering. 
+You may enter it again via chroot, as often as you need to (e.g. install the kernel image), but don’t forget the bindmounts before entering. 
 
 # Installing the Linux kernel image and kernel modules
 You may choose between different options:
@@ -176,8 +179,6 @@ rm -f /tmp/zImage-cm-fx6
 
 ### 3.16 ([Link](http://www.kernel.org))
 Building the latest standard Linux kernel from source requires some rework of some files for certain reasons. This kernel doesn’t support all of the utilite’s HW devices. At this time, SATA, USB, uSD, eth0(fec), eth1(igb) and serial is supported, WLAN still doesn’t work. I haven’t tried video and audio so far, but it’s very likely that these devices will not work. 
-
-I’d recommend to install the 3.0.35-cm-fx6  kernel via package and start kernel hacking when your utilite has successfully booted Ubuntu 14.04. 
 
 ### (Exhibit) Download a prebuilt archive with kernels included
 If you don't want to start at the very beginning, you may just download the archive (trusty.tar.bz2) file instead of building your own one ([Link](http://utilite.middelberg.de))
@@ -267,9 +268,3 @@ Have fun. Please send any remarks, comments and improvements to uli@middelberg.d
 * Set up cypto
 * Set up [WiFi](https://github.com/umiddelb/armhf/wiki/Setting-up-hostapd-on-the-utilite)
 * Set up [docker](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices)
-
-
-
-
-
- 
