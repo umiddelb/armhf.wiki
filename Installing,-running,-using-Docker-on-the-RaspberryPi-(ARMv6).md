@@ -51,6 +51,7 @@ You will find the docker install package in ./dist/docker-hypriot_1.6.0-1_armhf.
 If you didn't manage to create the installation package by yourself you may consider taking this one [here](https://github.com/umiddelb/armhf/blob/master/deb/docker-hypriot_1.6.0-1_armhf.deb?raw=true).
 ```
 $ sudo dpkg -i ./docker-hypriot_1.6.0-1_armhf.deb
+$ sudo sh -c 'usermod -aG docker $SUDO_USER'
 ```
 See if it works:
 ```
@@ -77,5 +78,24 @@ Init Path: /usr/lib/docker/dockerinit
 Docker Root Dir: /var/lib/docker
 WARNING: No memory limit support
 WARNING: No swap limit support
+
+$ docker run -i -t resin/rpi-raspbian
+Unable to find image 'resin/rpi-raspbian:latest' locally
+latest: Pulling from resin/rpi-raspbian
+e5b5b7f4ea00: Pull complete
+ac7d98c00e74: Already exists
+Digest: sha256:2c20857dfa4ddd2da899488e2555e9fd28d6f01d48b0614cf008d5f266c3be1d
+Status: Downloaded newer image for resin/rpi-raspbian:latest
+root@ecb96c961239:/# cat /etc/os-release 
+PRETTY_NAME="Raspbian GNU/Linux 8 (jessie)"
+NAME="Raspbian GNU/Linux"
+VERSION_ID="8"
+VERSION="8 (jessie)"
+ID=raspbian
+ID_LIKE=debian
+HOME_URL="http://www.raspbian.org/"
+SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
+BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
 ```
-OK, you're done.  
+OK, you're done.
+
