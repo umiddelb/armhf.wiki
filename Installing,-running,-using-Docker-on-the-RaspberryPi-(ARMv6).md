@@ -6,7 +6,7 @@ If you prefer a ready to use image you may want to read [this article](http://bl
 You will need a RPi running Raspbian. I've taken the [stand alone image](https://www.raspberrypi.org/downloads/) (and not NOOBS), since I wanted to use the RPi headless.
 
 # Making a raspbian server from a default raspbian image
-The official Raspbian comes with a lot of packages pre-installed, many of them don't make sense if you want to run the RPi as a server (e.g. without a display attached). So I've decided to delete packages I'm not going to miss (thanks to [cnxsoft](http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/)).    
+The official Raspbian comes with a lot of packages pre-installed, many of them don't make sense if you want to run the RPi as a server (e.g. without a display attached). So I've decided to delete packages I'm not going to miss very much (thanks to [cnxsoft](http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/)).    
 ```
 sudo apt-get -y remove `sudo dpkg --get-selections | grep -v "deinstall" | grep x11 | sed s/install//`
 sudo apt-get -y remove `sudo dpkg --get-selections | grep -v "deinstall" | grep python | sed s/install//`
