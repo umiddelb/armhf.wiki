@@ -2,10 +2,10 @@
 This tutorial describes useful things if you want to set up and run Docker on your RaspberryPi from scratch.
 If you prefer a ready to use image you may want to read [this article](http://blog.hypriot.com/post/brand-new-getting-started-guide/) and take the image provided by the [hypriot team](http://blog.hypriot.com/). As always some people feel better if they can do the set up by themselves and don't need to trust other people's images. If you belong to this particular group you may want to continue reading.
  
-# Before you start
+# 0 Before you start
 You will need a Raspberry Pi running Raspbian. I've taken the [stand alone image](https://www.raspberrypi.org/downloads/) (and not NOOBS), since I wanted to use the Raspberry Pi headless.
 
-# Make a raspbian server from a default raspbian image
+# 1 Make a raspbian server from a default raspbian image
 The official Raspbian comes with a lot of packages pre-installed, many of them don't make sense if you want to run the Raspberry Pi as a server (e.g. without a display attached). So I've decided to delete packages I'm not going to miss very much (thanks to [cnxsoft](http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/)).    
 ```
 sudo apt-get -y remove `sudo dpkg --get-selections | grep -v "deinstall" | grep x11 | sed s/install//`
@@ -22,7 +22,7 @@ sudo apt-get -y remove `sudo dpkg --get-selections | grep -v "deinstall" | grep 
 sudo apt-get -y autoremove
 sudo apt-get clean
 ```
-# Compile your docker enabled kernel
+# 2 Compile your docker enabled kernel
 I'm just in the process of discussing a [pull request](https://github.com/raspberrypi/linux/pull/1020) adding the necessary kernel options to the standard raspbian kernel. In the meantime you can try to use my [fork](https://github.com/umiddelb/rpi-linux) for [compiling the kernel]().
 ```
 $ git clone --depth=1 https://github.com/umiddelb/rpi-linux
@@ -37,7 +37,7 @@ $ sudo cp arch/arm/boot/dts/overlays/*.dtb* /boot/overlays/
 $ sudo scripts/mkknlimg arch/arm/boot/zImage /boot/$KERNEL.img
 ```
 
-# Build the Docker installation package
+# 3 Build the Docker installation package
 The hypriot team has made a great job, automating the process of building a [raspbian wheezy package](https://github.com/hypriot/rpi-docker-builder) for Docker, with Docker on ARM. Any docker enabled ARMv7 device will work as well. If you don't any, you may take a look at [Scaleway](https://www.scaleway.com/), they offer AWS like services based on ARMv7:
 ```
 git clone https://github.com/hypriot/rpi-docker-builder.git
@@ -47,7 +47,7 @@ sudo sh run-builder.sh
 ```
 You will find the docker install package in ./dist/docker-hypriot_1.6.0-1_armhf.deb . Transfer this package to your Raspberry Pi. 
 
-# Install the docker installation package on your Raspberry Pi
+# 4 Install the docker installation package on your Raspberry Pi
 If you didn't manage to create the installation package by yourself you may consider taking this one [here](https://github.com/umiddelb/armhf/blob/master/deb/docker-hypriot_1.6.0-1_armhf.deb?raw=true).
 ```
 $ sudo dpkg -i ./docker-hypriot_1.6.0-1_armhf.deb
