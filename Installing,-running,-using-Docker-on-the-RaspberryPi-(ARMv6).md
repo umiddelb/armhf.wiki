@@ -6,7 +6,7 @@ If you prefer a ready to use image you may want to read [this article](http://bl
 You will need a RPi running Raspbian. I've taken the [stand alone image](https://www.raspberrypi.org/downloads/) (and not NOOBS), since I wanted to use the RPi headless.
 
 # Making a raspbian server from a default raspbian image
-The official Raspbian comes with a lot of packages pre-installed, many of them don't make sense if you want to run the RPi as a server without a display attached. So I've decided to delete packages I'm not going to miss (thanks to [cnxsoft](http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/)).    
+The official Raspbian comes with a lot of packages pre-installed, many of them don't make sense if you want to run the RPi as a server (e.g. without a display attached). So I've decided to delete packages I'm not going to miss (thanks to [cnxsoft](http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/)).    
 ```
 sudo apt-get -y remove `sudo dpkg --get-selections | grep -v "deinstall" | grep x11 | sed s/install//`
 sudo apt-get -y remove `sudo dpkg --get-selections | grep -v "deinstall" | grep python | sed s/install//`
@@ -37,4 +37,45 @@ $ sudo cp arch/arm/boot/dts/overlays/*.dtb* /boot/overlays/
 $ sudo scripts/mkknlimg arch/arm/boot/zImage /boot/$KERNEL.img
 ```
 
+# Build the Docker installation package
+The hypriot team has made a great job, automating the process of building a [raspbian wheezy package](https://github.com/hypriot/rpi-docker-builder) for Docker, with Docker on ARM. Any docker enabled ARMv7 device will work as well. If you don't any, you may take a look at [Scaleway](https://www.scaleway.com/), they offer AWS like services based on ARMv7:
+```
+git clone https://github.com/hypriot/rpi-docker-builder.git
+sed -i 's/1.7.0-rc2/1.6.0/' run-builder.sh
+sudo sh build.sh
+sudo sh run-builder.sh
+```
+You will find the docker install package in ./dist/docker-hypriot_1.6.0-1_armhf.deb . Transfer this package to your RPi. 
 
+# Install the docker installation package on your RPi
+If you didn't manage to create the installation package by yourself you may consider taking this one [here](https://github.com/umiddelb/armhf/blob/master/deb/docker-hypriot_1.6.0-1_armhf.deb?raw=true).
+```
+$ sudo dpkg -i ./docker-hypriot_1.6.0-1_armhf.deb
+```
+See if it works:
+```
+$ sudo docker info
+Containers: 3
+Images: 2
+Storage Driver: overlay
+ Backing Filesystem: extfs
+Execution Driver: native-0.2
+Kernel Version: 3.18.14+
+Operating System: Raspbian GNU/Linux 7 (wheezy)
+CPUs: 1
+Total Memory: 483 MiB
+Name: pi
+ID: XG4B:O3AF:S25J:OPFV:TGV6:5M6Y:AGBT:R25F:DQ3X:WV2I:IKRW:TD7V
+Debug mode (server): true
+Debug mode (client): false
+Fds: 9
+Goroutines: 15
+System Time: Thu Jun 11 21:58:08 CEST 2015
+EventsListeners: 0
+Init SHA1: c017ed7d0e7f975bd6bd85686f32a05b662bf775
+Init Path: /usr/lib/docker/dockerinit
+Docker Root Dir: /var/lib/docker
+WARNING: No memory limit support
+WARNING: No swap limit support
+```
+OK, you're done.  
