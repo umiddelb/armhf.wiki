@@ -23,12 +23,12 @@ sudo apt-get -y autoremove
 sudo apt-get clean
 ```
 # 2 Compile your docker enabled kernel
-A kernel built from the [latest sources](https://github.com/raspberrypi/linux) will support Docker now! It will take some time until this (or a newer) kernel is part of the [standard Raspbian image](http://downloads.raspberrypi.org/raspbian_latest). 
+A kernel built from the [latest sources](https://github.com/raspberrypi/linux) will support Docker now! It takes some time until this (or a newer) kernel will be part of the [standard Raspbian image](http://downloads.raspberrypi.org/raspbian_latest). 
 
 ```
 $ git clone --depth=1 https://github.com/raspberrypi/linux.git
 $ sudo apt-get install bc
-$ cd rpi-linux
+$ cd linux
 $ export KERNEL=kernel
 $ make bcmrpi_defconfig
 $ make zImage modules dtbs
