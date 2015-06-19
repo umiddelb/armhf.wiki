@@ -53,9 +53,9 @@ You will find the docker install package in ./dist/docker-hypriot_1.6.0-1_armhf.
 The Hypriot team offers the [installation package for download](http://blog.hypriot.com/downloads/) now, you don't need to create the installation package by yourself. 
 
 ```
-$ curl -sSL http://downloads.hypriot.com/docker-hypriot_1.6.2-2_armhf.deb >/tmp/docker-hypriot_1.6.2-2_armhf.deb
-$ sudo dpkg -i /tmp/docker-hypriot_1.6.2-2_armhf.deb
-$ rm -f /tmp/docker-hypriot_1.6.2-2_armhf.deb
+$ curl -sSL http://downloads.hypriot.com/docker-hypriot_1.7.0-1_armhf.deb >/tmp/docker-hypriot_1.7.0-1_armhf.deb
+$ sudo dpkg -i /tmp/docker-hypriot_1.7.0-1_armhf.deb
+$ rm -f /tmp/docker-hypriot_1.7.0-1_armhf.deb
 $ sudo sh -c 'usermod -aG docker $SUDO_USER'
 ```
 See if it works:
