@@ -61,11 +61,12 @@ $ sudo sh -c 'usermod -aG docker $SUDO_USER'
 See if it works:
 ```
 $ sudo docker info
-Containers: 3
-Images: 2
+Containers: 9
+Images: 4
 Storage Driver: overlay
  Backing Filesystem: extfs
 Execution Driver: native-0.2
+Logging Driver: json-file
 Kernel Version: 3.18.14+
 Operating System: Raspbian GNU/Linux 7 (wheezy)
 CPUs: 1
@@ -73,12 +74,11 @@ Total Memory: 483 MiB
 Name: pi
 ID: XG4B:O3AF:S25J:OPFV:TGV6:5M6Y:AGBT:R25F:DQ3X:WV2I:IKRW:TD7V
 Debug mode (server): true
-Debug mode (client): false
-Fds: 9
-Goroutines: 15
-System Time: Thu Jun 11 21:58:08 CEST 2015
+File Descriptors: 9
+Goroutines: 14
+System Time: 2015-06-19T13:44:39.938615787+02:00
 EventsListeners: 0
-Init SHA1: c017ed7d0e7f975bd6bd85686f32a05b662bf775
+Init SHA1: 18a9995bdcb962bd58a93d4dc893f85a62f5790f
 Init Path: /usr/lib/docker/dockerinit
 Docker Root Dir: /var/lib/docker
 WARNING: No memory limit support
