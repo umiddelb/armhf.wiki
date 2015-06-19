@@ -1,6 +1,6 @@
 # Synopsis
 This tutorial describes useful things if you want to set up and run Docker on your RaspberryPi from scratch.
-If you prefer a ready to use image you may want to read [this article](http://blog.hypriot.com/post/brand-new-getting-started-guide/) and take the image provided by the [hypriot team](http://blog.hypriot.com/). As always some people feel better if they can do the set up by themselves and don't need to trust other people's images. If you belong to this particular group you may want to continue reading.
+If you prefer a ready to use image you may want to read [this article](http://blog.hypriot.com/post/brand-new-getting-started-guide/) and take the image provided by the [Hypriot team](http://blog.hypriot.com/). As always some people feel better if they can do the set up by themselves and don't need to trust other people's images. If you belong to this particular group you may want to continue reading.
  
 # 0 Before you start
 You will need a Raspberry Pi running Raspbian. I've taken the [stand alone image](https://www.raspberrypi.org/downloads/) (and not NOOBS), since I wanted to use the Raspberry Pi headless.
@@ -38,20 +38,22 @@ $ sudo cp arch/arm/boot/dts/overlays/*.dtb* /boot/overlays/
 $ sudo scripts/mkknlimg arch/arm/boot/zImage /boot/$KERNEL.img
 ```
 
-# 3 Build the Docker installation package
-The hypriot team has made a great job, automating the process of building a [raspbian wheezy package](https://github.com/hypriot/rpi-docker-builder) for Docker, with Docker on ARM. Any docker enabled ARMv7 device will work as well. If you don't any, you may take a look at [Scaleway](https://www.scaleway.com/), they offer AWS like services based on ARMv7:
+# 3 Build the Docker installation package (optional)
+The [Hypriot team](http://blog.hypriot.com/) has made a great job, automating the process of building a [raspbian wheezy package](https://github.com/hypriot/rpi-docker-builder) for Docker, with Docker on ARM. Any docker enabled ARMv7 device will work as well. If you don't any, you may take a look at [Scaleway](https://www.scaleway.com/), they offer AWS like services based on ARMv7:
 ```
 git clone https://github.com/hypriot/rpi-docker-builder.git
 sed -i 's/1.7.0-rc2/1.6.0/' run-builder.sh
 sudo sh build.sh
 sudo sh run-builder.sh
 ```
-You will find the docker install package in ./dist/docker-hypriot_1.6.0-1_armhf.deb . Transfer this package to your Raspberry Pi. 
+You will find the docker install package in ./dist/docker-hypriot_1.6.0-1_armhf.deb .
 
 # 4 Install the docker installation package on your Raspberry Pi
-If you didn't manage to create the installation package by yourself you may consider taking this one [here](https://github.com/umiddelb/armhf/blob/master/deb/docker-hypriot_1.6.0-1_armhf.deb?raw=true).
+
+The Hypriot team offers the [installation package for download](http://blog.hypriot.com/downloads/) now, you don't need to create the installation package by yourself. 
+
 ```
-$ sudo dpkg -i ./docker-hypriot_1.6.0-1_armhf.deb
+$ curl -sSL http://downloads.hypriot.com/docker-hypriot_1.7.0-1_armhf.deb | sudo dpkg -i 
 $ sudo sh -c 'usermod -aG docker $SUDO_USER'
 ```
 See if it works:
