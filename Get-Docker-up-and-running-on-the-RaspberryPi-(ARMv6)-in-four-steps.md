@@ -39,7 +39,7 @@ $ sudo scripts/mkknlimg arch/arm/boot/zImage /boot/$KERNEL.img
 ```
 
 # 3 Build the Docker installation package (optional)
-The [Hypriot team](http://blog.hypriot.com/) has made a great job, automating the process of building a [raspbian wheezy package](https://github.com/hypriot/rpi-docker-builder) for Docker, with Docker on ARM. Any docker enabled ARMv7 device will work as well. If you don't any, you may take a look at [Scaleway](https://www.scaleway.com/), they offer AWS like services based on ARMv7:
+The [Hypriot team](http://blog.hypriot.com/) has made a great job, automating the process of building a [raspbian wheezy package](https://github.com/hypriot/rpi-docker-builder) for Docker, with Docker on ARM. Any docker enabled ARMv7 device will work as well. If you don't have any, you may take a look at [Scaleway](https://www.scaleway.com/), they offer AWS like services based on ARMv7:
 ```
 git clone https://github.com/hypriot/rpi-docker-builder.git
 sed -i 's/1.7.0-rc2/1.6.0/' run-builder.sh
