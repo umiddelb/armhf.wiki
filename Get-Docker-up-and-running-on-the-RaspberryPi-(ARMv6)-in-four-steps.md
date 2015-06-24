@@ -53,38 +53,38 @@ You will find the docker install package in ./dist/docker-hypriot_1.6.0-1_armhf.
 The Hypriot team offers the [installation package for download](http://blog.hypriot.com/downloads/) now, you don't need to create the installation package by yourself. 
 
 ```
-$ curl -sSL http://downloads.hypriot.com/docker-hypriot_1.7.0-1_armhf.deb >/tmp/docker-hypriot_1.7.0-1_armhf.deb
-$ sudo dpkg -i /tmp/docker-hypriot_1.7.0-1_armhf.deb
-$ rm -f /tmp/docker-hypriot_1.7.0-1_armhf.deb
+$ curl -sSL http://downloads.hypriot.com/docker-hypriot_1.6.0-1_armhf.deb >/tmp/docker-hypriot_1.6.0-1_armhf.deb
+$ sudo dpkg -i /tmp/docker-hypriot_1.6.0-1_armhf.deb
+$ rm -f /tmp/docker-hypriot_1.6.0-1_armhf.deb
 $ sudo sh -c 'usermod -aG docker $SUDO_USER'
 ```
 See if it works:
 ```
 $ sudo docker info
-Containers: 9
-Images: 4
+Containers: 19
+Images: 2
 Storage Driver: overlay
  Backing Filesystem: extfs
 Execution Driver: native-0.2
-Logging Driver: json-file
-Kernel Version: 3.18.14+
+Kernel Version: 4.0.5+
 Operating System: Raspbian GNU/Linux 7 (wheezy)
 CPUs: 1
-Total Memory: 483 MiB
+Total Memory: 482.3 MiB
 Name: pi
 ID: XG4B:O3AF:S25J:OPFV:TGV6:5M6Y:AGBT:R25F:DQ3X:WV2I:IKRW:TD7V
 Debug mode (server): true
-File Descriptors: 9
-Goroutines: 14
-System Time: 2015-06-19T13:44:39.938615787+02:00
+Debug mode (client): false
+Fds: 10
+Goroutines: 15
+System Time: Wed Jun 24 07:01:11 CEST 2015
 EventsListeners: 0
-Init SHA1: 18a9995bdcb962bd58a93d4dc893f85a62f5790f
+Init SHA1: c017ed7d0e7f975bd6bd85686f32a05b662bf775
 Init Path: /usr/lib/docker/dockerinit
 Docker Root Dir: /var/lib/docker
 WARNING: No memory limit support
 WARNING: No swap limit support
 
-$ docker run -i -t resin/rpi-raspbian
+$ docker run -i -t resin/rpi-raspbian 
 Unable to find image 'resin/rpi-raspbian:latest' locally
 latest: Pulling from resin/rpi-raspbian
 e5b5b7f4ea00: Pull complete
