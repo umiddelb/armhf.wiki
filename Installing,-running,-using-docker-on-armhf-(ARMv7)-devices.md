@@ -151,7 +151,8 @@ The aufs release numbering corresponds to the kernel version, so you may checkou
         Hfsplus as an aufs branch (AUFS_BR_HFSPLUS) [Y/n/?] (NEW) y
         Debug aufs (AUFS_DEBUG) [N/y/?] (NEW) n
     
-    $ configuration written to .config
+    configuration written to .config
+    $ make savedefconfig 
 
 This will add the aufs related kernel configuration items to your existing config. Please choose 'm' for the aufs support.
 
