@@ -256,7 +256,7 @@ There are lots of excellent resources helping you to get a better understanding 
 
 * <http://docs.docker.com/userguide/>
 * <https://www.youtube.com/watch?v=pYZPd78F4q4>
-* ...
+* <https://github.com/veggiemonk/awesome-docker>
 
 and subscribe to the weekly Docker [newsletter](https://www.docker.com/subscribe_newsletter/).
 
