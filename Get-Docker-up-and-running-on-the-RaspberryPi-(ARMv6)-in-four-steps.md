@@ -3,7 +3,7 @@ This tutorial describes useful things if you want to set up and run Docker on yo
 If you prefer a ready to use image you may want to read [this article](http://blog.hypriot.com/post/brand-new-getting-started-guide/) and take the image provided by the [Hypriot team](http://blog.hypriot.com/). As always some people feel better if they can do the set up by themselves and don't need to trust other people's images. If you belong to this particular group you may want to continue reading.
  
 # 0 Before you start
-You will need a Raspberry Pi running Raspbian. I've taken the [stand alone image](https://www.raspberrypi.org/downloads/) (and not NOOBS), since I wanted to use the Raspberry Pi headless.
+You will need a Raspberry Pi running Raspbian. I've taken the [stand alone image](https://www.raspberrypi.org/downloads/raspbian/) (and not NOOBS), since I wanted to use the Raspberry Pi headless.
 
 # 1 Make a raspbian server from a default raspbian image
 The official Raspbian comes with a lot of packages pre-installed, many of them don't make sense if you want to run the Raspberry Pi as a server (e.g. without a display attached). So I've decided to delete packages I'm not going to miss very much (thanks to [cnxsoft](http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/)).    
@@ -23,7 +23,7 @@ $ sudo apt-get -y autoremove
 $ sudo apt-get clean
 ```
 # 2 Update to Debian 8 (Jessie)
-Debian 8 for the Raspberry already comes with a Docker enabled kernel, but you have to run the update on your own  (there is no ready to use Debian 8 image available for download at this time.). I've found [this tutorial](http://www.desgehtfei.net/?p=30) very helpful for updating to Debian 8:
+Debian 8 for the Raspberry Pi already comes with a Docker enabled kernel, but you have to run the update on your own  (there is no ready to use Debian 8 image available for download at this time.). I've found [this tutorial](http://www.desgehtfei.net/?p=30) very helpful for updating to Debian 8:
 ```
 $ sudo sed -i 's/wheezy/jessie/' /etc/apt/sources.list
 $ sudo sed -i 's/wheezy/jessie/' /etc/apt/sources.list.d/raspi.list 
