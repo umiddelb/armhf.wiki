@@ -22,31 +22,27 @@ sudo apt-get -y remove `sudo dpkg --get-selections | grep -v "deinstall" | grep 
 sudo apt-get -y autoremove
 sudo apt-get clean
 ```
-# 2 Compile your docker enabled kernel
-A kernel built from the [latest sources](https://github.com/raspberrypi/linux) will support Docker now! It takes some time until this (or a newer) kernel will be part of the [standard Raspbian image](http://downloads.raspberrypi.org/raspbian_latest). 
-
+# 2 Update to Debian 8 (Jessie)
+Debian 8 for the Raspberry already comes with a Docker enabled kernel, but you have to run the update on your own ( there are no ready to use Debian 8 images available for download at this time.). I've found [this tutorial](http://www.desgehtfei.net/?p=30) very helpful for updating to Debian 8:
 ```
-$ git clone --depth=1 https://github.com/raspberrypi/linux.git
-$ sudo apt-get install bc
-$ cd linux
-$ export KERNEL=kernel
-$ make bcmrpi_defconfig
-$ make zImage modules dtbs
-$ sudo make modules_install
-$ sudo cp arch/arm/boot/dts/*.dtb /boot/
-$ sudo cp arch/arm/boot/dts/overlays/*.dtb* /boot/overlays/
-$ sudo scripts/mkknlimg arch/arm/boot/zImage /boot/$KERNEL.img
+$ sudo sed -i 's/wheezy/jessie/' /etc/apt/sources.list
+$ sudo apt-get update && sudo apt-get -y upgrade # answer 'y' to upcoming questions 
+$ sudo sudo apt-get -y dist-upgrade
+$ sudo init 6
+$ sudo apt-get -y autoremove
+$ sudo apt-get purge $(dpkg -l | awk '/^rc/ { print $2 }')
+$ sudo init 6
 ```
 
 # 3 Build the Docker installation package (optional)
 The [Hypriot team](http://blog.hypriot.com/) has made a great job, automating the process of building a [raspbian wheezy package](https://github.com/hypriot/rpi-docker-builder) for Docker, with Docker on ARM. Any docker enabled ARMv7 device will work as well. If you don't have any, you may take a look at [Scaleway](https://www.scaleway.com/), they offer AWS like services based on ARMv7:
 ```
-git clone https://github.com/hypriot/rpi-docker-builder.git
-sed -i 's/1.7.0-rc2/1.6.0/' run-builder.sh
-sudo sh build.sh
-sudo sh run-builder.sh
+$ git clone https://github.com/hypriot/rpi-docker-builder.git
+$ cd rpi-docker-builder
+$ sudo sh build.sh
+$ sudo sh run-builder.sh
 ```
-You will find the docker install package in ./dist/docker-hypriot_1.6.0-1_armhf.deb .
+You will find the docker install package in ./dist/docker-hypriot_1.8.1-1_armhf.deb .
 
 # 4 Install the docker installation package on your Raspberry Pi
 
