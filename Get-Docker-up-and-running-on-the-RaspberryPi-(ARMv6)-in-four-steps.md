@@ -26,7 +26,6 @@ sudo apt-get clean
 Debian 8 for the Raspberry already comes with a Docker enabled kernel, but you have to run the update on your own  (there are no ready to use Debian 8 images available for download at this time.). I've found [this tutorial](http://www.desgehtfei.net/?p=30) very helpful for updating to Debian 8:
 ```
 $ sudo sed -i 's/wheezy/jessie/' /etc/apt/sources.list
-$ sudo sed -i 's/wheezy/jessie/' /etc/apt/sources.list.d/collabora.list 
 $ sudo sed -i 's/wheezy/jessie/' /etc/apt/sources.list.d/raspi.list 
 $ sudo apt-get update && sudo apt-get -y upgrade # answer 'y' to upcoming questions 
 $ sudo sudo apt-get -y dist-upgrade
