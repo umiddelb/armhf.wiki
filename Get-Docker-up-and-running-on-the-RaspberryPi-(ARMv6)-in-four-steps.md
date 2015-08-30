@@ -57,37 +57,58 @@ $ sudo sh -c 'usermod -aG docker $SUDO_USER'
 See if it works:
 ```
 $ sudo docker info
-Containers: 19
-Images: 2
+Containers: 0
+Images: 0
 Storage Driver: overlay
  Backing Filesystem: extfs
 Execution Driver: native-0.2
-Kernel Version: 4.0.5+
-Operating System: Raspbian GNU/Linux 7 (wheezy)
+Logging Driver: json-file
+Kernel Version: 4.1.6+
+Operating System: Raspbian GNU/Linux 8 (jessie)
 CPUs: 1
-Total Memory: 482.3 MiB
-Name: pi
-ID: XG4B:O3AF:S25J:OPFV:TGV6:5M6Y:AGBT:R25F:DQ3X:WV2I:IKRW:TD7V
+Total Memory: 434.6 MiB
+Name: raspberrypi
+ID: 75UW:4ZHU:JAQV:GYD3:EYZO:X47C:R3VE:36X4:2B2Q:SNNC:5XE5:3QUW
 Debug mode (server): true
-Debug mode (client): false
-Fds: 10
-Goroutines: 15
-System Time: Wed Jun 24 07:01:11 CEST 2015
+File Descriptors: 11
+Goroutines: 21
+System Time: 2015-08-30T12:05:37.926439017Z
 EventsListeners: 0
-Init SHA1: c017ed7d0e7f975bd6bd85686f32a05b662bf775
+Init SHA1: 96cfebcba660bb855cca9d1d6af72fef27a5e953
 Init Path: /usr/lib/docker/dockerinit
 Docker Root Dir: /var/lib/docker
 WARNING: No memory limit support
 WARNING: No swap limit support
 
-$ docker run -i -t resin/rpi-raspbian 
+$ docker version
+pi@raspberrypi ~ $ docker version
+Client:
+ Version:      1.8.1
+ API version:  1.20
+ Go version:   go1.4.2
+ Git commit:   d12ea79-dirty
+ Built:        Thu Aug 13 07:53:24 UTC 2015
+ OS/Arch:      linux/arm
+
+Server:
+ Version:      1.8.1
+ API version:  1.20
+ Go version:   go1.4.2
+ Git commit:   d12ea79-dirty
+ Built:        Thu Aug 13 07:53:24 UTC 2015
+ OS/Arch:      linux/arm
+
+$ docker run -i -t resin/rpi-raspbian
 Unable to find image 'resin/rpi-raspbian:latest' locally
 latest: Pulling from resin/rpi-raspbian
-e5b5b7f4ea00: Pull complete
-ac7d98c00e74: Already exists
-Digest: sha256:2c20857dfa4ddd2da899488e2555e9fd28d6f01d48b0614cf008d5f266c3be1d
+0ff226ee0b3d: Pull complete 
+53d5a0644416: Pull complete 
+699e67a59feb: Pull complete 
+cfbba98e0d58: Already exists 
+Digest: sha256:0ae72af3cecc0f940b694d7a7a3ccf7003da9460d0cc0d0d9646a8b0d8be9d84
 Status: Downloaded newer image for resin/rpi-raspbian:latest
-root@ecb96c961239:/# cat /etc/os-release 
+WARNING: Your kernel does not support memory swappiness capabilities, memory swappiness discarded.
+root@7672f24fc1a4:/# cat /etc/os-release
 PRETTY_NAME="Raspbian GNU/Linux 8 (jessie)"
 NAME="Raspbian GNU/Linux"
 VERSION_ID="8"
@@ -97,5 +118,6 @@ ID_LIKE=debian
 HOME_URL="http://www.raspbian.org/"
 SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
 BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
+root@7672f24fc1a4:/# exit
 ```
-OK, you're done. 
+OK, you're done.
