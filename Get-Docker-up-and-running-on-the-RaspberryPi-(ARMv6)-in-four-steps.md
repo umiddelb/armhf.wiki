@@ -23,7 +23,7 @@ $ sudo apt-get -y autoremove
 $ sudo apt-get clean
 ```
 # 2 Update to Debian 8 (Jessie)
-Debian 8 for the Raspberry already comes with a Docker enabled kernel, but you have to run the update on your own  (there are no ready to use Debian 8 images available for download at this time.). I've found [this tutorial](http://www.desgehtfei.net/?p=30) very helpful for updating to Debian 8:
+Debian 8 for the Raspberry already comes with a Docker enabled kernel, but you have to run the update on your own  (there is no ready to use Debian 8 image available for download at this time.). I've found [this tutorial](http://www.desgehtfei.net/?p=30) very helpful for updating to Debian 8:
 ```
 $ sudo sed -i 's/wheezy/jessie/' /etc/apt/sources.list
 $ sudo sed -i 's/wheezy/jessie/' /etc/apt/sources.list.d/raspi.list 
