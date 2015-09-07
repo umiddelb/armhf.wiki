@@ -14,22 +14,36 @@ docker stop oc
 
 ### switch to mysql database 
 
-Start an volatile OwnCloud Container for maintenance
+Start a volatile OwnCloud Container for maintenance
 ```
 docker run -ti --volumes-from oc --link oc-mysql:mysql --rm armv7/armhf-owncloud:8.1 bash
+```
+Inside of the container install `sudo`:
+```
 <<<>>> apt-get update && apt-get -y install sudo
-(https://doc.owncloud.org/server/8.1/admin_manual/configuration_database/db_conversion.html)
+````
+Switch to mysql in the OwnCloud Configuration, see [here](https://doc.owncloud.org/server/8.1/admin_manual/configuration_database/db_conversion.html) for more information.
+```
 <<<>>> sudo -u www-data php occ db:convert-type --all-apps --password="oc" mysql "$MYSQL_ENV_MYSQL_USER" "oc-mysql" "$MYSQL_ENV_MYSQL_DATABASE"
 <<<>>> exit
-docker restart oc
-
-### Run OC in browser, enable encryption and external storage apps, enable calendar and contacts apps,
-### activate encryption in admin settings (https://doc.owncloud.org/server/8.1/admin_manual/configuration_files/encryption_configuration.html)
-### Log off and log on again (takes some time until user encryption keys are generated)
-### Set a recovery key in OC
-
-# External storage via SMB/CIFS requires smbclient package (and SMBFS support in linux kernel) 
-docker exec -ti oc bash -c "apt-get update && apt-get -y install smbclient && rm -rf /var/lib/apt/lists/*"
-
 ```
- 
+
+### Restart OwnCloud container
+```
+docker restart oc
+```
+
+### Finalize OwnCloud admin settings
+
+- Run OwnCloud in your browser, enable encryption and external storage apps, enable calendar and contacts apps
+
+- Activate server encryption in [admin settings] (https://doc.owncloud.org/server/8.1/admin_manual/configuration_files/encryption_configuration.html)
+
+- Log off and log on again to OwnCloud (takes some time until user encryption keys are generated)
+
+- Set a recovery key in Owncloud admin settings
+
+- External storage via SMB/CIFS requires smbclient package (and SMBFS support in linux kernel)
+```
+docker exec -ti oc bash -c "apt-get update && apt-get -y install smbclient && rm -rf /var/lib/apt/lists/*"
+```
