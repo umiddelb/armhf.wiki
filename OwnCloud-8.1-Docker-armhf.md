@@ -1,17 +1,19 @@
 ```
-docker run --restart=always -d -p 80:80 --name oc armv7/armhf-owncloud:8.1
+docker run --restart=always -d --name oc-mysql -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=oc -e MYSQL_USER=oc -e MYSQL_PASSWORD=oc armv7/armhf-mysql:5.5
+docker run --restart=always -d --link oc-mysql:mysql -p 80:80 --name oc armv7/armhf-owncloud:8.1
 ### Run OC in browser, set admin account name and pw
 docker stop oc
-docker run -t -i --volumes-from oc --name oc-maint armv7/armhf-owncloud:8.1 bash
-<<<oc-maint>>> apt-get update
-<<<oc-maint>>> apt-get -y install sudo 
-<<<oc-maint>>> sudo -u www-data php occ help
-<<<oc-maint>>> rm -r /var/lib/apt/lists/*
-<<<oc-maint>>> exit
+docker run -ti --volumes-from oc --link oc-mysql:mysql --rm armv7/armhf-owncloud:8.1 bash
+<<<>>> apt-get update && apt-get -y install sudo 
+<<<>>> sudo -u www-data php occ db:convert-type --all-apps --password="oc" mysql "$MYSQL_ENV_MYSQL_USER" "$MYSQL_PORT_3306_TCP_ADDR" "$MYSQL_ENV_MYSQL_DATABASE"
+<<<>>> exit
 docker restart oc
-docker commit -m 'adding sudo' oc-maint oc-maint
-docker rm oc-maint
-docker run -t -i --volumes-from oc --name oc-maint oc-maint bash
-<<<oc-maint>>> exit
+
+### Run OC in browser, enable encryption and external storage apps, enable calendar and contacts apps,
+### activate encryption in admin settings 
+### Log off and log on again (takes some time until user encryption keys are generated)
+### Set a recovery key
+docker exec -ti oc bash -c "apt-get update && apt-get -y install smbclient && rm -rf /var/lib/apt/lists/*"
+
 ```
  
