@@ -15,7 +15,7 @@ Range of products, versatile usage, viable user community, open minded wtr contr
 See question #9 
 
 ### Are you involved with any other computer projects unrelated to the ODROID?
-Docker on ARM, 
+Docker on ARM, Linux on ARM, 
 
 ### What hobbies and interests do you have aside from computers?
 Sports, I love to go for windsurfing, like the whole family does.
