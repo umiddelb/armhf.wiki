@@ -16,10 +16,10 @@ Range of products, versatile usage, 1st class support, viable user community, op
 See question #9 
 
 ### Are you involved with any other computer projects unrelated to the ODROID?
-Docker on ARM, Linux on ARM, 
+Docker on ARM, Linux on ARM, Porting interesting things to Docker on ARM.
 
 ### What hobbies and interests do you have aside from computers?
-Sports, I love to go for windsurfing, like the whole family does.
+Sports, I love to go for windsurfing, like the whole family does. Riding my bike instead of using a car.
  
 ### What type of hardware innovations would you like to see for future Hardkernel boards?
 ARMv8/AArch64, more then 2 GB RAM, SATA port or independent USB3 ports, fanless design, mainline linux kernel hardware support
