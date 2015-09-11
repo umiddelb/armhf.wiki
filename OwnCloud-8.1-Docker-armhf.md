@@ -47,3 +47,5 @@ docker restart oc
 ```
 docker exec -ti oc bash -c "apt-get update && apt-get -y install smbclient && rm -rf /var/lib/apt/lists/*"
 ```
+
+docker exec -ti oc bash -c "a2enmod headers"
