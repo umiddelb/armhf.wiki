@@ -6,7 +6,7 @@ research about parallel computing and neural networks (aka machine learning nowa
 AtariST, Acron Archimedes, Sun 3/60, NextCube
 
 ### What attracted you to the ODROID platform?
-Range of products, versatile usage, 1st class support, viable user community, open minded wtr contributions coming from the community, innovation
+Range of products, versatile usage, 1st class support, viable user community, open minded wtr contributions coming from the community, innovation, HTTPS enabled user forum ;)
 
 ### How do you use your ODROIDs?
 
