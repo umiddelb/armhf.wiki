@@ -294,22 +294,27 @@ It is very likely that the bug mentioned above will interrupt the build process.
 The binary itself is linked statically, it will run on other linux flavours as well (e.g. fedora or archlinux):
 
     $ file /usr/bin/docker-1.8.2 
-    /usr/bin/docker-1.7.1: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=90c1a4b810e7f50351381922446f18a494cc5dcc, not stripped
+    /usr/bin/docker-1.8.2: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=31d0edf845f64ca5b95e71406b95b08a79762a9c, not stripped
 
 Just replace the existing Docker binary in `/usr/bin` with the new one and you're done:
 
 ```
 $ sudo docker version
-Client version: 1.7.1
-Client API version: 1.19
-Go version (client): go1.4.2
-Git commit (client): 786b29d-dirty
-OS/Arch (client): linux/arm
-Server version: 1.7.1
-Server API version: 1.19
-Go version (server): go1.4.2
-Git commit (server): 786b29d-dirty
-OS/Arch (server): linux/arm
+Client:
+ Version:      1.8.2
+ API version:  1.20
+ Go version:   go1.4.2
+ Git commit:   0a8c2e3-dirty
+ Built:        Sat Sep 12 22:06:28 UTC 2015
+ OS/Arch:      linux/arm
+
+Server:
+ Version:      1.8.2
+ API version:  1.20
+ Go version:   go1.4.2
+ Git commit:   0a8c2e3-dirty
+ Built:        Sat Sep 12 22:06:28 UTC 2015
+ OS/Arch:      linux/arm
 ```
 
 # Installing Docker on Fedora 22 (armhfp)
