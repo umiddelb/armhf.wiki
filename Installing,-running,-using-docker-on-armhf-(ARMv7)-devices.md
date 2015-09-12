@@ -275,14 +275,17 @@ The Docker [wiki pages](https://docs.docker.com/contributing/devenvironment/) wi
 
 Starting with [release 1.5.0](http://blog.docker.com/2015/02/docker-1-5-ipv6-support-read-only-containers-stats-named-dockerfiles-and-more/) the Docker developers [removed](https://github.com/docker/docker/commit/7d7a002e51a1a1172f09741896f0a6c001438a49) the 'fuse' which explicitly requires the amd64 platform and integrated most of the [patches](https://github.com/resin-io/docker/compare/docker:master...master) making Docker 32 bit safe. You can build Docker for ARMv7 with the latest original sources now. The only thing you still need is a slightly modified Dockerfile for the armhf/ARMv7 platform and then:
 
-    $ git clone -b 'v1.7.1' --single-branch https://github.com/docker/docker.git
+    $ git clone -b 'v1.8.2' --single-branch https://github.com/docker/docker.git
     $ cd docker
+    # this patch will eliminate a compile error in upstream sources, thanks to @domenkozar (https://github.com/NixOS/nixpkgs/commit/e65fce3af64ea0b2058a69d72bc74a0baa756bf9)
+    $ mv vendor/src/github.com/opencontainers/runc/libcontainer/seccomp/{jump_amd64.go,jump_linux.go}
+    $ sed -i 's/,amd64//' vendor/src/github.com/opencontainers/runc/libcontainer/seccomp/jump_linux.go
     $ curl -L https://github.com/umiddelb/armhf/raw/master/Dockerfile.armv7 > Dockerfile
     $ sudo make build
     $ sudo make binary
     $ sudo service docker.io stop
-    $ sudo cp bundles/1.7.1/binary/docker-1.7.1 /usr/bin
-    $ (cd /usr/bin; sudo mv docker _docker; sudo ln -sf docker-1.7.1 docker) 
+    $ sudo cp bundles/1.8.2/binary/docker-1.8.2 /usr/bin
+    $ (cd /usr/bin; sudo mv docker _docker; sudo ln -sf docker-1.8.2 docker) 
     $ sudo service docker.io start
     ...
 
