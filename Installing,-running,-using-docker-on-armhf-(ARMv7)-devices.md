@@ -289,11 +289,11 @@ Starting with [release 1.5.0](http://blog.docker.com/2015/02/docker-1-5-ipv6-sup
     $ sudo service docker.io start
     ...
 
-It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final Docker binary [here](https://github.com/umiddelb/armhf/raw/master/bin/docker-1.7.1), if you start feeling tired.
+It is very likely that the bug mentioned above will interrupt the build process. In this case you have to issue the `sudo make build` more than once. You may download the final Docker binary [here](https://github.com/umiddelb/armhf/raw/master/bin/docker-1.8.2), if you start feeling tired.
 
 The binary itself is linked statically, it will run on other linux flavours as well (e.g. fedora or archlinux):
 
-    $ file /usr/bin/docker-1.7.1 
+    $ file /usr/bin/docker-1.8.2 
     /usr/bin/docker-1.7.1: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=90c1a4b810e7f50351381922446f18a494cc5dcc, not stripped
 
 Just replace the existing Docker binary in `/usr/bin` with the new one and you're done:
