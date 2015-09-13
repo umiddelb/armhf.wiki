@@ -27,4 +27,4 @@ Sports: I'm really keen on doing windsurfing, like my whole family. I like ridin
 I'm certainly not the first one asking for this, but a fanless ARMv8/AArch64 board supporting more then 2 GB of RAM, SATA port or independent USB3 ports and mainline linux kernel hardware support would be really cool.
 
 ### What advice do you have for someone want to learn more about programming and/or hardware?
-Start reading good books, set-up up your own Linux box, start learning python or java, start your own project by modifying/extending existing ones, get familiar with github, ...  There is a lot of excellent MOOCs covering a vast variety of different topics.
+Start reading good books, set-up up your own Linux box, start learning python or java, start your own project by modifying/extending existing ones, get familiar with github, ...  There is a lot of [excellent MOOCs](https://www.google.de/webhp?ion=1&espv=2&ie=UTF-8#q=mooc%20programming) covering a vast variety of different topics.
