@@ -12,7 +12,7 @@ The ODROID C1 wasn't the first ARM device I've bought. Compared to the Raspberry
 Currently I have a C1 only. I'm using it for developing and for things like home automation with openHAB. I want to use it as a private syncing device together with OwnCloud as well (first I need to enable cryptodev support for offloading TLS/AES). I'm about to buy a C1+ and the audio board as a replacement for my CD player and a XU4 for developing purposes as well. Tools like Docker help you to move workload between different devices easily, so may be I'll move the OwnCloud service to the XU4, once I've managed to get Docker up and running there.
 
 ### You are very knowledgeable about Linux, especially kernels. How did you become so proficient?
-I've started to use Linux in 1994, two years later I worked as a system administrator in our research group at university and started to read [this book](http://shop.oreilly.com/product/9780596003432.do). At that time I was quite normal to compile you own Linux kernel. I continued to work as an admin for a couple of years, but today I run Linux for my private purposes only. On the PC platform, there is no need to compile a custom Linux kernel nowadays anymore, the distribution maintainers/vendors will do this job for you. When I started to work with ARM based devices, I remembered the time when I worked as a system administrator 15 years ago. 
+I've started to use Linux in 1994, two years later I worked as a system administrator in our research group at university and started to read [this book](http://shop.oreilly.com/product/9780596003432.do). At that time I was quite normal to compile you own Linux kernel. I continued to work as an admin for a couple of years, but today I run Linux for my private purposes only. On the PC platform, there is almost no need to compile a custom Linux kernel anymore, the distribution maintainers/vendors will do this job for you. When I started to work with ARM based devices, I remembered the time when I worked as a system administrator 15 years ago. Today there is a lot of helpful available online via google-fu (it's very likely that someone else has raised your specific question before). 
 
 ### Which ODROID is your favourite?
 See question #9 
@@ -27,4 +27,4 @@ Sports, I love to go for windsurfing, like the whole family does. Riding my bike
 ARMv8/AArch64, more then 2 GB RAM, SATA port or independent USB3 ports, fanless design, mainline linux kernel hardware support
 
 ### What advice do you have for someone want to learn more about programming and/or hardware?
-MOOCs offer a vast variety of excellent online training, start learning python or java.
+MOOCs offer a vast variety of excellent online training, start learning python or java. Start running your own Linux server. The ve
