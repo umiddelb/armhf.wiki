@@ -5,9 +5,12 @@ I'm living in Hamburg, Germany together with my family. I'm 45 and working for a
 My first computer was an AtariST 1040, where I learned programming (Pascal, MODULA 2, C, M86k Assembler). I was lucky to work with an Acron Archimedes A3000, which was lightyears ahead of everything else I had access to. On University, I was really happy that the computer science department just bought some of the brand new NeXT Cubes and NeXT Stations.
 
 ### What attracted you to the ODROID platform?
-Range of products, versatile usage, 1st class support, viable user community, open minded wtr contributions coming from the community, innovation, HTTPS enabled user forum ;)
+The ODROID C1 wasn't the first ARM device I've bought. Compared to the Raspberry Pi, you'll get a much better performance. Compared to the imx6 based devices, you'll experience a vivid user community and a very responsive support. The HARDKERNEL developers are open minded to contributions coming from the community, which makes it easy to integrate custom projects like Docker into the mainstream. And I'm curious to see what ODROID device will be announced next. 
 
 ### How do you use your ODROIDs?
+
+Currently I have a C1 only. I'm using it for developing and for things like home automation with openHAB. I want to use it as a private syncing device together with OwnCloud as well (first I need to enable cryptodev support for offloading TLS/AES). I'm about to buy a C1+ and the audio board as a replacement for my CD player and a XU4 for developing purposes as well. Tools like Docker help you to move workload between different devices easily.
+    
 
 ### You are very knowledgeable about Linux, especially kernels. How did you become so proficient?
 
