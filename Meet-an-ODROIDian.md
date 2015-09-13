@@ -15,7 +15,7 @@ Currently I have a C1 only. I'm using it for developing and for things like home
 I've started to use Linux in 1994, two years later I worked as a system administrator in our research group at university and started to read [this book](http://shop.oreilly.com/product/9780596003432.do). At that time I was quite normal to compile you own Linux kernel. I continued to work as an admin for a couple of years, but today I run Linux for my private purposes only. On the PC platform, there is almost no need to compile a custom Linux kernel anymore, the distribution maintainers/vendors will do this job for you. When I started to work with ARM based devices, I remembered the time when I worked as a system administrator 15 years ago. Today there is a lot of helpful available online via google-fu (it's very likely that someone else has raised your specific question before). 
 
 ### Which ODROID is your favourite?
-See question #9 
+Hm, I haven't worked with the U3 which most of the people will name as the best ODROID ever. The XU4 has a very interesting price/performance ratio, but I'd love to see a 64bit ARMv8 ODROID board (see question #9). 
 
 ### Are you involved with any other computer projects unrelated to the ODROID?
 Docker on ARM, Linux on ARM, Porting interesting things to Docker on ARM.
