@@ -15,16 +15,16 @@ Currently I have a C1 only. I'm using it for developing and for things like home
 I've started to use Linux in 1994, two years later I worked as a system administrator in our research group at university and started to read [this book](http://shop.oreilly.com/product/9780596003432.do). At that time I was quite normal to compile you own Linux kernel. I continued to work as an admin for a couple of years, but today I run Linux for my private purposes only. On the PC platform, there is almost no need to compile a custom Linux kernel anymore, the distribution maintainers/vendors will do this job for you. When I started to work with ARM based devices, I remembered the time when I worked as a system administrator 15 years ago. Today there is a lot of helpful available online via google-fu (it's very likely that someone else has raised your specific question before). 
 
 ### Which ODROID is your favourite?
-Hm, I haven't worked with the U3 which most of the people will name as the best ODROID ever. The XU4 has a very interesting price/performance ratio, but I'd love to see a 64bit ARMv8 ODROID board (see question #9). 
+Hm, I haven't worked with the U3 which most of the people will name as their favourite ODROID board. The XU4 has a very interesting price/performance ratio, but I'd love to see a 64bit ARMv8 ODROID board (see question #9). 
 
 ### Are you involved with any other computer projects unrelated to the ODROID?
-Docker on ARM, Linux on ARM, Porting interesting things to Docker on ARM.
+I discovered Docker as a very fascinating way how to develop, deploy and operate applications, but saw the lack of support for ARM based devices. So I started among others to port Docker on ARM and I wrote down all the necessary steps to do this in my github wiki. This gives other interested people the chance to repeat this with their own boards which I prefer in favour of issuing (and maintaining!) custom images. I really like the idea of running Linux on this small ARM boards due to the power consumption vs performance ratio. Especially in small environments, an ARM based Linux Server will offer enough performance. So I will continue writing down interesting things about Linux on ARM (just in case I need to remember how I did this particular thing :). 
 
 ### What hobbies and interests do you have aside from computers?
-Sports, I love to go for windsurfing, like the whole family does. Riding my bike instead of using a car (I try not to use our car as often as I can.
+Sports: I'm really keen on doing windsurfing, like my whole family. I like riding my bicycle instead of using a car and I love to go for jogging.
  
 ### What type of hardware innovations would you like to see for future Hardkernel boards?
-ARMv8/AArch64, more then 2 GB RAM, SATA port or independent USB3 ports, fanless design, mainline linux kernel hardware support
+I'm not the first one asking for this, but a fanless ARMv8/AArch64 board supporting more then 2 GB of RAM, SATA port or independent USB3 ports and mainline linux kernel hardware support would be really cool.
 
 ### What advice do you have for someone want to learn more about programming and/or hardware?
 MOOCs offer a vast variety of excellent online training, start learning python or java. Start running your own Linux server. The ve
