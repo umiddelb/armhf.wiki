@@ -2,7 +2,7 @@
 I'm living in Hamburg, Germany together with my family. I'm 45 and working for a german newspaper publisher. 
 
 ### How did you get started with computers?
-My first computer was an AtariST 1040, where I learned programming (Pascal, MODULA 2, C, M86k Assembler). I was lucky to work with an Acron Archimedes A3000, which was lightyears ahead of everything else I had access to. On University, I was really happy that the computer science department just bought some of the brand new NeXT Cubes and NeXT Stations.
+My first computer was an AtariST 1040, where I learned programming (Pascal, MODULA 2, C, M86k Assembler). I was lucky to work with an Acron Archimedes A3000, which was lightyears ahead of everything else I had access to. On university, I was really happy that the computer science department just bought some of the brand new NeXT Cubes and NeXT Stations.
 
 ### What attracted you to the ODROID platform?
 The ODROID C1 wasn't the first ARM device I've bought. Compared to the Raspberry Pi, you'll get a much better performance. Compared to the imx6 based devices, you'll experience a vivid user community and a very responsive support. The HARDKERNEL developers are open minded to contributions coming from the community, which makes it easy to integrate custom projects like Docker into the mainstream. And I'm curious to see what ODROID device will be announced next. 
