@@ -24,7 +24,7 @@ I discovered Docker as a very fascinating way how to develop, deploy and operate
 Sports: I'm really keen on doing windsurfing, like my whole family. I like riding my bicycle instead of using a car and I love to go for jogging.
  
 ### What type of hardware innovations would you like to see for future Hardkernel boards?
-I'm not the first one asking for this, but a fanless ARMv8/AArch64 board supporting more then 2 GB of RAM, SATA port or independent USB3 ports and mainline linux kernel hardware support would be really cool.
+I'm certainly not the first one asking for this, but a fanless ARMv8/AArch64 board supporting more then 2 GB of RAM, SATA port or independent USB3 ports and mainline linux kernel hardware support would be really cool.
 
 ### What advice do you have for someone want to learn more about programming and/or hardware?
-MOOCs offer a vast variety of excellent online training, start learning python or java. Start running your own Linux server. The ve
+Start reading good books, there is a lot of excellent MOOCs covering  offer a vast variety of excellent online training, start learning python or java. Start running your own Linux server. The ve
