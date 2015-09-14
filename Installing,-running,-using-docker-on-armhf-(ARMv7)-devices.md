@@ -55,8 +55,8 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 ## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
 This kernel config has already enabled everything you need in order to run docker (with the exception of aufs) when `make imx_v7_cbi_hb_defconfig` has finished.  
 
-    $ git clone https://github.com/SolidRun/linux-imx6-3.14
-    $ cd linux-imx6-3.14
+    $ git clone --depth 1 -b 3.14-1.0.x-mx6-sr https://github.com/SolidRun/linux-fslc.git
+    $ cd linux-fslc 
     $ make imx_v7_cbi_hb_defconfig
     $ make clean
     $ make -j 4 zImage
