@@ -5,7 +5,7 @@ This article describes how-to enable the utilte as a WiFi Access Point.
 
 ## Install ubuntu 14.04.1
 
-Get and install the ubuntu 14.04.1 install image mentioned [here](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scratch#exhibit-download-a-prebuilt-archive-with-kernels-included). This archive comes with the linux 3.10.17 kernel image (default kernel) and the necessary kernel modules needed to run `hostapd (8)`. Newer mainline kernels (3.15, 3.16, etc. ) still lack the support for the build-in Marvell SDIO WiFi interface (`mwifiex`).  
+Get and install the ubuntu 14.04.1 install image mentioned [here](https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scratch#exhibit-download-a-prebuilt-archive-with-kernels-included). This archive comes with the linux 3.10.17 kernel image (default kernel) and the necessary kernel modules needed to run `hostapd (8)`. Newer mainline kernels (3.15, 3.16, etc. ) still lack the support for the build-in Marvell SDIO WiFi interface (`mwifiex`). If you take another kernel image, please make sure that the kernel is compiled with `CONFIG_BRIDGE=y`.
 
 ## Verify that your WiFi device is AP-mode capable
 
