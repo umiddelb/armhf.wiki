@@ -235,7 +235,7 @@ mazzolino/armhf-nginx         Nginx image for armhf devices                   0
 troyfontaine/armhf-nginx      Nginx for ARMHF                                 0
 rcarmo/armhf-ubuntu           Ubuntu 14.04.2 for armhf devices                0
 ```
-I publish my Docker images using the armv7 profile on [dockerhub](https://registry.hub.docker.com/repos/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
+I publish my Docker images using the armv7 profile on [dockerhub](https://hub.docker.com/r/armv7/) . So let's try the same with `armv7/armhf-ubuntu_core`:
 
     $ sudo docker run armv7/armhf-ubuntu_core /bin/echo 'Hello world'
     Unable to find image 'armv7/armhf-ubuntu_core:latest' locally
