@@ -47,14 +47,12 @@ ln -s /bin/true /sbin/initctl
 
 apt-get update
 apt-get -y upgrade
-apt-get -y dist-upgrade
+apt-get -y install gcc-5 g++-5
+update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50
+update-alternatives --install /usr/bin/g++ gcc /usr/bin/g++-5 50
 apt-get -y install software-properties-common u-boot-tools isc-dhcp-client ubuntu-minimal ssh
 apt-get -y install cifs-utils screen wireless-tools iw curl libncurses5-dev cpufrequtils rcs aptitude make bc lzop man-db ntp usbutils pciutils lsof most sysfsutils linux-firmware linux-firmware-nonfree
 
-apt-get -y install python-software-properties
-add-apt-repository -y ppa:ubuntu-toolchain-r/test
-apt-get update
-apt-get -y install gcc
 
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys AB19BAC9
 echo "deb http://deb.odroid.in/c1/ trusty main" > /etc/apt/sources.list.d/odroid.list
