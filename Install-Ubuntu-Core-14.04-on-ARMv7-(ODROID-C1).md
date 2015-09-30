@@ -49,7 +49,7 @@ apt-get update
 apt-get -y upgrade
 apt-get -y install gcc-5 g++-5
 update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50
-update-alternatives --install /usr/bin/g++ gcc /usr/bin/g++-5 50
+update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 50
 apt-get -y install software-properties-common u-boot-tools isc-dhcp-client ubuntu-minimal ssh
 apt-get -y install cifs-utils screen wireless-tools iw curl libncurses5-dev cpufrequtils rcs aptitude make bc lzop man-db ntp usbutils pciutils lsof most sysfsutils linux-firmware linux-firmware-nonfree
 
