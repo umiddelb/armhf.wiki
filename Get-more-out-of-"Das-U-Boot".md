@@ -3,7 +3,7 @@ The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and s
 
 ## What is u-boot?
 
-U-boot is a boot loader like [lilo]() or [grub]() desinged for embedded devices. U-boot is maintained by [denx]() and published under the GNU XXX licence. Compared to grub u-boot doesn't offer that level of self configuration ability end user friendliness. On the other side u-boot has a much lower footprint.
+U-boot is a boot loader like [lilo]() or [grub]() designed for embedded devices. U-boot is maintained by [denx]() and published under the GNU XXX licence. Compared to grub u-boot doesn't offer that level of self configuration ability end user friendliness. On the other side u-boot has a much lower footprint.
 
 The most convenient way to interact with u-boot is via serial console. Many ARM devices offer serial access via USB, which makes it easy to manage console access. Just connect the serial console via USB to another Linux box and you have remote serial access to your ARM device. Login to your Linux box via ssh and open the serial connection via [minicom](...)
 
