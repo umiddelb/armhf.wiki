@@ -71,7 +71,7 @@ Many ARM boards use a uSD/eMMC device to store the different u-boot components (
 The u-boot components are stored on reserved areas of the uSD/eMMC, before the first partitinon starts:
 
 | Area               | ODROID [C1(+)](http://odroid.com/dokuwiki/doku.php?id=en:c1_partition_table) | ODROID [U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_partition_table)/[XU3/XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu3_partition_table) | [CuBox-i](http://wiki.solid-run.com/doku.php?id=products:imx6:software:development:u-boot) |
-|                ---     |         --- |         --- |         --- |
+|                ---     |         ---:|         ---:|         ---:|
 | SPL (BL1/BL2)          |    0 -    6 |    1 -   62 |    1 -   83 | 
 | U-boot executable      |   64 - 1023 |   63 -  718 |   84 -  767 |
 | **U-boot environment** | 1024 - 1087 | 1231 - 1262 |  768 -  783 |
