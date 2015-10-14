@@ -1,7 +1,7 @@
 # Synopsis
 The majority of recent ARM based devices use "Das U Boot" (u-boot) to load and start the linux kernel. The ODROID devices use a special enhancement in order to provide an end-user friendly way to customize the boot process. If you need more flexibility it is worth to take a look behind the scenes and to overcome the limitations.
 
-## What is u-boot?
+# What is u-boot?
 
 U-boot is a boot loader like [lilo]() or [grub]() designed for embedded devices. U-boot is maintained by [denx]() and published under the GNU XXX licence. Compared to grub u-boot doesn't offer that level of self configuration ability end user friendliness. On the other side u-boot has a much lower footprint.
 
@@ -22,12 +22,12 @@ sudo picocom -b 115200 /dev/ttyUSB0
 Press `^A ^X` to exit your picocom session.
 
 
-## The boot process
+# The boot process
 
 When a device gets powered on it has to walk through various initialization stages until you see the first login prompt. 
 
 
-### Stage 1 (Secondary Program Loader /SPL)
+## Stage 1 (Secondary Program Loader /SPL)
 The very first piece of program code to be excuted is responsible for the board initialization, loads the u-boot binary ('secondary program') and handles the control flow over to the u-boot main program.
  
 This piece of code is very SoC specific and often provided as closed source / binary blob by the SoC vendor.
@@ -35,10 +35,54 @@ This piece of code is very SoC specific and often provided as closed source / bi
 The secondary program loader (SPL) and the u-boot binary reside in a special on-board flash memory region or on the first sectors of the uSD/eMMC card. The ODROID devices use uSD/eMMC to store SPL and u-boot binary, the specific uSD/eMMC storage regions are explained here (disk layout and partitioning)
 
 
-### Stage 2 (U-boot)
+## Stage 2 (U-boot)
 In this stange the u-boot main program is executed. U-boot first looks for a custom enviroment stored at a reserved space on the uSD/eMMC/flash memory or falls back to the compile time default enviroment if needed.
 
 At this time you can intercept the automatic boot process by hitting a key on your serial console and start an interactive u-boot shell. The u-boot variable `bootdelay` contains the number of seconds to wait for a keypress before continuing automatic boot.
+
+```
+CPU : AMLogic S805
+MEM : 1024MB (DDR3@792MHz)
+BID : HKC13C0001
+S/N : HKC1CC037EBCBFA4
+0x0000009f
+Loading U-boot...success.
+
+
+U-boot-00000-geb22ea4-dirty(odroidc@eb22ea4b) (Jul 28 2015 - 22:16:46)
+
+DRAM:  1 GiB
+relocation Offset is: 2ff1c000
+MMC:   eMMC: 0, SDCARD: 1
+IR init is done!
+vpu clk_level = 3
+set vpu clk: 182150000Hz, readback: 182150000Hz(0x701)
+mode = 6  vic = 4
+set HDMI vic: 4
+mode is: 6
+viu chan = 1
+config HPLL
+config HPLL done
+reconfig packet setting done
+MMC read: dev # 0, block # 33984, count 12288 ... 12288 blocks read: OK
+There is no valid bmp file at the given address
+============================================================
+Vendor: Man 450100 Snr 01172c20 Rev: 4.7 Prod: SDW16
+            Type: Removable Hard Disk
+            Capacity: 15028.0 MB = 14.6 GB (30777344 x 512)
+------------------------------------------------------------
+Partition     Start Sector     Num Sectors     Type
+    1                 3072          524288       b
+    2               527360        14680064      83
+    3             15207424        15569920      83
+============================================================
+Net:   Meson_Ethernet
+init suspend firmware done. (ret:0)
+Hit Enter key to stop autoboot -- :  3 tstc enter
+
+exit abortboot: 1
+odroidc#
+```
 
 The automatic boot process executes a special u-boot macro, called `bootcmd`, which loads and executes
 
@@ -49,48 +93,56 @@ The automatic boot process executes a special u-boot macro, called `bootcmd`, wh
 - (opt.) the initial ramdisk, e. g. `uInitrd`
 
 
-### Stage 3 (linux kernel)
+## Stage 3 (linux kernel)
 Before the linux kernel takes over control, u-boot passes a "commandline" containing essential parameters to the kernel. This parameters can be viewed later on by
 
 ```
-cat /proc/cmdline
+$ cat /proc/cmdline
+root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true
 ```
 
 The kernel initializes the hardware, mount the root filesystem (according to the `root=...` kernel parameter) and passes the control flow to `/sbin/init`. 
 
-### HARDKERNEL's extension to u-boot
+## HARDKERNEL's extension to u-boot
 HARDKERNEL introduced a special u-boot command, called `cfgload` which bypasses the ordinary boot process and provides a simplyfied u-boot configuration facility in one file (`boot.ini`). On the one hand, configuration changes can be done easily by editing the file `boot.ini` (instead of modifying the u-boot environment), on the other hand this extension doesn't provide any access to the interactive u-boot shell. 
 
 You can boot one configuration at a time only. If a particular configuration change causes the system to hang during boot, you have to remove the uSD/eMMC from your device and revert this change by editing `boot.ini` on your notebook / PC. There is no rescue or emergency boot mode you may know from other boards.
 
-## Understanding u-boot
+# Understanding u-boot
 
-### Disk layout and partitioning
+## Disk layout and partitioning
 Many ARM boards use the uSD/eMMC device to store the different u-boot components (SPL, u-boot executable, u-boot environment). In contrast to other devices which use flash based memory storage for this purpose (tablets, mobiles, ...), you cannot brick your device by an unsuccessful firmware update. 
 
-The u-boot components are stored on reserved areas of the uSD/eMMC, before the first partitinon starts:
+The u-boot components are stored on reserved areas of the uSD/eMMC, before the first partitinon starts (all numbers denote the start and the end sector):
 
 | Area               | ODROID [C1(+)](http://odroid.com/dokuwiki/doku.php?id=en:c1_partition_table) | ODROID [U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_partition_table)/[XU3/XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu3_partition_table) | [CuBox-i](http://wiki.solid-run.com/doku.php?id=products:imx6:software:development:u-boot) |
-|                ---     |         ---:|         ---:|         ---:|
+|:---                    |         ---:|         ---:|         ---:|
 | SPL (BL1/BL2)          |    0 -    6 |    1 -   62 |    1 -   83 | 
 | U-boot executable      |   64 - 1023 |   63 -  718 |   84 -  767 |
 | **U-boot environment** | **1024 - 1087** | **1231 - 1262** |  **768 -  783** |
 | 1st partition          | 3072 -  ... | 3072 -  ... | 2048 -  ... |
 
-    
+As you can see, there is no common canonical layout for the u-boot components across different boards. If you want to modify the partitioning with tools like `fdisk(8)`, you may keep in mind that `fdisk` always tries to create new partitions stating form sector 2048 by default.
 
-### u-boot environment
+By default u-boot tries to load the kernel image and additional files from the first partition of the designated boot device. Earlier u-boot versions supported the (v)fat filesystem only, which resulted in this typical partition layout:
 
-### configuration variables
+| device           | filesystem | label   | mount point   |
+| ---              | ---        | ---     | ---           |
+| `/dev/mmcblk0p1` | vfat       | boot    | `/media/boot` |
+| `/dev/mmcblk0p2` | ext4       | rootfs  | `/`           |
 
-### u-boot commands
+Recent u-boot versions support reading files from ext4 filesystems, so there is no technical need to stick to the vfat boot partition. Although many installer images keep on using it due to convenience reasons, e.g. editing `boot.ini` on Windows / OS X which don't support ext4 by default.
+   
 
-### u-boot macros
+## u-boot environment
 
-### userland access to the u-boot environment
+## configuration variables
 
-### Typical boot sequence
+## u-boot commands
 
+## u-boot macros
+
+## Typical boot sequence
 
 load the working/default environment
 excute bootcmd
@@ -101,20 +153,18 @@ excute bootcmd
   (opt) load initrd
   start kernel
 
-## Typical use cases
-
-### boot a non-permanent test kernel image
-
-### boot rootfs from a different partition
-
-### boot rootfs from USB
-
-### boot from network
-
-### all of the above
-
 ## Updating the boot loader
 
-if SPL & uboot resides on uSD card the device cannot be bricked by an unsuccselful update attempt
+## userland access to the u-boot environment
+
+# Typical use cases
+
+## boot a non-permanent test kernel image
+
+## boot rootfs from a different partition
+
+## boot rootfs from USB
+
+## boot from network
 
 ## Boot a different OS (e.g. FreeBSD)
