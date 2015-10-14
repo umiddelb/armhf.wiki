@@ -1,5 +1,5 @@
 # Synopsis
-The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and start the linux kernel. The ODROID devices use a special enhancement in order to provide an end-user friendly way to customize the boot process. If you need more flexibility it is worth to take a look behind the scenes and to overcome the limitations.
+The majority of recent ARM based devices use "Das U Boot" (u-boot) to load and start the linux kernel. The ODROID devices use a special enhancement in order to provide an end-user friendly way to customize the boot process. If you need more flexibility it is worth to take a look behind the scenes and to overcome the limitations.
 
 ## What is u-boot?
 
@@ -66,7 +66,7 @@ You can boot one configuration at a time only. If a particular configuration cha
 ## Understanding u-boot
 
 ### Disk layout and partitioning
-Many ARM boards use a uSD/eMMC device to store the different u-boot components (SPL, u-boot executable, u-boot environment). In contrast to other devices which use flash based memory storage for this purpose (tablets, mobiles, ...), you cannot brick your device by an unsuccessful firmware update. 
+Many ARM boards use the uSD/eMMC device to store the different u-boot components (SPL, u-boot executable, u-boot environment). In contrast to other devices which use flash based memory storage for this purpose (tablets, mobiles, ...), you cannot brick your device by an unsuccessful firmware update. 
 
 The u-boot components are stored on reserved areas of the uSD/eMMC, before the first partitinon starts:
 
@@ -74,7 +74,7 @@ The u-boot components are stored on reserved areas of the uSD/eMMC, before the f
 |                ---     |         ---:|         ---:|         ---:|
 | SPL (BL1/BL2)          |    0 -    6 |    1 -   62 |    1 -   83 | 
 | U-boot executable      |   64 - 1023 |   63 -  718 |   84 -  767 |
-| **U-boot environment** | 1024 - 1087 | 1231 - 1262 |  768 -  783 |
+| **U-boot environment** | **1024 - 1087** | **1231 - 1262** |  **768 -  783** |
 | 1st partition          | 3072 -  ... | 3072 -  ... | 2048 -  ... |
 
     
