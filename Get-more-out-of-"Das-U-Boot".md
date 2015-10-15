@@ -201,7 +201,24 @@ Some vendors let `bootcmd` decide on the actual device tree binary to load, depe
 `bootcmd` will finally try to load the initial ramdisk archive from a file called `uInitrd`. This archive is created/updated by update-initramfs(8), usually when  a new kernel image has been installed.
 
 ## Userland access to the u-boot environment
-When the system has booted up you can still access and modify the u-boot environment.The Ubuntu package ` 
+When the system has booted up you can still modify the u-boot environment. The Ubuntu package `u-boot-tools` contains fw_printenv(8) and fw_setenv(8) for accessing the stored u-boot environment. After installing the package with 
+
+    sudo apt-get -y install u-boot-tools
+
+you need to configure the storage device and address information in the file `/etc/fw_env.config`, e.g. for the ODROID-C1:
+
+```
+# <device>   <offset> <length>
+/dev/mmcblk0 0x80000  0x8000
+```
+
+You can test the configuration with 
+
+     sudo fw_printenv bootdelay
+
+The u-boot environment contains a CRC checksum. If offset/length doesn't match you 'll get a warning, like:
+
+    Warning: Bad CRC, using default environment
 
 # Typical use cases for the ODROID C1
 
