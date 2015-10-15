@@ -164,7 +164,8 @@ deletes a variable from the environment
 resets the u-boot environment with the build-in defaults
 
     saveenv
-stores the current environment on uSD/eMMC
+stores the current environment on uSD/eMMC. 
+You can also [read and modify the u-boot environment]() when the system has started linux.
 
 ## u-boot macros
 
@@ -201,7 +202,7 @@ Some vendors let `bootcmd` decide on the actual device tree binary to load, depe
 
 ## Updating the boot loader
 
-## userland access to the u-boot environment
+## Userland access to the u-boot environment
 
 # Typical use cases for the ODROID C1
 
