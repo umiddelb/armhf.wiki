@@ -28,7 +28,7 @@ When a device gets powered on it has to walk through various initialization stag
 
 
 ## Stage 1 (Secondary Program Loader / SPL)
-The very first piece of program code to be excuted is responsible for the board initialization, loads the u-boot binary ('secondary program') and handles the control flow over to the u-boot main program.
+The very first piece of program code to be executed is responsible for the board initialization, loads the u-boot binary ('secondary program') and handles the control flow over to the u-boot main program.
  
 This piece of code is very SoC specific and often provided as closed source / binary blob by the SoC vendor.
 
@@ -36,7 +36,7 @@ The secondary program loader (SPL) and the u-boot binary reside in a special on-
 
 
 ## Stage 2 (u-boot)
-In this stange the u-boot main program is executed. U-boot first looks for a custom enviroment stored at a reserved space on the uSD/eMMC/flash memory or falls back to the compile time default enviroment if needed.
+At this stage the u-boot main program is executed. U-boot first looks for a custom enviroment stored at a reserved space on the uSD/eMMC/flash memory or falls back to the compile time default enviroment if needed.
 
 At this time you can intercept the automatic boot process by hitting a key on your serial console and start an interactive u-boot shell. The u-boot variable `bootdelay` contains the number of seconds to wait for a keypress before continuing automatic boot.
 
@@ -104,7 +104,7 @@ root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_s
 The kernel initializes the hardware, mount the root filesystem (according to the `root=...` kernel parameter) and passes the control flow to `/sbin/init`. 
 
 ## HARDKERNEL's extension to u-boot
-HARDKERNEL introduced a special u-boot command, called `cfgload` which bypasses the ordinary boot process and provides a simplyfied u-boot configuration facility in one file (`boot.ini`). On the one hand, configuration changes can be done easily by editing the file `boot.ini` (instead of modifying the u-boot environment), on the other hand this extension doesn't provide any access to the interactive u-boot shell. 
+HARDKERNEL introduced a special u-boot command, called `cfgload` which bypasses the ordinary boot process and provides a simplified u-boot configuration facility in one file (`boot.ini`). On the one hand, configuration changes can be done easily by editing the file `boot.ini` (instead of modifying the u-boot environment), on the other hand this extension doesn't provide any access to the interactive u-boot shell. 
 
 You can boot one configuration at a time only. If a particular configuration change causes the system to hang during boot, you have to remove the uSD/eMMC from your device and revert this change by editing `boot.ini` on your notebook / PC. There is no rescue or emergency boot mode you may know from other boards.
 
@@ -113,7 +113,7 @@ You can boot one configuration at a time only. If a particular configuration cha
 ## Disk layout and partitioning
 Many ARM boards use the uSD/eMMC device to store the different u-boot components (SPL, u-boot executable, u-boot environment). In contrast to other devices which use flash based memory storage for this purpose (tablets, mobiles, ...), you cannot brick your device by an unsuccessful firmware update. 
 
-The u-boot components are stored on reserved areas of the uSD/eMMC, before the first partitinon starts (all numbers denote the start and the end sector):
+The u-boot components are stored on reserved areas of the uSD/eMMC, before the first partition starts (all numbers denote the start and the end sector):
 
 | Area               | ODROID [C1(+)](http://odroid.com/dokuwiki/doku.php?id=en:c1_partition_table) | ODROID [U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_partition_table)/[XU3/XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu3_partition_table) | [CuBox-i](http://wiki.solid-run.com/doku.php?id=products:imx6:software:development:u-boot) |
 |:---                    |         ---:|         ---:|         ---:|
@@ -124,18 +124,18 @@ The u-boot components are stored on reserved areas of the uSD/eMMC, before the f
 
 As you can see, there is no common canonical layout for the u-boot components across different boards. If you want to modify the partitioning with tools like `fdisk(8)`, you may keep in mind that `fdisk` always tries to create new partitions stating form sector 2048 by default.
 
-By default u-boot tries to load the kernel image and additional files from the first partition of the designated boot device. Earlier u-boot versions supported the vfat filesystem only, which resulted in this typical partition layout:
+By default u-boot tries to load the kernel image and additional files from the first partition of the designated boot device. Earlier u-boot versions supported the vfat file-system only, which resulted in this typical partition layout:
 
 | device           | label  | filesystem | mount point   |
 | ---              | ---    | ---        | ---           |
 | `/dev/mmcblk0p1` | boot   | vfat       | `/media/boot` |
 | `/dev/mmcblk0p2` | rootfs | ext4       | `/`           |
 
-Recent u-boot versions support reading files from ext4 filesystems, so there is no technical need to stick to the vfat boot partition. Although many installer images keep on using it due to convenience reasons, e.g. editing `boot.ini` on Windows / OS X which don't support ext4 out of the box.
+Recent u-boot versions support reading files from ext4 file-systems, so there is no technical need to stick to the vfat boot partition. Although many installer images keep on using it due to convenience reasons, e.g. editing `boot.ini` on Windows / OS X which don't support ext4 out of the box.
 
 ## u-boot commands
 
-The interactive u-boot shell offers a set of commands, depending on version / patchlevel. You can get a list of all supported commands with
+The interactive u-boot shell offers a set of commands, depending on version / patch level. You can get a list of all supported commands with
 
     help
 
@@ -164,7 +164,7 @@ deletes a variable from the environment
 resets the u-boot environment with the build-in defaults
 
     saveenv
-stores the current enviroment on uSD/eMMC
+stores the current environment on uSD/eMMC
 
 ## u-boot macros
 
@@ -172,34 +172,38 @@ U-boot uses variables to store scripts, so
 
     setenv macro '...;'
 
-will define a variable called `macro` containing a list of commands, delimetered by `;`.
+will define a variable called `macro` containing a list of commands, delimited by `;`.
 
     run macro
 
-executes these commands. The most prominent macro is `bootcmd` which is run by default. Macros return a value (the return value of the command executed at last) which can be evaluated by `if ... ; then ... ; else ...;`. Additional information is 'retured' by modifying specific variables, e.g. `load` uses the (global) variable `filesize` to return the number of bytes read from uSD/eMMC.
+executes these commands. The most prominent macro is `bootcmd` which is run by default. Macros return a value (the return value of the command executed at last) which can be evaluated by `if ... ; then ... ; else ...;`. Additional information is 'returned' by modifying specific variables, e.g. `load` uses the (global) variable `filesize` to return the number of bytes read from uSD/eMMC.
 
 ## Typical boot sequence
 
-The macro `bootcmd` implements the boot sequence, executed  in non-interactive mode. Previous to executing `bootcmd` u-boot initializes the u-boot enviroment containing the configuration variables and macros. The typical steps inside `bootcmd` are:
+The macro `bootcmd` implements the boot sequence, executed  in non-interactive mode. Previous to executing `bootcmd` u-boot initializes the u-boot environment containing the configuration variables and macros. The typical steps inside `bootcmd` are:
 
-### Load a custom environment from the boot partiton
+### Load a custom environment from the boot partition
 `bootcmd` will look if a text file called `uEnv.txt` is present on the boot partition, load the file and merge its contents with the existing u-boot environment (i.e. overriding values of existing variables). This step is optional.
 
-### Load a custom environment from the boot partiton
-`bootcmd` will then look for a file called `boot.scr` on the boot partition, load the file and execute its contents without returning back to `bootcmd`. `boot.scr` containes compiled u-boot commands in a binary format. This step is optional.
+### Load a custom environment from the boot partition
+`bootcmd` will then look for a file called `boot.scr` on the boot partition, load the file and execute its contents without returning back to `bootcmd`. `boot.scr` contains compiled u-boot commands in a binary format. This step is optional.
 
-### Load the kernel image from the boot partiton
-`bootcmd` will then look for the kernel image. The u-boot variable `kernel` contains the actual filename, usually `zImage`. 
+### Load the kernel image from the boot partition
+`bootcmd` will then look for the kernel image. The u-boot variable `kernel` contains the actual filename, usually `zImage`. You can boot an alternate kernel image by changing the variable `kernel`.
 
-- the kernel image, e.g. `uImage`
-- (opt.) the device tree binary, e. g. `meson8b_odroidc.dtb`
-- (opt.) the initial ramdisk, e. g. `uInitrd`
+### Load the device tree binary from the boot partition
+The linux kernel an ARM needs a low level device description (device tree) in binary format, either appended to the kernel image or as a separate file. Many platforms prefer loading the device tree binary as a separate file, which offers more flexibility (e.g. distributing one install image for different platforms or tweak the device tree for different use cases).
+
+Some vendors let `bootcmd` decide on the actual device tree binary to load, depending on the board discovery performed by u-boot.
+
+### Load the initial ramdisk image from the boot partition
+`bootcmd` will finally try to load the initial ramdisk image from a file called `uInitrd`. 
 
 ## Updating the boot loader
 
 ## userland access to the u-boot environment
 
-# Typical use cases
+# Typical use cases for the ODROID C1
 
 ## boot a non-permanent test kernel image
 
