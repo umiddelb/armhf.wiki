@@ -221,6 +221,7 @@ The u-boot environment contains a CRC checksum. If offset/length doesn't match y
     Warning: Bad CRC, using default environment
 
 # Typical use cases for the ODROID C1
+By default the ODROID-C1 is configured to boot via [`cfgload`](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#the-shortcut) with a very short boot delay.   To get more flexibility 
 
 ## boot a non-permanent test kernel image
 
