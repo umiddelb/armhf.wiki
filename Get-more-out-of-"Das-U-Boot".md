@@ -1,5 +1,5 @@
 # Synopsis
-The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and start the linux kernel. The ODROID devices use a special enhancement in order to provide an end-user friendly way to customize the boot process. If you need more flexibility it is worth to take a look behind the scenes and to overcome the limitations.
+The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and start the linux kernel. Many vendors focus on an end-user friendly u-boot configuration. If you need more flexibility it is worth to take a deep dive into the u-boot internals.
 
 # What is u-boot?
 
@@ -214,14 +214,20 @@ you need to configure the storage device and address information in the file `/e
 
 You can test the configuration with 
 
-     sudo fw_printenv bootdelay
+    sudo fw_printenv bootdelay
 
 The u-boot environment contains a CRC checksum. If offset/length doesn't match you 'll get a warning, like:
 
     Warning: Bad CRC, using default environment
 
 # Typical use cases for the ODROID C1
-By default the ODROID-C1 is configured to boot via [`cfgload`](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#the-shortcut) with a very short boot delay.   To get more flexibility 
+By default the ODROID-C1 is configured to boot via [`cfgload`](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#the-shortcut) with a very short boot delay. Increasing u-boot variable `bootdelay` gives you the possibilty to interrupt the automated boot process. You can use fw_setenv(8) to assign a new value to `bootdelay`:
+
+    sudo fw_printenv bootdelay
+    sudo fw_setenv bootdelay 3
+  
+prints the current value and sets the delay to 3 seconds.
+
 
 ## boot a non-permanent test kernel image
 
