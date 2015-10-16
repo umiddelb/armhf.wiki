@@ -221,15 +221,51 @@ The u-boot environment contains a CRC checksum. If offset/length doesn't match y
     Warning: Bad CRC, using default environment
 
 # Typical use cases for the ODROID C1
-By default the ODROID-C1 is configured to boot via [`cfgload`](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#the-shortcut) with a very short boot delay. Increasing u-boot variable `bootdelay` gives you the possibilty to interrupt the automated boot process. You can use fw_setenv(8) to assign a new value to `bootdelay`:
+By default the ODROID-C1 is configured to boot via [`cfgload`](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#the-shortcut) with a very short boot delay. Increasing u-boot variable `bootdelay` gives you the chance to interrupt the automated boot process. You can use fw_setenv(8) to assign a new value to `bootdelay`:
 
     sudo fw_printenv bootdelay
     sudo fw_setenv bootdelay 3
   
 prints the current value and sets the delay to 3 seconds.
 
+## Boot an alternative kernel image
+If you compile your own kernel from source, you really want to test the new kernel before overwriting the old one or you want to keep a well known working kernel as back-up. Booting a different than the default kernel can be done by defining an u-boot macro which refers to different files on the boot partition. 
 
-## boot a non-permanent test kernel image
+```
+sudo setenv m_boot_ 'setenv bootargs "root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true"; fatload mmc 0:1 0x21000000 _uImage;fatload mmc 0:1 0x22000000 uInitrd; fatload mmc 0:1 0x21800000 _meson8b_odroidc.dtb; fdt addr 21800000; fdt rm /mesonstream; fdt rm /vdec; fdt rm /ppmgr; fdt rm /mesonfb; bootm 0x21000000 0x22000000 0x21800000'
+```
+
+defines the u-boot macro `m_boot_` which refers to the kernel image `_uImage` and the device binary `_meson8b_odroidc.dtb`. Unfortunately u-boot doesn't allow line feeds inside macros which makes them hard to read. If you insert a line feed after each `;` you can see the same command sequence as in  `boot.ini`:
+
+```
+setenv bootargs "root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true";
+fatload mmc 0:1 0x21000000 _uImage;
+fatload mmc 0:1 0x22000000 uInitrd;
+fatload mmc 0:1 0x21800000 _meson8b_odroidc.dtb;
+fdt addr 21800000;
+fdt rm /mesonstream; 
+fdt rm /vdec; 
+fdt rm /ppmgr; 
+fdt rm /mesonfb; 
+bootm 0x21000000 0x22000000 0x21800000';
+```
+This is the effective command sequence during boot when configuring `boot.ini` to a headless configuration:
+
+```
+setenv vout_mode "hdmi"
+setenv m_bpp "32"
+setenv hpd "0"
+setenv cec "0"
+setenv vpu "0"
+setenv hdmioutput "0"
+```
+
+Once you have defined the macro `m_boot_` and copied the kernel image and device tree binary to the boot partition with a leading '_' in the filename you can boot this kernel by interrupting u-boot and typing
+
+    run m_boot_
+
+in the u-boot interactive shell. 
+   
 
 ## boot rootfs from a different partition
 
