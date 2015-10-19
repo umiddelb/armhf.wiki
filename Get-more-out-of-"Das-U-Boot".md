@@ -193,7 +193,7 @@ The Linux kernel an ARM needs a low level device description (device tree) in bi
 Some vendors let `bootcmd` decide on the actual device tree binary to load, depending on the board discovery performed by u-boot.
 
 ### Load the initial ramdisk archive from the boot partition
-`bootcmd` will finally try to load the initial ramdisk archive from a file called `uInitrd`. This archive is created/updated by update-initramfs(8), usually when  a new kernel image has been installed.
+`bootcmd` will finally try to load the initial ramdisk archive from a file called `uInitrd`. This archive is created/updated by update-initramfs(8), usually when  a new kernel image has been installed. This step is optional.
 
 ## Userland access to the u-boot environment
 When the system has booted up you can still modify the u-boot environment. The Ubuntu package `u-boot-tools` contains fw_printenv(8) and fw_setenv(8) for accessing the stored u-boot environment. After installing the package with 
