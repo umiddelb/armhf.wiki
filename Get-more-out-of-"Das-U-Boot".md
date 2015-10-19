@@ -1,5 +1,5 @@
 # Synopsis
-The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and start the linux kernel. Many vendors focus on an end-user friendly u-boot configuration. If you need more flexibility it is worth to take a deep dive into the u-boot internals.
+The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and start the Linux kernel. Many vendors focus on an end-user friendly u-boot configuration. If you need more flexibility it is worth to take a deep dive into the u-boot internals.
 
 # What is u-boot?
 
@@ -7,20 +7,15 @@ U-boot is a boot loader like [lilo](http://lilo.alioth.debian.org/) or [grub](ht
 
 The most convenient way to interact with u-boot is via serial console. Many ARM devices offer serial access via USB, which makes it easy to manage console access. Just connect the serial console via USB to another Linux box and you have remote serial access to your ARM device. Login to your Linux box via ssh and open the serial connection via minicom(1).
 
-```
-sudo minicom -b 115200 -D /dev/ttyUSB0
-```
+    sudo minicom -b 115200 -D /dev/ttyUSB0
 
 Press `^A z` to open the interactive help/configuration screen, press `^A x` to exit your minicom session. 
 
 `minicom` isn't the only terminal emulator for serial access, screen(1) and picocom (8) are popular alternatives:
 
-```
-sudo picocom -b 115200 /dev/ttyUSB0
-```
+    sudo picocom -b 115200 /dev/ttyUSB0
 
 Press `^A ^X` to exit your picocom session.
-
 
 # The boot process
 
@@ -165,7 +160,7 @@ resets the u-boot environment with the build-in defaults
 
     saveenv
 stores the current environment on uSD/eMMC. 
-You can also [read and modify the u-boot environment](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#userland-access-to-the-u-boot-environment) when the system has started linux.
+You can also [read and modify the u-boot environment](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#userland-access-to-the-u-boot-environment) when the system has started Linux.
 
 ## u-boot macros
 
@@ -193,7 +188,7 @@ The macro `bootcmd` implements the boot sequence, executed  in non-interactive m
 `bootcmd` will then look for the kernel image. The u-boot variable `kernel` contains the actual filename, usually `zImage`. You can boot an alternate kernel image by changing the variable `kernel`.
 
 ### Load the device tree binary from the boot partition
-The linux kernel an ARM needs a low level device description (device tree) in binary format, either appended to the kernel image or as a separate file. Many platforms prefer loading the device tree binary as a separate file, which offers more flexibility (e.g. distributing one install image for different platforms or tweak the device tree for different use cases).
+The Linux kernel an ARM needs a low level device description (device tree) in binary format, either appended to the kernel image or as a separate file. Many platforms prefer loading the device tree binary as a separate file, which offers more flexibility (e.g. distributing one install image for different platforms or tweak the device tree for different use cases).
 
 Some vendors let `bootcmd` decide on the actual device tree binary to load, depending on the board discovery performed by u-boot.
 
@@ -207,10 +202,8 @@ When the system has booted up you can still modify the u-boot environment. The U
 
 you need to configure the storage device and address information in the file `/etc/fw_env.config`, e.g. for the ODROID-C1:
 
-```
-# <device>   <offset> <length>
-/dev/mmcblk0 0x80000  0x8000
-```
+    # <device>   <offset> <length>
+    /dev/mmcblk0 0x80000   0x8000
 
 You can test the configuration with 
 
@@ -221,6 +214,7 @@ The u-boot environment contains a CRC checksum. If offset/length doesn't match y
     Warning: Bad CRC, using default environment
 
 # Typical use cases for the ODROID C1
+
 By default the ODROID-C1 is configured to boot via [`cfgload`](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#the-shortcut) with a very short boot delay. Increasing u-boot variable `bootdelay` gives you the chance to interrupt the automated boot process. You can use fw_setenv(8) to assign a new value to `bootdelay`:
 
     sudo fw_printenv bootdelay
@@ -229,13 +223,14 @@ By default the ODROID-C1 is configured to boot via [`cfgload`](https://github.co
 prints the current value and sets the delay to 3 seconds.
 
 ## Boot an alternative kernel image
-If you compile your own kernel from source, you really want to test the new kernel before overwriting the old one or you want to keep a well known working kernel as back-up. Booting a different than the default kernel can be done by defining an u-boot macro which refers to different files on the boot partition. 
+
+If you compile your own kernel from source, you really want to test the new kernel before overwriting the current one or you want to keep a well known working kernel as back-up. Booting a different than the default kernel can be done by defining an u-boot macro which refers to different files on the boot partition. 
 
 ```
 sudo setenv m_boot_ 'setenv bootargs "root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true"; fatload mmc 0:1 0x21000000 _uImage;fatload mmc 0:1 0x22000000 uInitrd; fatload mmc 0:1 0x21800000 _meson8b_odroidc.dtb; fdt addr 21800000; fdt rm /mesonstream; fdt rm /vdec; fdt rm /ppmgr; fdt rm /mesonfb; bootm 0x21000000 0x22000000 0x21800000'
 ```
 
-defines the u-boot macro `m_boot_` which refers to the kernel image `_uImage` and the device binary `_meson8b_odroidc.dtb`. Unfortunately u-boot doesn't allow line feeds inside macros which makes them hard to read. If you insert a line feed after each `;` you can see the same command sequence as in  `boot.ini`:
+This defines the u-boot macro `m_boot_` which refers to the kernel image `_uImage` and the device binary `_meson8b_odroidc.dtb`. Unfortunately u-boot doesn't allow line feeds inside macros which makes them hard to read. If you insert a line feed after each `;` you can see the same command sequence as in  `boot.ini`:
 
 ```
 setenv bootargs "root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true";
@@ -249,6 +244,7 @@ fdt rm /ppmgr;
 fdt rm /mesonfb; 
 bootm 0x21000000 0x22000000 0x21800000';
 ```
+
 This is the effective command sequence during boot when configuring `boot.ini` to a headless configuration:
 
 ```
@@ -266,11 +262,49 @@ Once you have defined the macro `m_boot_` and copied the kernel image and device
 
 in the u-boot interactive shell. 
    
+## boot rootfs from a different partition, e.g from USB disk
 
-## boot rootfs from a different partition
+You might have noticed the kernel parameter `root=...` which u-boot passes to the Linux kernel. The kernel will try to mount the root filesystem (`/`) from there. The root filesystem can be adressed in different ways:
 
-## boot rootfs from USB
+* via device node: e.g. `root=/dev/sda1`
+* via UUID filesystem identifier: e.g. `root=UUID=e139ce78-9841-40fe-8823-96a304a09859`
 
-## boot from network
+If you have only one USB storage device connected to your board you can safely address the root filesystem via device node. If you plan to dynamically connect/remove additional storage devices you're better off by addressing the root filesystem via the UUID identifier, otherwise the kernel might miss the root filesystem due to a 'forgotten' USB stick during next boot.
 
-## Boot a different OS (e.g. FreeBSD)
+You can read the available UUIDs via `blkid`:
+
+```
+$ sudo blkid
+/dev/mmcblk0p1: SEC_TYPE="msdos" LABEL="boot" UUID="E26F-2230" TYPE="vfat"
+/dev/mmcblk0p2: LABEL="rootfs" UUID="e139ce78-9841-40fe-8823-96a304a09859" TYPE="ext4"
+/dev/mmcblk0p3: LABEL="rootfs2" UUID="e139ce78-9841-40fe-8823-96a304a09860" TYPE="ext4"
+/dev/sda1: LABEL="rootfs" UUID="e54a458d-6a66-4ed2-9394-7b22d2943ec9" TYPE="ext4"
+```
+
+The UUID can be set while creating a filesystem with `mkfs`:
+
+```
+$ sudo mkfs.ext4 -O ^has_journal -b 4096 -L rootfs -U e54a458d-6a66-4ed2-9394-7b22d2943ec9 /dev/sda1 
+```
+If you omit the parameter `-U` the UUID is chosen ramdomly.
+
+As in the previous section you can define an additional u-boot macro which will then pass an alternative root filesystem to the kernel:
+   
+```
+sudo setenv m_boot_usb 'setenv bootargs "root=/dev/sda1 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true"; fatload mmc 0:1 0x21000000 uImage;fatload mmc 0:1 0x22000000 uInitrd; fatload mmc 0:1 0x21800000 meson8b_odroidc.dtb; fdt addr 21800000; fdt rm /mesonstream; fdt rm /vdec; fdt rm /ppmgr; fdt rm /mesonfb; bootm 0x21000000 0x22000000 0x21800000'
+```
+
+If you need to clone the contents of a mounted root filesystem (although not recommended) you may perform a bind mount before copying:
+
+```
+$ sudo mount /dev/sda1 /media/usb
+$ sudo mount -o bind / /mnt
+$ cd /mnt
+$ sudo find . | sudo cpio -dump /media/usb
+$ cd
+$ sudo umount /mnt
+$ sudo umount /media/usb
+```
+# To be continued ...
+* boot from network
+* Boot a different OS (e.g. Android, FreeBSD)
