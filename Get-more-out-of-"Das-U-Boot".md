@@ -209,7 +209,7 @@ You can test the configuration with
 
     sudo fw_printenv bootdelay
 
-The u-boot environment contains a CRC checksum. If offset/length doesn't match you 'll get a warning, like:
+The u-boot environment stored on disk contains a CRC checksum. If offset/length doesn't match you 'll get a warning, like:
 
     Warning: Bad CRC, using default environment
 
@@ -260,7 +260,7 @@ Once you have defined the macro `m_boot_` and copied the kernel image and device
 
     run m_boot_
 
-in the u-boot interactive shell. 
+at the u-boot shell. 
    
 ## boot rootfs from a different partition, e.g from USB disk
 
@@ -305,6 +305,15 @@ $ cd
 $ sudo umount /mnt
 $ sudo umount /media/usb
 ```
+
+Now you can boot from USB by issuing 
+
+    run m_boot_usb
+
+at the u-boot shell. 
+
 # To be continued ...
 * boot from network
+* refactor existing macros
+* make the boot process platform aware in order to support multiple boards with one image 
 * Boot a different OS (e.g. Android, FreeBSD)
