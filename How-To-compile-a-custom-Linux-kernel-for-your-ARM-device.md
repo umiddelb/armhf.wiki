@@ -1,8 +1,3 @@
-How-To compile a custom Linux kernel for your ARM device
-
-How-To compile a custom Linux kernel for your ARM device
-
-# What makes the ARM world so different then the x86 world? 
 
 # Why compile a custom kernel
 ## Include support for a certain device / feature
@@ -12,6 +7,8 @@ How-To compile a custom Linux kernel for your ARM device
 ## Adapt to a special purpose
 ### tiny kernel
 ### monolitic kernel
+
+# What makes the ARM world so different then the x86 world? 
  
 # Kernel parts
 ## Kernel image
