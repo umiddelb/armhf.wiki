@@ -117,7 +117,7 @@ The u-boot components are stored on reserved areas of the uSD/eMMC, before the f
 | **U-boot environment** | **1024 - 1087** | **1231 - 1262** |  **768 -  783** |
 | 1st partition          | 3072 -  ... | 3072 -  ... | 2048 -  ... |
 
-As you can see, there is no common canonical layout for the u-boot components across different boards. If you want to modify the partitioning with tools like `fdisk(8)`, you may keep in mind that `fdisk` always tries to create new partitions stating form sector 2048 by default.
+As you can see, there is no common canonical layout for the u-boot components across different boards. If you want to modify the partitioning with tools like `fdisk(8)`, you may keep in mind that `fdisk` always tries to create new partitions starting form sector 2048 by default.
 
 By default u-boot tries to load the kernel image and additional files from the first partition of the designated boot device. Earlier u-boot versions supported the vfat file-system only, which resulted in this typical partition layout:
 
