@@ -27,7 +27,7 @@ The very first piece of program code to be executed is responsible for the board
  
 This piece of code is very SoC specific and often provided as closed source / binary blob by the SoC vendor.
 
-The secondary program loader (SPL) and the u-boot binary reside in a special on-board flash memory region or on the first sectors of the uSD/eMMC card. The ODROID devices use uSD/eMMC to store SPL and u-boot binary, the specific uSD/eMMC storage regions are explained [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#disk-layout-and-partitioning)
+The secondary program loader (SPL) and the u-boot binary reside in a special on-board flash memory region or on the first sectors of the uSD/eMMC card. The ODROID devices use uSD/eMMC to store SPL and u-boot binary, the specific uSD/eMMC storage regions are explained [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#disk-layout-and-partitioning).
 
 
 ## Stage 2 (u-boot)
