@@ -1,3 +1,6 @@
+How-To compile a custom Linux kernel for your ARM device
+
+# What makes the ARM world so different then the x86 world? 
 
 # Why compile a custom kernel
 ## Include support for a certain device / feature
@@ -7,8 +10,6 @@
 ## Adapt to a special purpose
 ### tiny kernel
 ### monolitic kernel
-
-# What makes the ARM world so different then the x86 world? 
  
 # Kernel parts
 ## Kernel image
@@ -23,7 +24,7 @@
 
 # Prepare your build environment
 ## make gcc-5 your default compiler
-## Become familiar with u-boot 
+## Become familiar with u-boot
 ## Use docker to manage your build environment 
 
 # Build your custom kernel
@@ -59,3 +60,4 @@ Always keep a well known kernel aside
 
 # common pitfalls
 ## unable to load modules / forgot to run make clean / local extension / naming confilcts
+## Where has eth0 gone?
