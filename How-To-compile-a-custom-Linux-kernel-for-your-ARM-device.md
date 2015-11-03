@@ -4,9 +4,9 @@ How-To compile a custom Linux kernel for your ARM device
 
 # Why compile a custom kernel
 ## Include support for a certain device / feature
-## Adapt a specific enhancement (patchset)
-### security
-### realtime
+## Adapt to a specific enhancement (patchset)
+### Security(https://grsecurity.net/)
+### Realtime(https://rt.wiki.kernel.org/index.php/Main_Page)
 ## Adapt to a special purpose
 ### tiny kernel
 ### monolitic kernel
