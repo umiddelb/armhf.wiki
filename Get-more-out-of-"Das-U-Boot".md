@@ -1,6 +1,8 @@
 # Synopsis
 The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and start the Linux kernel. Many vendors focus on an end-user friendly u-boot configuration. If you need more flexibility it is worth to take a deep dive into the u-boot internals.
 
+The people from the ODROID Magazine kindly published this artice in their [2015-11 issue](http://forum.odroid.com/viewtopic.php?f=7&t=17263). 
+
 # What is u-boot?
 
 U-boot is a boot loader like [lilo](http://lilo.alioth.debian.org/) or [grub](https://www.gnu.org/software/grub/) designed for embedded devices. U-boot is maintained by [denx](http://www.denx.de/wiki/U-Boot/WebHome) and published under the GNU General Public License version 2 (GPL-2.0+). Compared to grub, u-boot doesn't offer that level of self configuration ability end user friendliness. On the other side u-boot has a much lower footprint.
