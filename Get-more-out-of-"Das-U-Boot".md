@@ -1,13 +1,13 @@
 # Synopsis
-The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and start the Linux kernel. Many vendors focus on an end-user friendly u-boot configuration. If you need more flexibility it is worth to take a deep dive into the u-boot internals.
+The majority of recent ARM based devices use "Das U-Boot" (u-boot) to load and start the Linux kernel. Many vendors focus on an end-user friendly u-boot configuration. If you need more flexibility, it is worth a deeper look into the u-boot internal structure
 
 The people from the ODROID Magazine kindly published this artice in their [2015-11 issue](http://forum.odroid.com/viewtopic.php?f=7&t=17263). 
 
 # What is u-boot?
 
-U-boot is a boot loader like [lilo](http://lilo.alioth.debian.org/) or [grub](https://www.gnu.org/software/grub/) designed for embedded devices. U-boot is maintained by [denx](http://www.denx.de/wiki/U-Boot/WebHome) and published under the GNU General Public License version 2 (GPL-2.0+). Compared to grub, u-boot doesn't offer that level of self configuration ability end user friendliness. On the other side u-boot has a much lower footprint.
+U-boot is a boot loader similar to [lilo](http://lilo.alioth.debian.org/) or [grub](https://www.gnu.org/software/grub/), but is specifically designed for embedded devices. U-boot is maintained by [denx](http://www.denx.de/wiki/U-Boot/WebHome) and published under the GNU General Public License version 2 (GPL-2.0+). Compared to grub, u-boot doesn’t offer a high level of selfconfiguration or end-user friendliness, but it does offer a much smaller footprint. 
 
-The most convenient way to interact with u-boot is via serial console. Many ARM devices offer serial access via USB, which makes it easy to manage console access. Just connect the serial console via USB to another Linux box and you have remote serial access to your ARM device. Login to your Linux box via ssh and open the serial connection via minicom(1).
+The most convenient way to interact with u-boot is via serial console. Many ARM devices offer serial access via USB, which makes it easy to manage console access. Just connect the serial console via USB to another Linux box,  and you have remote serial access to your ARM device.To do so, login to your Linux box via ssh and open the serial connection via minicom(1):
 
     sudo minicom -b 115200 -D /dev/ttyUSB0
 
@@ -21,21 +21,15 @@ Press `^A ^X` to exit your picocom session.
 
 # The boot process
 
-When a device gets powered on it has to walk through various initialization stages until you see the first login prompt. 
-
+When a device gets powered on, it has to go through various initialization stages before you see the operating system login prompt or desktop.  
 
 ## Stage 1 (Secondary Program Loader / SPL)
-The very first piece of program code to be executed is responsible for the board initialization, loads the u-boot binary ('secondary program') and handles the control flow over to the u-boot main program.
- 
-This piece of code is very SoC specific and often provided as closed source / binary blob by the SoC vendor.
+The first stage of the boot process is the Secondary Program Loader (SPL).  This preliminary piece of code is responsible for board initialization, loading the u-boot binary (“secondary program”) and handling the control flow over to the u-boot main program.  It is devicespecific, and is often provided as a closed source binary blob by the SoC vendor.
 
-The secondary program loader (SPL) and the u-boot binary reside in a special on-board flash memory region or on the first sectors of the uSD/eMMC card. The ODROID devices use uSD/eMMC to store SPL and u-boot binary, the specific uSD/eMMC storage regions are explained [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#disk-layout-and-partitioning).
-
+The secondary program loader (SPL) and the u-boot binary reside in a special on-board flash memory region or on the first sectors of the uSD/eMMC card.  ODROID devices use microSD or eMMC modules for storing the SPL and u-boot binary. The individual disk regions are detailed in the disk layout and [partitioning section](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#disk-layout-and-partitioning) below.
 
 ## Stage 2 (u-boot)
-At this stage the u-boot main program is executed. U-boot first looks for a custom enviroment stored at a reserved space on the uSD/eMMC/flash memory or falls back to the compile time default enviroment if needed.
-
-At this time you can intercept the automatic boot process by hitting a key on your serial console and start an interactive u-boot shell. The u-boot variable `bootdelay` contains the number of seconds to wait for a keypress before continuing automatic boot.
+At the second stage of the boot process, the u-boot main program is executed.  U-boot first looks for a custom environment stored at a reserved space on the microSD or eMMC module, or falls back to the compile time default environment if needed.  At this time, you can interrupt the automatic boot process by pressing a key on your serial console, which starts an interactive u-boot shell.  The u-boot variable called `bootdelay` specifies the number of seconds to wait for a keypress before continuing automatic boot.
 
 ```
 CPU : AMLogic S805
@@ -81,7 +75,7 @@ exit abortboot: 1
 odroidc#
 ```
 
-The automatic boot process executes a special u-boot macro, called `bootcmd`, which loads and executes
+The automatic boot process executes a special u-boot macro, called bootcmd, which loads and executes the following procedures:
 
 1. (opt.) a custom u-boot environment: `uEnv.txt`
 - (opt.) a precompiled u-boot macro: `boot.scr`
@@ -91,7 +85,7 @@ The automatic boot process executes a special u-boot macro, called `bootcmd`, wh
 
 
 ## Stage 3 (Linux kernel)
-Before the Linux kernel takes over control, u-boot passes a "commandline" containing essential parameters to the kernel. This parameters can be viewed later on by
+The third stage is the loading of the Linux kernel.  However, before the Linux kernel takes control, u-boot passes a command line to the kernel containing essential parameters.  These parameters can be viewed after the operating system has booted by typing the following into a Terminal window:
 
 ```
 $ cat /proc/cmdline
@@ -101,14 +95,15 @@ root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_s
 The kernel initializes the hardware, mount the root filesystem (according to the `root=...` kernel parameter) and passes the control flow to `/sbin/init`. 
 
 ## The shortcut
-HARDKERNEL makes uses a special u-boot command, called `cfgload` which bypasses the ordinary boot process and provides a simplified u-boot configuration facility in one file (`boot.ini`). On the one hand, configuration changes can be done easily by editing the file `boot.ini` (instead of modifying the u-boot environment), on the other hand this extension doesn't provide any access to the interactive u-boot shell. 
+Hardkernel makes uses a special u-boot command, called `cfgload` which bypasses the ordinary boot process and provides a simplified u-boot configuration facility in a single file called `boot.ini`.
+Configuration changes can be done easily by editing the file `boot.ini`, rather than modifying the u-boot environment), but this extension doesn’t provide any access to the interactive u-boot shell. 
 
-You can boot one configuration at a time only by default. If a particular configuration change causes the system to hang during boot, you need to remove the uSD/eMMC from your device and revert this change by editing `boot.ini` on your notebook / PC.
+You can boot one configuration at a time only by default. If a particular configuration change causes the system to hang during boot, you will need to remove the uSD or eMMC module from your device and revert this change by editing `boot.ini` on your notebook or PC.
 
 # Understanding u-boot
 
 ## Disk layout and partitioning
-Many ARM boards use the uSD/eMMC device to store the different u-boot components (SPL, u-boot executable, u-boot environment). In contrast to other devices which use flash based memory storage for this purpose (tablets, mobiles, ...), you cannot brick your device by an unsuccessful firmware update. 
+Many ARM boards use a uSD/eMMC module to store the different u-boot components (SPL, u-boot executable, u-boot environment). In contrast to other devices which use flash based memory storage for this purpose (tablets, mobiles, ...), you cannot brick your device by an unsuccessful firmware update. 
 
 The u-boot components are stored on reserved areas of the uSD/eMMC, before the first partition starts (all numbers denote the start and the end sector):
 
@@ -121,7 +116,7 @@ The u-boot components are stored on reserved areas of the uSD/eMMC, before the f
 
 As you can see, there is no common canonical layout for the u-boot components across different boards. If you want to modify the partitioning with tools like `fdisk(8)`, you may keep in mind that `fdisk` always tries to create new partitions starting form sector 2048 by default.
 
-By default u-boot tries to load the kernel image and additional files from the first partition of the designated boot device. Earlier u-boot versions supported the vfat file-system only, which resulted in this typical partition layout:
+U-boot tries to load the kernel image and additional files from the first partition of the designated boot device. Earlier u-boot versions supported only the vfat file system, which resulted in this typical partition layout:
 
 | device           | label  | filesystem | mount point   |
 | ---              | ---    | ---        | ---           |
@@ -132,7 +127,7 @@ Recent u-boot versions support reading files from ext4 file-systems, so there is
 
 ## u-boot commands
 
-The interactive u-boot shell offers a set of commands, depending on version / patch level. You can get a list of all supported commands with
+The interactive u-boot shell offers a set of commands, depending on version and patch level. You can get a list of all supported commands by typing
 
     help
 
@@ -143,7 +138,7 @@ and
 For further information please refer to the very extensive [official documentation](http://www.denx.de/wiki/view/DULG/UBootCommandLineInterface). 
 
 ## u-boot environment
-The u-boot environment stores a set of variables in the form `<variable>=<value>`. If a saved environment is available on uSD/eMMC u-boots initializes the working environment with these values or falls back to the build-in default environment. Variables are referenced by `${variable}`.
+The u-boot environment stores a set of variables in the form `<variable>=<value>`. If a saved environment is available u-boots initializes the working environment with these values or falls back to the build-in default environment. Variables are referenced by `${variable}`.
 
     printenv
 prints out the whole set of variables, where as
@@ -161,7 +156,7 @@ deletes a variable from the environment
 resets the u-boot environment with the build-in defaults
 
     saveenv
-stores the current environment on uSD/eMMC. 
+stores the current environment on the uSD or eMMC module. 
 You can also [read and modify the u-boot environment](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#userland-access-to-the-u-boot-environment) when the system has started Linux.
 
 ## u-boot macros
@@ -170,32 +165,30 @@ U-boot uses variables to store scripts, so
 
     setenv macro '...;'
 
-will define a variable called `macro` containing a list of commands, delimited by `;`.
+will define a variable called `macro` containing a list of commands, delimited by a semicolon (`;`). Macros may be invoked by typing the “run” command:
 
     run macro
 
-executes these commands. The most prominent macro is `bootcmd` which is run by default. Macros return a value (the return value of the command executed at last) which can be evaluated by `if ... ; then ... ; else ...;`. Additional information is 'returned' by modifying specific variables, e.g. `load` uses the (global) variable `filesize` to return the number of bytes read from uSD/eMMC.
+The most prominent macro is `bootcmd` which is run by default. Macros return a value (the return value of the command executed at last) which can be evaluated by an `if ... ; then ... ; else ...;` clause. Additional information is 'returned' by modifying specific variables, e.g. the `load` command uses the (global) variable `filesize` to return the number of bytes read from disk.
 
 ## Typical boot sequence
 
-The macro `bootcmd` implements the boot sequence, executed  in non-interactive mode. Previous to executing `bootcmd` u-boot initializes the u-boot environment containing the configuration variables and macros. The typical steps inside `bootcmd` are:
+The macro `bootcmd` implements the boot sequence, executed  in non-interactive mode. Prior to executing `bootcmd`, u-boot initializes the u-boot environment containing the configuration variables and macros. The typical steps inside `bootcmd` are:
 
 ### Load a custom environment from the boot partition
-`bootcmd` will look if a text file called `uEnv.txt` is present on the boot partition, load the file and merge its contents with the existing u-boot environment (i.e. overriding values of existing variables). This step is optional.
+`bootcmd` looks for a text file called `uEnv.txt` on the boot partition, load it and merge its contents with the existing u-boot environment by overriding values of existing variables. This step is optional.
 
 ### Load a custom environment from the boot partition
 `bootcmd` will then look for a file called `boot.scr` on the boot partition, load the file and execute its contents without returning back to `bootcmd`. `boot.scr` contains compiled u-boot commands in a binary format. This step is optional.
 
 ### Load the kernel image from the boot partition
-`bootcmd` will then look for the kernel image. The u-boot variable `kernel` contains the actual filename, usually `zImage`. You can boot an alternate kernel image by changing the variable `kernel`.
+`bootcmd` looks for the kernel image. The u-boot variable `kernel` contains the actual filename, usually `zImage`. You can boot an alternate kernel image by changing the variable `kernel`.
 
 ### Load the device tree binary from the boot partition
-The Linux kernel an ARM needs a low level device description (device tree) in binary format, either appended to the kernel image or as a separate file. Many platforms prefer loading the device tree binary as a separate file, which offers more flexibility (e.g. distributing one install image for different platforms or tweak the device tree for different use cases).
-
-Some vendors let `bootcmd` decide on the actual device tree binary to load, depending on the board discovery performed by u-boot.
+The Linux kernel an ARM needs a low level device description (device tree) in binary format, either appended to the kernel image or as a separate file. Many platforms prefer loading the device tree binary as a separate file, which offers more flexibility, allowing distribution of a single installation image for different platforms, or tweaking of the device tree for different use cases. Some vendors let `bootcmd` decide on the actual device tree binary to load, depending on the board discovery performed by u-boot.
 
 ### Load the initial ramdisk archive from the boot partition
-`bootcmd` will finally try to load the initial ramdisk archive from a file called `uInitrd`. This archive is created/updated by update-initramfs(8), usually when  a new kernel image has been installed. This step is optional.
+The bootcmd macro will finally try to load the initial ramdisk archive from a file called `uInitrd`.  This archive is created and updated by using the update-initramfs utility, which is usually done when a new kernel image has been installed. This step is optional.
 
 ## Userland access to the u-boot environment
 When the system has booted up you can still modify the u-boot environment. The Ubuntu package `u-boot-tools` contains fw_printenv(8) and fw_setenv(8) for accessing the stored u-boot environment. After installing the package with 
@@ -211,7 +204,7 @@ You can test the configuration with
 
     sudo fw_printenv bootdelay
 
-The u-boot environment stored on disk contains a CRC checksum. If offset/length doesn't match you 'll get a warning, like:
+The u-boot environment stored on disk contains a CRC checksum. If offset/length doesn't match you will receive a warning, like:
 
     Warning: Bad CRC, using default environment
 
@@ -226,13 +219,13 @@ prints the current value and sets the delay to 3 seconds.
 
 ## Boot an alternative kernel image
 
-If you compile your own kernel from source, you really want to test the new kernel before overwriting the current one or you want to keep a well known working kernel as back-up. Booting a different than the default kernel can be done by defining an u-boot macro which refers to different files on the boot partition. 
+If you compile your own kernel from source, you really want to test the new kernel before overwriting the current one or keep a known working kernel as backup. Booting a different than the default kernel can be done by defining an u-boot macro which refers to different files on the boot partition. 
 
 ```
 sudo setenv m_boot_ 'setenv bootargs "root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true"; fatload mmc 0:1 0x21000000 _uImage;fatload mmc 0:1 0x22000000 uInitrd; fatload mmc 0:1 0x21800000 _meson8b_odroidc.dtb; fdt addr 21800000; fdt rm /mesonstream; fdt rm /vdec; fdt rm /ppmgr; fdt rm /mesonfb; bootm 0x21000000 0x22000000 0x21800000'
 ```
 
-This defines the u-boot macro `m_boot_` which refers to the kernel image `_uImage` and the device binary `_meson8b_odroidc.dtb`. Unfortunately u-boot doesn't allow line feeds inside macros which makes them hard to read. If you insert a line feed after each `;` you can see the same command sequence as in  `boot.ini`:
+This defines the u-boot macro `m_boot_` which refers to the kernel image `_uImage` and the device binary `_meson8b_odroidc.dtb`. Unfortunately u-boot doesn't allow line feeds inside macros which makes them hard to read. If you insert a line feed after each `;` you will see the same command sequence as in `boot.ini`:
 
 ```
 setenv bootargs "root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true";
@@ -262,7 +255,7 @@ Once you have defined the macro `m_boot_` and copied the kernel image and device
 
     run m_boot_
 
-at the u-boot shell. 
+at the u-boot shell prompt. 
    
 ## boot rootfs from a different partition, e.g from USB disk
 
@@ -296,7 +289,7 @@ As in the previous section you can define an additional u-boot macro which will 
 sudo setenv m_boot_usb 'setenv bootargs "root=/dev/sda1 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true"; fatload mmc 0:1 0x21000000 uImage;fatload mmc 0:1 0x22000000 uInitrd; fatload mmc 0:1 0x21800000 meson8b_odroidc.dtb; fdt addr 21800000; fdt rm /mesonstream; fdt rm /vdec; fdt rm /ppmgr; fdt rm /mesonfb; bootm 0x21000000 0x22000000 0x21800000'
 ```
 
-If you need to clone the contents of a mounted root filesystem (although not recommended) you may perform a bind mount before copying:
+Although it is not recommended, if you need to clone the contents of a mounted root filesystem you may perform a bind mount before copying:
 
 ```
 $ sudo mount /dev/sda1 /media/usb
@@ -308,7 +301,7 @@ $ sudo umount /mnt
 $ sudo umount /media/usb
 ```
 
-Now you can boot from USB by issuing 
+Which then allows you to boot from USB by typing the following at the u-boot shell prompt:
 
     run m_boot_usb
 
