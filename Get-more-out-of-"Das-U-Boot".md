@@ -24,7 +24,7 @@ Press `^A ^X` to exit your picocom session.
 When a device gets powered on, it has to go through various initialization stages before you see the operating system login prompt or desktop.  
 
 ## Stage 1 (Secondary Program Loader / SPL)
-The first stage of the boot process is the Secondary Program Loader (SPL).  This preliminary piece of code is responsible for board initialization, loading the u-boot binary (“secondary program”) and handling the control flow over to the u-boot main program.  It is devicespecific, and is often provided as a closed source binary blob by the SoC vendor.
+The first stage of the boot process is the Secondary Program Loader (SPL).  This preliminary piece of code is responsible for board initialization, loading the u-boot binary (“secondary program”) and handling the control flow over to the u-boot main program.  It is device specific, and is often provided as a closed source binary blob by the SoC vendor.
 
 The secondary program loader (SPL) and the u-boot binary reside in a special on-board flash memory region or on the first sectors of the uSD/eMMC card.  ODROID devices use microSD or eMMC modules for storing the SPL and u-boot binary. The individual disk regions are detailed in the disk layout and [partitioning section](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#disk-layout-and-partitioning) below.
 
