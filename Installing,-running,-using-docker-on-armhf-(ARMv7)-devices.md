@@ -37,7 +37,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
 ## [Utilite Pro](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel)
 
-    $ git clone -b 'utilite/devel' --single-branch https://github.com/utilite-computer/linux-kernel 
+    $ git clone --depth 1 --single-branch -b 'utilite/devel' https://github.com/utilite-computer/linux-kernel 
     $ make cm_fx6_defconfig
 
     $ make menuconfig
@@ -55,7 +55,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 ## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
 This kernel config has already enabled everything you need in order to run docker (with the exception of aufs) when `make imx_v7_cbi_hb_defconfig` has finished.  
 
-    $ git clone --depth 1 -b 3.14-1.0.x-mx6-sr https://github.com/SolidRun/linux-fslc.git
+    $ git clone --depth 1 --single-branch -b 3.14-1.0.x-mx6-sr https://github.com/SolidRun/linux-fslc.git
     $ cd linux-fslc 
     $ make imx_v7_cbi_hb_defconfig
     $ make clean
@@ -71,7 +71,7 @@ This kernel config has already enabled everything you need in order to run docke
 The ODROID kernel sources for C1 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. 
 _In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the docker upgrade procedure directly._
 
-    $ git clone https://github.com/hardkernel/linux --single-branch -b odroidc-3.10.y
+    $ git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
     $ cd linux
     $ make odroidc_defconfig
     $ make clean
@@ -85,7 +85,7 @@ _In the meantime, the default ODROID images and kernel packages contain docker e
 The ODROID kernel sources for U3 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. 
 _In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the docker upgrade procedure directly._
 
-    $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroid-3.8.y
+    $ git clone --depth 1 --single-branch -b odroid-3.8.y https://github.com/hardkernel/linux
     $ cd linux 
     $ make odroidu_defconfig
     $ make clean
@@ -97,7 +97,7 @@ _In the meantime, the default ODROID images and kernel packages contain docker e
 The ODROID kernel sources for XU3 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
 _In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the docker upgrade procedure directly._
 
-    $ git clone --depth 1 https://github.com/hardkernel/linux.git -b odroidxu3-3.10.y
+    $ git clone --depth 1 --single-branch -b odroidxu3-3.10.y https://github.com/hardkernel/linux
     $ cd linux 
     $ make odroidxu3_defconfig
     $ make clean
