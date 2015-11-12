@@ -16,7 +16,7 @@ Ubuntu 14.04.3 includes a docker.io package (which is actually version 1.6.2).
 
     $ sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
 
-will install the binary, start-up scripts, etc.. But, it is very likely that the Docker service won't start successfully after installing. Usually there is a specific kernel feature not available which Docker relies on.
+will install the binary, start-up scripts, etc.. But, it is very likely that the Docker service won't start successfully after installing. Usually there is a specific kernel feature not available which Docker relies on. _In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so are almost done by installing the packages mentioned above and you might go to the docker upgrade procedure directly._
 
 # See what's missing
 
