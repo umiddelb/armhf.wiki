@@ -69,7 +69,7 @@ This kernel config has already enabled everything you need in order to run docke
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
 The ODROID kernel sources for C1 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. 
-_In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the docker upgrade procedure directly._
+_In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the [docker upgrade procedure](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#updating-from-docker-version-101) directly._
 
     $ git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
     $ cd linux
@@ -83,7 +83,7 @@ _In the meantime, the default ODROID images and kernel packages contain docker e
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
 The ODROID kernel sources for U3 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. 
-_In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the docker upgrade procedure directly._
+_In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the [docker upgrade procedure](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#updating-from-docker-version-101) directly._
 
     $ git clone --depth 1 --single-branch -b odroid-3.8.y https://github.com/hardkernel/linux
     $ cd linux 
@@ -95,7 +95,7 @@ _In the meantime, the default ODROID images and kernel packages contain docker e
 
 ## [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
 The ODROID kernel sources for XU3 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`.
-_In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the docker upgrade procedure directly._
+_In the meantime, the default ODROID images and kernel packages contain docker enabled kernel images already, so you may skip this part and go to the [docker upgrade procedure](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices#updating-from-docker-version-101) directly._
 
     $ git clone --depth 1 --single-branch -b odroidxu3-3.10.y https://github.com/hardkernel/linux
     $ cd linux 
