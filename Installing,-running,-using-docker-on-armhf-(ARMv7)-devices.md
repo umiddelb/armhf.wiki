@@ -12,7 +12,7 @@ You shouldn't be afraid of compiling a customized linux kernel, since the most v
 
 # Install Docker from the ubuntu Repository
 
-Ubuntu 14.04.2 includes a docker.io package (which is actually version 1.0.1).
+Ubuntu 14.04.3 includes a docker.io package (which is actually version 1.6.2).
 
     $ sudo apt-get install lxc aufs-tools cgroup-lite apparmor docker.io
 
@@ -158,7 +158,7 @@ This will add the aufs related kernel configuration items to your existing confi
 
 ## OverlayFS
 
-Nowadays Docker also supports OverlayFS introduced with the 3.18 linux kernel. So if you've managed to run linux 3.18 on your arm device OverlayFS could be a replacement for aufs. This [blogpost](http://blog.thestateofme.com/2015/03/09/using-overlay-file-system-with-docker-on-ubuntu/) may help you to set up Docker with OverlayFS.
+Nowadays Docker also supports OverlayFS introduced with the 3.18 Linux kernel. So if you've managed to run linux 3.18 on your arm device OverlayFS could be a replacement for aufs. This [blogpost](http://blog.thestateofme.com/2015/03/09/using-overlay-file-system-with-docker-on-ubuntu/) may help you to set up Docker with OverlayFS.
 
 Now it's time to recompile and install the new kernel.
 
