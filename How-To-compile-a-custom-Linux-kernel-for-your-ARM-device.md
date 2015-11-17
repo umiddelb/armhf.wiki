@@ -1,5 +1,3 @@
-How-To compile a custom Linux kernel for your ARM device
-
 This tutorial covers some aspects about compiling your own Linux kernel for your ARM device. Most Linux distributions for the PC/x86 platform maintain a Linux kernel which supports a broad range of hardware devices, so it has become very unlikely that you need to compile your own kernel from source. For the ARM platform the linux kernel is provided by the board/SoC manufacturer. In some cases these kernels include a minimal set of features and device drivers only.
 
 Beside of this you may want to include a specific feature set which is provided as a patchset to the kernel sources only, like [enhanced security](https://grsecurity.net/) or [realtime capabilities](https://rt.wiki.kernel.org/index.php/Main_Page).
@@ -33,8 +31,7 @@ Ususally the vendors organize the kernel sources for specific boards in designat
 |   Board | 3.0 | 3.8 | 3.10 | 3.14 | 4.2 | 4.3 |
 | -------:|----:|----:|-----:|-----:|----:|----:|
 | Utilite | [master](https://github.com/utilite-computer/linux-kernel-3.0/) |     | [utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc) |     |     |
-
-CuBox-i
+| CuBox-i |
 RaspberryPi
 RaspberryPi2
 ODROID C1(+)
