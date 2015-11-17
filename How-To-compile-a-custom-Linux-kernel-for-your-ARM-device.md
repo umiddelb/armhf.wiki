@@ -31,7 +31,7 @@ Ususally the vendors organize the kernel sources for specific boards in designat
 |   Board | 3.0 | 3.8 | 3.10 | 3.14 | 4.2 | 4.3 |
 | -------:|----:|----:|-----:|-----:|----:|----:|
 | Utilite | [master](https://github.com/utilite-computer/linux-kernel-3.0/) |     | [utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc) |     |     |
-| CuBox-i |
+| CuBox-i |     |     |[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)      | [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git) | mainline | mainline |
 RaspberryPi
 RaspberryPi2
 ODROID C1(+)
