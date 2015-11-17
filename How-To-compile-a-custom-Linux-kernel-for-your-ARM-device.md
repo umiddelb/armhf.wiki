@@ -2,7 +2,7 @@ This tutorial covers some aspects about compiling your own Linux kernel for your
 
 Beside of this you may want to include a specific feature set which is provided as a patchset to the kernel sources only, like [enhanced security](https://grsecurity.net/) or [realtime capabilities](https://rt.wiki.kernel.org/index.php/Main_Page).
 
-Some use cases impose special requirements, e.g. you prefer to switch off loadable kernel modules support in security relevant environments and build a monolitic kernel instead. Or you have cope with restricted resources and need to build a very tiny kernel image.
+Some use cases impose special requirements, e.g. you prefer to switch off loadable kernel modules support in security relevant environments and build a monolitic kernel instead. Or you have to cope with restricted resources and need to build a very tiny kernel image.
 
 Recent ARM devices have become quite powerful, so I prefer to compile the kernel on the target device directly instead of cross compiling (which adds some extra level of comlexity).
  
