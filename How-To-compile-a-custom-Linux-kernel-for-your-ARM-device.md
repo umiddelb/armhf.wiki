@@ -30,8 +30,8 @@ Ususally the vendors organize the kernel sources for specific boards in designat
 
 |   Board | 3.0 | 3.8 | 3.10 | 3.14 | 4.2 | 4.3 |
 | -------:|----:|----:|-----:|-----:|----:|----:|
-| Utilite | [master](https://github.com/utilite-computer/linux-kernel-3.0/) |     | [utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc) |     |     |
-| CuBox-i |     |     |[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)      | [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git) | mainline | mainline |
+| Utilite | [master](https://github.com/utilite-computer/linux-kernel-3.0/) |  -  | [utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc) |    -|    -|
+| CuBox-i |   - |   - |[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)      | [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git) | mainline | mainline |
 RaspberryPi
 RaspberryPi2
 ODROID C1(+)
@@ -39,18 +39,53 @@ ODROID U3
 ODROID XU3/4   
 
 
-creates a copy of the sources code repository and checks out a specific banch.       
+The `git clone` command creates a local copy of the origin repository by  
 
-git clone --depth 1 ----single-branch -b <branch> <URL to the repository>
+    git clone --depth 1 ----single-branch -b <branch> <URL to the repository>
 
+This local copy contains only the branch specified by `-b` and no information about prior commits (--depth 1) which will reduce the download size to a certain extend. For example 
+
+    git clone --depth 1 ----single-branch -b <branch> <URL to the repository>
+
+dowbloads the kernel source code for the ODROID C1 into the directory ...
 
 # Prepare your build environment
+
+Beside of `git`, several other utilities are needed to compile the Linux kernel,
+e.g. for Ubuntu you install
+
+    sudo apt-get -y install git make gcc bc lzop u-boot-tools libncurses5-dev 
+ 
 ## make gcc-5 your default compiler
+
+Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distibution still uses gcc version 4.8 as default you should consider to update at least to version 4.9, e.g. for Ubuntu 14.04:
+
+    sudo apt-get update
+    sudo apt-get -y upgrade
+
+or - if available - to version 5:
+
+    sudo apt-get -y install gcc-5 g++-5
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 50
+
+You can check the gcc version with
+
+    gcc --version
+
 ## Become familiar with u-boot
-## Use docker to manage your build environment 
+
+Compiling a custom kernel always comes with the risk that your new kernel won't boot for whatever reason. Some knowledge about the ARM bootloader `u-boot` helps you to boot a well known kernel image and to get your ARM device up again. I recommend to define an u-boot macro which will load and boot a test kernel instead of overwriting the existing kernel. You can find more information about u-boot [here]().
 
 # Build your custom kernel
-## Download sources
+
+It's time to start building your own kernel now. After downloading and extracting the kernel sources you start with creating a configuration file containing the relevant kernel options.
+
+    cd linux
+    make <default_config>
+
+You can find the default configuration for your ARM board in the directory `./arch/arm/configs/` 
+
 ## Generate a default configuration 
 ## modify kernel configuration
 ### .config file
@@ -61,7 +96,10 @@ git clone --depth 1 ----single-branch -b <branch> <URL to the repository>
 u-boot
 ## Rebooting into the test kernel
 ## Make the test kernel your default kernel
-Always keep a well known kernel aside
+
+# Examples
+# C1
+# XU4
 
 # Board / SoC Device specific steps
 ## kernel sources
