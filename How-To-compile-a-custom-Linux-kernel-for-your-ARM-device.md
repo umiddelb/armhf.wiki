@@ -21,7 +21,7 @@ Theses components are build out of the kernel sources with the help of the `make
 
 The site [www.kernel.org](www.kernel.org) offers the mainline Linux kernel sources for download, e.g.:
 
-```bash
+```sh
 curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz | unxz | tar -xvf -
 ```
 
