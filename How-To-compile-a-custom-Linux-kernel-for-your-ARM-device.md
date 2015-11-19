@@ -21,7 +21,9 @@ Theses components are build out of the kernel sources with the help of the `make
 
 The site [www.kernel.org](www.kernel.org) offers the mainline Linux kernel sources for download, e.g.:
 
-    curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz | unxz | tar -xvf -
+```bash
+curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz | unxz | tar -xvf -
+```
 
 You can get the most recent releases there, but only a few ARM devices are able to boot a mainline kernel out of the box, and even if they have successfully started Linux, it is very likely that some devices still lack of support, e.g. graphics acceleration. 
 
