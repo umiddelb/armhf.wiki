@@ -15,7 +15,7 @@ The Linux kernel consists of the following components:
 - Device firmware (`/lib/firmware/*`)
 - C header files (`/usr/include/linux/*`)
 
-Theses components are build out of the kernel sources with the help of the `make` utility. Usually the kernel image and the device tree binary (a low level device description, specific to your board) are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the ext4 root file system.
+Theses components are build out of the kernel sources with the help of the `make` utility. Usually the kernel image and the device tree binary (a low level device description, specific to your board) are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the root file system.
 
 # Download kernel sources
 
@@ -34,7 +34,7 @@ Usually the vendors organize the kernel sources for specific boards in designate
 | -------:|----------:|-----------:|-----------:|----------:|----------:|
 | Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|-|
 | CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.6.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
-| RaspberryPi|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)||[rpi-4.2.y](https://github.com/raspberrypi/linux)||[rpi-4.3.y](https://github.com/raspberrypi/linux)|
+| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)||[rpi-4.3.y](https://github.com/raspberrypi/linux)|
 |ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
 |ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
 |ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
@@ -43,37 +43,48 @@ Usually the vendors organize the kernel sources for specific boards in designate
 
 The `git clone` command creates a local copy of the origin repository by  
 
-    git clone --depth 1 --single-branch -b <branch> <URL to the repository>
+```bash
+git clone --depth 1 --single-branch -b <branch> <URL to the repository>
+```
 
 This local copy contains only the branch specified by `-b` and no information about prior commits (--depth 1) which will reduce the download size to a certain extend. For example 
 
-    git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
+```bash
+git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
+```
 
 downloads the kernel source code for the ODROID C1 into the directory `./linux`.
 
 # Prepare your build environment
 
 Beside of `git`, several other utilities are needed to compile the Linux kernel,
-e.g. for Ubuntu you install
+e.g. for Ubuntu you need to install
 
-    sudo apt-get -y install git make gcc bc lzop u-boot-tools libncurses5-dev 
+```bash
+sudo apt-get -y install git make gcc bc lzop u-boot-tools libncurses5-dev 
+```
  
 ## make gcc-5 your default compiler
 
 Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distribution still uses gcc version 4.8 as default you should consider to update at least to version 4.9, e.g. for Ubuntu 14.04:
 
-    sudo apt-get update
-    sudo apt-get -y upgrade
+```bash
+sudo apt-get update
+sudo apt-get -y upgrade
+```
 
-or - if available - to version 5:
+or - if available - to gcc version 5:
 
-    sudo apt-get -y install gcc-5 g++-5
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 50
+```bash
+sudo apt-get -y install gcc-5 g++-5
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 50
+```
 
 You can check the gcc version with
-
-    gcc --version
+```bash
+gcc --version
+```
 
 ## Become familiar with u-boot
 
@@ -81,18 +92,58 @@ Compiling a custom kernel always comes with the risk that your new kernel won't 
 
 # Build your custom kernel
 
-It's time to start building your own kernel now. After downloading and extracting the kernel sources you start with creating a configuration file containing the relevant kernel options.
+It's time to start building your own kernel now. After downloading and extracting the kernel sources you start with creating the configuration file `.config`. This text file contains the relevant parameters for your kernel, one line per option.
 
-    cd linux
-    make <default_config>
+```bash
+cd linux
+make <default_config>
+less .config
+```
 
-You can find the default configuration for your ARM board in the directory `./arch/arm/configs/` 
+You can find the default configuration available for your particular ARM board in the directory `./arch/arm/configs/`. These are for the boards mentioned above:
 
-## Generate a default configuration 
-## modify kernel configuration
-### .config file
-### /proc/config.gz
-### make savedefconfig
+|   Board     | default configuration |
+|------------:|----------------------:|
+|Utilite      |`cm_fx6_defconfig`|
+|CuBox-i      |`imx_v7_cbi_hb_defconfig`|
+|RaspberryPi 1|`bcmrpi_defconfig`|
+|RaspberryPi 2|`bcm2709_defconfig`|
+|ODROID C1(+) |`odroidc_defconfig`|
+|ODROID U3    |`odroidu_defconfig`|
+|ODROID XU3   |`odroidxu3_defconfig`|
+|ODROID XU4   |`odroidxu4_defconfig`|
+
+Once the kernel configuration `.config` has been created you can modify it either  with a text editor of your choice or by starting
+
+```bash
+make menuconfig
+```
+
+and changing the kernel configuration interactively.
+
+<picture>
+
+If enabled as a configuration option you can read the kernel configuation of a running kernel by: 
+
+```bash
+cat /proc/config.gz | gunzip | less
+```
+
+When you are done with the kernel configuration you create a new default configuration by starting:
+  
+```bash
+make savedefconfig
+```
+
+This command creates a file called `defconfig` out of `.config` which contains only the changes with respect to the global kernel configuration defaults and reduces the file size to 15%-20% of the original `.config`. 
+
+The next step is to build the kernel image and the kernel modules. This is the most time consuming step and even with parallel execution (`make -j 4`) it takes about one hour the compile the C1 Linux on the C1 itself:
+
+```bash
+make -j 4
+```
+
+
 ## make
 ## install
 u-boot
