@@ -9,13 +9,13 @@ Recent ARM devices have become quite powerful, so I prefer to compile the kernel
 # Kernel components
 The Linux kernel consits of the following components:
  
-- Kernel image
-- Device tree binary
-- Kernel modules
-- Device firmware
-- C header files
+- Kernel image (`<boot-partition>/zImage` or `<boot-partition>/uImage`)
+- Device tree binary (`<boot-partition>/<board>.dtb`)
+- Kernel modules (`/lib/modules/<kernel-version>/*`)
+- Device firmware (`/lib/firmware/*`)
+- C header files (`/usr/include/linux/*`)
 
-Theses components are build out of the kernel sources with the help of the `make` utility.  
+Theses components are build out of the kernel sources with the help of the `make` utility. Ususally the kernel image and the device tree binary (a low level device description, specific to your board) are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the ext4 root filesystem.
 
 # Download kernel sources
 
@@ -28,26 +28,26 @@ You can get the most recent releases there, but only a few ARM devices are able 
 To get a kernel with extensive support for your ARM board, you need to fetch the kernel sources provided by the board vendor. In most cases these sources contain additional patches to a kernel with long term support. Today many vendors use [github](https://github.com/) to provide and manage their kernel sources, which makes it very easy to add back own contributions. 
 Ususally the vendors organize the kernel sources for specific boards in designated github branches:
 
-|   Board | 3.0 | 3.8 | 3.10 | 3.14 | 4.2 | 4.3 |
-| -------:|----:|----:|-----:|-----:|----:|----:|
-| Utilite | [master](https://github.com/utilite-computer/linux-kernel-3.0/) |  -  | [utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc) |    -|    -|
-| CuBox-i |   - |   - |[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)      | [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git) | mainline | mainline |
-RaspberryPi
-RaspberryPi2
-ODROID C1(+)
-ODROID U3
-ODROID XU3/4   
+|   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.3 |
+| -------:|----------:|-----------:|-----------:|----------:|----------:|
+| Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|-|
+| CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.6.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
+| RaspberryPi|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)||[rpi-4.2.y](https://github.com/raspberrypi/linux)||[rpi-4.3.y](https://github.com/raspberrypi/linux)|
+|ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
+|ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
+|ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
+|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2-rc1](https://github.com/hardkernel/linux)|-|
 
 
 The `git clone` command creates a local copy of the origin repository by  
 
-    git clone --depth 1 ----single-branch -b <branch> <URL to the repository>
+    git clone --depth 1 --single-branch -b <branch> <URL to the repository>
 
 This local copy contains only the branch specified by `-b` and no information about prior commits (--depth 1) which will reduce the download size to a certain extend. For example 
 
-    git clone --depth 1 ----single-branch -b <branch> <URL to the repository>
+    git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
 
-dowbloads the kernel source code for the ODROID C1 into the directory ...
+downloads the kernel source code for the ODROID C1 into the directory `./linux`.
 
 # Prepare your build environment
 
