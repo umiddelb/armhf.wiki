@@ -1,13 +1,13 @@
-This tutorial covers some aspects about compiling your own Linux kernel for your ARM device. Most Linux distributions for the PC/x86 platform maintain a Linux kernel which supports a broad range of hardware devices, so it has become very unlikely that you need to compile your own kernel from source. For the ARM platform the linux kernel is provided by the board/SoC manufacturer. In some cases these kernels include a minimal set of features and device drivers only.
+This tutorial covers some aspects about compiling your own Linux kernel for your ARM device. Most Linux distributions for the PC/x86 platform maintain a Linux kernel which supports a broad range of hardware devices, so it has become very unlikely that you need to compile your own kernel from source. For the ARM platform the Linux kernel is provided by the board/SoC manufacturer. In some cases these kernels include a minimal set of features and device drivers only.
 
-Beside of this you may want to include a specific feature set which is provided as a patchset to the kernel sources only, like [enhanced security](https://grsecurity.net/) or [realtime capabilities](https://rt.wiki.kernel.org/index.php/Main_Page).
+Beside of this you may want to include a specific feature set which is provided as a patch set to the kernel sources only, like [enhanced security](https://grsecurity.net/) or [real-time capabilities](https://rt.wiki.kernel.org/index.php/Main_Page).
 
-Some use cases impose special requirements, e.g. you prefer to switch off loadable kernel modules support in security relevant environments and build a monolitic kernel instead. Or you have to cope with restricted resources and need to build a very tiny kernel image.
+Some use cases impose special requirements, e.g. you prefer to switch off loadable kernel modules support in security relevant environments and build a monolithic kernel instead. Or you have to cope with restricted resources and need to build a very tiny kernel image.
 
-Recent ARM devices have become quite powerful, so I prefer to compile the kernel on the target device directly instead of cross compiling (which adds some extra level of comlexity).
+Recent ARM devices have become quite powerful, so I prefer to compile the kernel on the target device directly instead of cross compiling (which adds some extra level of complexity).
  
 # Kernel components
-The Linux kernel consits of the following components:
+The Linux kernel consists of the following components:
  
 - Kernel image (`<boot-partition>/zImage` or `<boot-partition>/uImage`)
 - Device tree binary (`<boot-partition>/<board>.dtb`)
@@ -15,7 +15,7 @@ The Linux kernel consits of the following components:
 - Device firmware (`/lib/firmware/*`)
 - C header files (`/usr/include/linux/*`)
 
-Theses components are build out of the kernel sources with the help of the `make` utility. Ususally the kernel image and the device tree binary (a low level device description, specific to your board) are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the ext4 root filesystem.
+Theses components are build out of the kernel sources with the help of the `make` utility. Usually the kernel image and the device tree binary (a low level device description, specific to your board) are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the ext4 root file system.
 
 # Download kernel sources
 
@@ -23,10 +23,10 @@ The site [www.kernel.org](www.kernel.org) offers the mainline Linux kernel sourc
 
     curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz | unxz | tar -xvf -
 
-You can get the most recent releases there, but only a few ARM devices are able to boot a mainline kernel out of the box, and even if they have successfully started linux, it is very likely that some devices still lack of support, e.g. graphics acceleration. 
+You can get the most recent releases there, but only a few ARM devices are able to boot a mainline kernel out of the box, and even if they have successfully started Linux, it is very likely that some devices still lack of support, e.g. graphics acceleration. 
 
 To get a kernel with extensive support for your ARM board, you need to fetch the kernel sources provided by the board vendor. In most cases these sources contain additional patches to a kernel with long term support. Today many vendors use [github](https://github.com/) to provide and manage their kernel sources, which makes it very easy to add back own contributions. 
-Ususally the vendors organize the kernel sources for specific boards in designated github branches:
+Usually the vendors organize the kernel sources for specific boards in designated github branches:
 
 |   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.3 |
 | -------:|----------:|-----------:|-----------:|----------:|----------:|
@@ -58,7 +58,7 @@ e.g. for Ubuntu you install
  
 ## make gcc-5 your default compiler
 
-Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distibution still uses gcc version 4.8 as default you should consider to update at least to version 4.9, e.g. for Ubuntu 14.04:
+Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distribution still uses gcc version 4.8 as default you should consider to update at least to version 4.9, e.g. for Ubuntu 14.04:
 
     sudo apt-get update
     sudo apt-get -y upgrade
@@ -75,7 +75,7 @@ You can check the gcc version with
 
 ## Become familiar with u-boot
 
-Compiling a custom kernel always comes with the risk that your new kernel won't boot for whatever reason. Some knowledge about the ARM bootloader `u-boot` helps you to boot a well known kernel image and to get your ARM device up again. I recommend to define an u-boot macro which will load and boot a test kernel instead of overwriting the existing kernel. You can find more information about u-boot [here]().
+Compiling a custom kernel always comes with the risk that your new kernel won't boot for whatever reason. Some knowledge about the ARM boot loader `u-boot` helps you to boot a well known kernel image and to get your ARM device up again. I recommend to define an u-boot macro which will load and boot a test kernel instead of overwriting the existing kernel. You can find more information about u-boot [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22).
 
 # Build your custom kernel
 
