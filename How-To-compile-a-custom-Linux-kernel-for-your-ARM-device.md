@@ -157,9 +157,9 @@ sudo make headers_install
 
 The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules, the device firmware and the C header files on each of this partitions.    
 
-## Examples
+# Examples
 
-### [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
+## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
 ```bash
 $ git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
 $ cd linux
@@ -171,7 +171,7 @@ $ sudo make firmware_install
 $ sudo make headers_install
 ```
 
-### [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
+## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
 ```bash
 $ git clone --depth 1 --single-branch -b odroid-3.8.y https://github.com/hardkernel/linux
 $ cd linux 
@@ -183,7 +183,7 @@ $ sudo make firmware_install
 $ sudo make headers_install
 ```
 
-### [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
+## [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
 ```bash
 $ git clone --depth 1 --single-branch -b odroidxu3-3.10.y https://github.com/hardkernel/linux
 $ cd linux 
@@ -195,7 +195,7 @@ $ sudo make firmware_install
 $ sudo make headers_install
 ```
 
-### [ODROID-XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu4_building_kernel)
+## [ODROID-XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu4_building_kernel)
 ```bash
 $ git clone --depth 1 --single-branch -b odroidxu4-v4.2 https://github.com/tobetter/linux
 $ cd linux 
