@@ -123,7 +123,7 @@ and changing the kernel configuration interactively.
 
 <picture>
 
-If enabled as a configuration option you can read the kernel configuation of a running kernel by: 
+If enabled as a configuration option you can read the kernel configuration of a running kernel by: 
 
 ```bash
 cat /proc/config.gz | gunzip | less
@@ -144,7 +144,7 @@ make -j 4 zImage uImage dtbs modules
 ```
 
 # Install your custom kernel
-As mentionioned above, you might want to test your new kernel before replacing your existing one. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. I'll show some examples at the end of this how-to.
+As mentioned above, you might want to test your new kernel before replacing your existing one. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. I'll show some examples at the end of this how-to.
 
 When you're done with testing, you can install the new kernel as the system default.    
 
@@ -155,7 +155,7 @@ sudo make firmware_install
 sudo make headers_install
 ```
 
-The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root filesystem. If you are running different linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules, the device firmware and the C header files on each of this partitions.    
+The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules, the device firmware and the C header files on each of this partitions.    
 
 ## Examples
 
