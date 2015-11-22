@@ -164,7 +164,7 @@ The kernel image and the device tree binary are installed in the boot partition 
 $ git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
 $ cd linux
 $ make odroidc_defconfig
-$ make -j 4 zImage uImage dtbs modules
+$ make -j 4 uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
@@ -206,3 +206,13 @@ $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install
 ```
+ 
+# Building a test kernel on the ODROID boards 
+
+1. Copy to contents of `/media/boot` to a new directory on your boot partition e.g. `/media/boot/backup`.  
+1. If your test kernel has the same version as your productive one, you should define a naming extension(e.g. `CONFIG_LOCALVERSION="-dev"`) in the kernel configuration in order to prevent the kernel modules to be overwritten.
+1. Copy the kernel image and the device tree binary to `/media/boot/test` instead of `/media/boot`
+1. 
+2. If you have access to u-boot, you may define a u-boot     
+1. Don't forget to run `make clean` before building a kernel with a new configuration.
+1.  
