@@ -9,13 +9,48 @@ Recent ARM devices have become quite powerful, so I prefer to compile the kernel
 # Kernel components
 The Linux kernel consists of the following components:
  
-- Kernel image (`<boot-partition>/zImage` or `<boot-partition>/uImage`)
+- Kernel image (`<boot-partition>/zImage` or `<boot-partition>/uImage`, depending on your u-boot configuration)
 - Device tree binary (`<boot-partition>/<board>.dtb`)
 - Kernel modules (`/lib/modules/<kernel-version>/*`)
 - Device firmware (`/lib/firmware/*`)
 - C header files (`/usr/include/linux/*`)
 
 Theses components are build out of the kernel sources with the help of the `make` utility. Usually the kernel image and the device tree binary (a low level device description, specific to your board) are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the root file system.
+
+# Prepare your build environment
+
+Beside of `git`, several other utilities are needed to compile the Linux kernel,
+e.g. for Ubuntu you need to install
+
+```bash
+sudo apt-get -y install git curl make gcc bc lzop u-boot-tools libncurses5-dev 
+```
+ 
+## make gcc-5 your default compiler
+
+Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distribution still uses gcc version 4.8 as default you should consider to update at least to version 4.9, e.g. for Ubuntu 14.04:
+
+```bash
+sudo apt-get update
+sudo apt-get -y upgrade
+```
+
+or - if available - to gcc version 5:
+
+```bash
+sudo apt-get -y install gcc-5 g++-5
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 50
+```
+
+You can check the gcc version with
+```bash
+gcc --version
+```
+
+## Become familiar with u-boot
+
+Compiling a custom kernel always comes with the risk that your new kernel won't boot for whatever reason. Some knowledge about the ARM boot loader `u-boot` helps you to boot a well known kernel image and to get your ARM device up again. I recommend to define an u-boot macro which will load and boot a test kernel instead of overwriting the existing kernel. You can find more information about u-boot [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22).
 
 # Download kernel sources
 
@@ -54,41 +89,6 @@ git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardker
 ```
 
 downloads the kernel source code for the ODROID C1 into the directory `./linux`.
-
-# Prepare your build environment
-
-Beside of `git`, several other utilities are needed to compile the Linux kernel,
-e.g. for Ubuntu you need to install
-
-```bash
-sudo apt-get -y install git make gcc bc lzop u-boot-tools libncurses5-dev 
-```
- 
-## make gcc-5 your default compiler
-
-Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distribution still uses gcc version 4.8 as default you should consider to update at least to version 4.9, e.g. for Ubuntu 14.04:
-
-```bash
-sudo apt-get update
-sudo apt-get -y upgrade
-```
-
-or - if available - to gcc version 5:
-
-```bash
-sudo apt-get -y install gcc-5 g++-5
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 50
-```
-
-You can check the gcc version with
-```bash
-gcc --version
-```
-
-## Become familiar with u-boot
-
-Compiling a custom kernel always comes with the risk that your new kernel won't boot for whatever reason. Some knowledge about the ARM boot loader `u-boot` helps you to boot a well known kernel image and to get your ARM device up again. I recommend to define an u-boot macro which will load and boot a test kernel instead of overwriting the existing kernel. You can find more information about u-boot [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22).
 
 # Build your custom kernel
 
@@ -129,7 +129,7 @@ If enabled as a configuration option you can read the kernel configuation of a r
 cat /proc/config.gz | gunzip | less
 ```
 
-When you are done with the kernel configuration you create a new default configuration by starting:
+When you are done with the kernel configuration you may create a new default configuration by starting:
   
 ```bash
 make savedefconfig
@@ -137,28 +137,38 @@ make savedefconfig
 
 This command creates a file called `defconfig` out of `.config` which contains only the changes with respect to the global kernel configuration defaults and reduces the file size to 15%-20% of the original `.config`. 
 
-The next step is to build the kernel image and the kernel modules. This is the most time consuming step and even with parallel execution (`make -j 4`) it takes about one hour the compile the C1 Linux on the C1 itself:
+The next step is to build the kernel image (`uImage`or `zImage`), the device tree binary and the kernel modules. This is the most time consuming task and even with parallel execution (`make -j 4`) it takes about one hour the compile the C1 Linux on the C1 itself:
 
 ```bash
-make -j 4
+make -j 4 zImage uImage dtbs modules
 ```
 
+# Install your custom kernel
+As mentionioned above, you might want to test your new kernel before replacing your existing kernel. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. I'll show some examples at the end of this how-to.
 
-## make
-## install
-u-boot
-## Rebooting into the test kernel
-## Make the test kernel your default kernel
+When you're done with testing, you can install the new kernel as the system default.    
+
+```bash
+sudo cp ./auch/arm/boot/[u|z]Image ./auch/arm/boot/dts/*.dtb <boot-partition>
+sudo make modules_install
+sudo make firmware_install
+sudo make headers_install
+```
+
+The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root filesystem. If you are running different linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules, the device firmware and the C header files on each of this partitions.    
+
+# Common pitfalls
+
+## unable to load modules / forgot to run make clean / local extension / naming confilcts
+## Where has my custom kernel gone? 
+apt-get upgrade ...
+ 
+## Where has eth0 gone?
 
 # Examples
 # C1
 # XU4
 
-# Board / SoC Device specific steps
-## kernel sources
-## default config
-## device tree binary
-## installation
 
 # Advanced
 
@@ -177,7 +187,3 @@ u-boot
 ## Push your changes
 ## Composing a pull request
 ### sign
-
-# common pitfalls
-## unable to load modules / forgot to run make clean / local extension / naming confilcts
-## Where has eth0 gone?
