@@ -73,7 +73,7 @@ Usually the vendors organize the kernel sources for specific boards in designate
 |ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
 |ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
 |ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
-|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2-rc1](https://github.com/hardkernel/linux)|-|
+|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|-|
 
 
 The `git clone` command creates a local copy of the origin repository by  
@@ -144,7 +144,7 @@ make -j 4 zImage uImage dtbs modules
 ```
 
 # Install your custom kernel
-As mentionioned above, you might want to test your new kernel before replacing your existing kernel. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. I'll show some examples at the end of this how-to.
+As mentionioned above, you might want to test your new kernel before replacing your existing one. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. I'll show some examples at the end of this how-to.
 
 When you're done with testing, you can install the new kernel as the system default.    
 
@@ -157,33 +157,75 @@ sudo make headers_install
 
 The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root filesystem. If you are running different linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules, the device firmware and the C header files on each of this partitions.    
 
-# Common pitfalls
-
-## unable to load modules / forgot to run make clean / local extension / naming confilcts
-## Where has my custom kernel gone? 
-apt-get upgrade ...
- 
-## Where has eth0 gone?
-
 # Examples
-# C1
-# XU4
+## [Utilite Pro](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel)
+```bash
+$ git clone --depth 1 --single-branch -b 'utilite/devel' https://github.com/utilite-computer/linux-kernel 
+$ make cm_fx6_defconfig
+$ make -j 4 zImage dtbs modules
+$ cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /boot/zImage-cm-fx6
+$ (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6 -d zImage-cm-fx6 uImage-cm-fx6.test; rm -f zImage-cm-fx6)
+$ make modules_install
+$ make firmware_install
+$ make headers_install
+```
 
+## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
+```bash
+$ git clone --depth 1 --single-branch -b 3.14-1.0.x-mx6-sr https://github.com/SolidRun/linux-fslc.git
+$ cd linux-fslc 
+$ make imx_v7_cbi_hb_defconfig
+$ make -j 4 zImage dtbs modules
+$ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
+$ make modules_install
+$ make firmware_install
+$ make headers_install
+```
 
-# Advanced
+## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
+```bash
+$ git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
+$ cd linux
+$ make odroidc_defconfig
+$ make -j 4 zImage uImage dtbs modules
+$ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
+$ make modules_install
+$ make firmware_install
+$ make headers_install
+```
 
-# Mix in your custom kernel to a board specific ARM image/distribution 
-# openwrt
-# ipfire
+## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
+```bash
+$ git clone --depth 1 --single-branch -b odroid-3.8.y https://github.com/hardkernel/linux
+$ cd linux 
+$ make odroidu_defconfig
+$ make -j 4 uImage dtbs modules
+$ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
+$ make modules_install
+$ make firmware_install
+$ make headers_install
+```
 
-# Contributing to a project
-## Introduction to git
-## Fork a repository
-## Clone a branch
-## Apply your modifications
-## Patching kernel sources
-### aufs
-## Commit your changes
-## Push your changes
-## Composing a pull request
-### sign
+## [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
+```bash
+$ git clone --depth 1 --single-branch -b odroidxu3-3.10.y https://github.com/hardkernel/linux
+$ cd linux 
+$ make odroidxu3_defconfig
+$ make -j 8 uImage dtbs modules
+$ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
+$ make modules_install
+$ make firmware_install
+$ make headers_install
+```
+
+## [ODROID-XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu4_building_kernel)
+```bash
+$ git clone --depth 1 --single-branch -b odroidxu4-v4.2 https://github.com/tobetter/linux
+$ cd linux 
+$ make odroidxu4_defconfig
+$ make -j 8 uImage dtbs modules
+$ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
+$ make modules_install
+$ make firmware_install
+$ make headers_install
+```
