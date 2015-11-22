@@ -158,29 +158,6 @@ sudo make headers_install
 The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root filesystem. If you are running different linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules, the device firmware and the C header files on each of this partitions.    
 
 # Examples
-## [Utilite Pro](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel)
-```bash
-$ git clone --depth 1 --single-branch -b 'utilite/devel' https://github.com/utilite-computer/linux-kernel 
-$ make cm_fx6_defconfig
-$ make -j 4 zImage dtbs modules
-$ cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /boot/zImage-cm-fx6
-$ (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6 -d zImage-cm-fx6 uImage-cm-fx6.test; rm -f zImage-cm-fx6)
-$ make modules_install
-$ make firmware_install
-$ make headers_install
-```
-
-## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
-```bash
-$ git clone --depth 1 --single-branch -b 3.14-1.0.x-mx6-sr https://github.com/SolidRun/linux-fslc.git
-$ cd linux-fslc 
-$ make imx_v7_cbi_hb_defconfig
-$ make -j 4 zImage dtbs modules
-$ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
-$ make modules_install
-$ make firmware_install
-$ make headers_install
-```
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
 ```bash
@@ -189,9 +166,9 @@ $ cd linux
 $ make odroidc_defconfig
 $ make -j 4 zImage uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
-$ make modules_install
-$ make firmware_install
-$ make headers_install
+$ sudo make modules_install
+$ sudo make firmware_install
+$ sudo make headers_install
 ```
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
@@ -201,9 +178,9 @@ $ cd linux
 $ make odroidu_defconfig
 $ make -j 4 uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
-$ make modules_install
-$ make firmware_install
-$ make headers_install
+$ sudo make modules_install
+$ sudo make firmware_install
+$ sudo make headers_install
 ```
 
 ## [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
@@ -213,9 +190,9 @@ $ cd linux
 $ make odroidxu3_defconfig
 $ make -j 8 uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
-$ make modules_install
-$ make firmware_install
-$ make headers_install
+$ sudo make modules_install
+$ sudo make firmware_install
+$ sudo make headers_install
 ```
 
 ## [ODROID-XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu4_building_kernel)
@@ -225,7 +202,7 @@ $ cd linux
 $ make odroidxu4_defconfig
 $ make -j 8 uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
-$ make modules_install
-$ make firmware_install
-$ make headers_install
+$ sudo make modules_install
+$ sudo make firmware_install
+$ sudo make headers_install
 ```
