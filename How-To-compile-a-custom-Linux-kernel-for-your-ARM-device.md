@@ -209,10 +209,21 @@ $ sudo make headers_install
  
 # Building a test kernel on the ODROID boards 
 
-1. Copy to contents of `/media/boot` to a new directory on your boot partition e.g. `/media/boot/backup`.  
-1. If your test kernel has the same version as your productive one, you should define a naming extension(e.g. `CONFIG_LOCALVERSION="-dev"`) in the kernel configuration in order to prevent the kernel modules to be overwritten.
-1. Copy the kernel image and the device tree binary to `/media/boot/test` instead of `/media/boot`
-1. 
-2. If you have access to u-boot, you may define a u-boot     
-1. Don't forget to run `make clean` before building a kernel with a new configuration.
-1.  
+- Copy to contents of `/media/boot` to a new directory on your boot partition e.g. `/media/boot/backup`.  
+- If your test kernel has the same version as your productive one, you should define a naming extension(e.g. `CONFIG_LOCALVERSION="-dev"`) in the kernel configuration in order to prevent the kernel modules to be overwritten.
+- Copy the kernel image and the device tree binary to `/media/boot/test` instead of `/media/boot`
+- If you don't have serial console access, you may choose to tweak the file `/media/boot/boot.ini`. You can modify the path for loading the kernel and the device tree binary, e.g. for the ODROID C1:
+
+```
+setenv prefix '/test/'
+...
+fatload mmc 0:1 0x21000000 ${prefix}uImage
+fatload mmc 0:1 0x22000000 uInitrd
+fatload mmc 0:1 0x21800000 ${prefix}meson8b_odroidc.dtb
+...
+```
+If you want to switch back to your backup kernel inmage, you change the u-boot variable `prefix` to `/backup/`.
+
+- If you have access to u-boot via serial console, you may define an u-boot macro, which loads the kernel image and the device tree binary from `/media/boot/test`, see [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22) for more details
+
+Please don't forget to run `make clean` before building a kernel again.
