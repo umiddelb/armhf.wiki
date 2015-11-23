@@ -155,7 +155,7 @@ sudo make firmware_install
 sudo make headers_install
 ```
 
-The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules (e.g. by `sudo make modules_install INSTALL_MOD_PATH=...`), the device firmware and the C header files on each of this partitions.    
+The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules (e.g. by `sudo make modules_install INSTALL_MOD_PATH=...`), the device firmware (`sudo make firmware_install INSTALL_FW_PATH=...`) and the C header files (`sudo make headers_install INSTALL_HDR_PATH=...`) on each of this partitions. You can get a list of all make targets and parameters by typing `make help`.    
 
 # Examples
 
