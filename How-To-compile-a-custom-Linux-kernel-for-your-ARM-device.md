@@ -207,7 +207,7 @@ $ sudo make firmware_install
 $ sudo make headers_install
 ```
  
-# Building a test kernel on the ODROID boards 
+# Building a test kernel on ODROID boards 
 
 - Copy to contents of `/media/boot` to a new directory on your boot partition e.g. `/media/boot/backup`.  
 - If your test kernel has the same version as your productive one, you should define a naming extension(e.g. `CONFIG_LOCALVERSION="-dev"`) in the kernel configuration in order to prevent the kernel modules to be overwritten.
