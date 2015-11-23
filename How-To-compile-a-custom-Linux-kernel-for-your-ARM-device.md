@@ -144,7 +144,7 @@ make -j 4 zImage uImage dtbs modules
 ```
 
 # Install your custom kernel
-As mentioned above, you might want to test your new kernel before replacing your existing one. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. I'll show some examples at the end of this how-to.
+As mentioned above, you might want to test your new kernel before replacing your existing one. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. 
 
 When you're done with testing, you can install the new kernel as the system default.    
 
@@ -222,8 +222,8 @@ fatload mmc 0:1 0x22000000 uInitrd
 fatload mmc 0:1 0x21800000 ${prefix}meson8b_odroidc.dtb
 ...
 ```
-If you want to switch back to your backup kernel inmage, you change the u-boot variable `prefix` to `/backup/`.
+If you want to switch back to your backup kernel image, you change the u-boot variable `prefix` to `/backup/`.
 
-- If you have access to u-boot via serial console, you may define an u-boot macro, which loads the kernel image and the device tree binary from `/media/boot/test`, see [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22) for more details
+- If you have access to u-boot via serial console, you may define an u-boot macro, which loads the kernel image and the device tree binary from `/media/boot/test`, see [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#boot-an-alternative-kernel-image) for more details.
 
 Please don't forget to run `make clean` before building a kernel again.
