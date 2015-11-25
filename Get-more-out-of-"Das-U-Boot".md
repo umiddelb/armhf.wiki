@@ -200,6 +200,11 @@ you need to configure the storage device and address information in the file `/e
     # <device>   <offset> <length>
     /dev/mmcblk0 0x80000   0x8000
 
+and for the ODROID-XU3/XU4:
+
+    # <device>   <offset> <length>
+    /dev/mmcblk0 0x99E00   0x4000
+
 You can test the configuration with 
 
     sudo fw_printenv bootdelay
