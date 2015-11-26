@@ -173,7 +173,7 @@ $ sudo make headers_install
 
 ## [ODROID-C1 mainline (experimental!)](http://linux-meson.com/doku.php)
 ```bash
-$ ...
+$ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/testing/linux-4.4-rc2.tar.xz | unxz | tar -xvf -
 $ cd linux
 $ make multi_v7_defconfig
 $ make -j 4 LOADADDR=0x00208000 uImage dtbs modules
