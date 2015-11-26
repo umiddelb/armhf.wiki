@@ -188,8 +188,8 @@ $ sudo make headers_install
 $ git clone --depth 1 --single-branch -b odroidxu3-3.10.y https://github.com/hardkernel/linux
 $ cd linux 
 $ make odroidxu3_defconfig
-$ make -j 8 uImage dtbs modules
-$ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
+$ make -j 8 zImage dtbs modules
+$ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install
@@ -200,8 +200,8 @@ $ sudo make headers_install
 $ git clone --depth 1 --single-branch -b odroidxu4-v4.2 https://github.com/tobetter/linux
 $ cd linux 
 $ make odroidxu4_defconfig
-$ make -j 8 uImage dtbs modules
-$ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
+$ make -j 8 zImage dtbs modules
+$ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install
