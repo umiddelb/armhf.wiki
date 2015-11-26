@@ -176,8 +176,8 @@ $ sudo make headers_install
 $ git clone --depth 1 --single-branch -b odroid-3.8.y https://github.com/hardkernel/linux
 $ cd linux 
 $ make odroidu_defconfig
-$ make -j 4 uImage dtbs modules
-$ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
+$ make -j 4 zImage dtbs modules
+$ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install
