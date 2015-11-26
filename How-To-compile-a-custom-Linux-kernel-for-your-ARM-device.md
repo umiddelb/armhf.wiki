@@ -54,7 +54,7 @@ Compiling a custom kernel always comes with the risk that your new kernel won't 
 
 # Download kernel sources
 
-The site [www.kernel.org](www.kernel.org) offers the mainline Linux kernel sources for download, e.g.:
+The site [www.kernel.org](http://www.kernel.org) offers the mainline Linux kernel sources for download, e.g.:
 
 ```bash
 curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz | unxz | tar -xvf -
