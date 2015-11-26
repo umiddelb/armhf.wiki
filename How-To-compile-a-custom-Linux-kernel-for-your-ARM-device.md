@@ -69,7 +69,7 @@ Usually the vendors organize the kernel sources for specific boards in designate
 | -------:|----------:|-----------:|-----------:|----------:|----------:|
 | Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|-|
 | CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.6.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
-| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)||[rpi-4.3.y](https://github.com/raspberrypi/linux)|
+| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.3.y](https://github.com/raspberrypi/linux)|
 |ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
 |ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
 |ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
