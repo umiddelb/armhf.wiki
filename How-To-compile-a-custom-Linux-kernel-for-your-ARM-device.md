@@ -1,4 +1,4 @@
-This tutorial covers some aspects about compiling your own Linux kernel for your ARM device. Most Linux distributions for the PC/x86 platform maintain a Linux kernel which supports a broad range of hardware devices, so it has become very unlikely that you need to compile your own kernel from source. For the ARM platform the Linux kernel is provided by the board/SoC manufacturer. In some cases these kernels include a minimal set of features and device drivers only.
+This tutorial covers some aspects about compiling your own Linux kernel for your ARM device. Most Linux distributions for the PC/x86 platform maintain a Linux kernel which supports a broad range of hardware devices, so it has become very unlikely to compile your own kernel from source. For the ARM platform the Linux kernel is provided by the board or system on chip (SoC) manufacturer. In some cases these kernels include a minimal set of features and device drivers only.
 
 Beside of this you may want to include a specific feature set which is provided as a patch set to the kernel sources only, like [enhanced security](https://grsecurity.net/) or [real-time capabilities](https://rt.wiki.kernel.org/index.php/Main_Page).
 
@@ -9,21 +9,21 @@ Recent ARM devices have become quite powerful, so I prefer to compile the kernel
 # Kernel components
 The Linux kernel consists of the following components:
  
-- Kernel image (`<boot-partition>/zImage` or `<boot-partition>/uImage`, depending on your u-boot configuration)
-- Device tree binary (`<boot-partition>/<board>.dtb`)
+- Kernel image (`<boot-partition>/zImage` or `<boot-partition>/uImage`, depending on your u-boot capabilites and configuration)
+- Device tree binary, a low level device description, specific to your device (`<boot-partition>/<board>.dtb`)
 - Kernel modules (`/lib/modules/<kernel-version>/*`)
 - Device firmware (`/lib/firmware/*`)
 - C header files (`/usr/include/linux/*`)
 
-Theses components are build out of the kernel sources with the help of the `make` utility. Usually the kernel image and the device tree binary (a low level device description, specific to your board) are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the root file system.
+Theses components are build out of the kernel sources with the help of the `make` utility. Usually the kernel image and the device tree binary are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the root file system.
 
 # Prepare your build environment
 
-Beside of `git`, several other utilities are needed to compile the Linux kernel,
-e.g. for Ubuntu you need to install
+Beside of `make`, several other utilities are needed to compile the Linux kernel,
+e.g. for Ubuntu you need to install the following packages
 
 ```bash
-sudo apt-get -y install git curl make gcc bc lzop u-boot-tools libncurses5-dev 
+sudo apt-get -y install bc curl gcc git libncurses5-dev lzop make u-boot-tools
 ```
  
 ## make gcc-5 your default compiler
@@ -43,6 +43,8 @@ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 50
 ```
 
+The command `update-alternatives` helps you to define the default command to be executed if different versions of the same command are installed at the same time. 
+
 You can check the gcc version with
 ```bash
 gcc --version
@@ -50,7 +52,7 @@ gcc --version
 
 ## Become familiar with u-boot
 
-Compiling a custom kernel always comes with the risk that your new kernel won't boot for whatever reason. Some knowledge about the ARM boot loader `u-boot` helps you to boot a well known kernel image and to get your ARM device up again. I recommend to define an u-boot macro which will load and boot a test kernel instead of overwriting the existing kernel. You can find more information about u-boot [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22).
+Compiling a custom kernel always comes with the risk that your new kernel won't boot for whatever reason. Some knowledge about the ARM boot loader `u-boot` helps you to boot a well known kernel image and to get your ARM device up again. I recommend to define an u-boot macro which will load and boot a test kernel before overwriting the existing default kernel. You can find more information about u-boot [here](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22).
 
 # Download kernel sources
 
@@ -62,8 +64,8 @@ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz | unxz |
 
 You can get the most recent releases there, but only a few ARM devices are able to boot a mainline kernel out of the box, and even if they have successfully started Linux, it is very likely that some devices still lack of support, e.g. graphics acceleration. 
 
-To get a kernel with extensive support for your ARM board, you need to fetch the kernel sources provided by the board vendor. In most cases these sources contain additional patches to a kernel with long term support. Today many vendors use [github](https://github.com/) to provide and manage their kernel sources, which makes it very easy to add back own contributions. 
-Usually the vendors organize the kernel sources for specific boards in designated github branches:
+To get a kernel with extensive support for your ARM board, you need to fetch the kernel sources provided by the board vendor. In most cases these sources contain additional patches for a kernel version with long term support. Today many vendors use [github](https://github.com/) to provide and manage their specific kernel sources, which makes it very easy to add back own contributions. 
+Usually the vendors organize the kernel sources for particular boards in designated github branches:
 
 |   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.3 |
 | -------:|----------:|-----------:|-----------:|----------:|----------:|
@@ -92,7 +94,7 @@ downloads the kernel source code for the ODROID C1 into the directory `./linux`.
 
 # Build your custom kernel
 
-It's time to start building your own kernel now. After downloading and extracting the kernel sources you start with creating the configuration file `.config`. This text file contains the relevant parameters for your kernel, one line per option.
+It's time to start building your own kernel now. After downloading and extracting the kernel sources you start with creating the configuration file called `.config`. This text file contains the relevant parameters for your kernel, one line per kernel option.
 
 ```bash
 cd linux
@@ -100,18 +102,18 @@ make <default_config>
 less .config
 ```
 
-You can find the default configuration available for your particular ARM board in the directory `./arch/arm/configs/`. These are for the boards mentioned above:
+You can find the default configuration available for your ARM device in the directory `./arch/arm/configs/`. These are for the boards mentioned above:
 
-|   Board     | default configuration |
-|------------:|----------------------:|
-|Utilite      |`cm_fx6_defconfig`|
-|CuBox-i      |`imx_v7_cbi_hb_defconfig`|
-|RaspberryPi 1|`bcmrpi_defconfig`|
-|RaspberryPi 2|`bcm2709_defconfig`|
-|ODROID C1(+) |`odroidc_defconfig`|
-|ODROID U3    |`odroidu_defconfig`|
-|ODROID XU3   |`odroidxu3_defconfig`|
-|ODROID XU4   |`odroidxu4_defconfig`|
+|   Device     | default configuration |
+|-------------:|----------------------:|
+|Utilite       |`cm_fx6_defconfig`|
+|CuBox-i       |`imx_v7_cbi_hb_defconfig`|
+|RaspberryPi 1 |`bcmrpi_defconfig`|
+|RaspberryPi 2 |`bcm2709_defconfig`|
+|ODROID C1(+)  |`odroidc_defconfig`|
+|ODROID U3     |`odroidu_defconfig`|
+|ODROID XU3    |`odroidxu3_defconfig`|
+|ODROID XU4    |`odroidxu4_defconfig`|
 
 Once the kernel configuration `.config` has been created you can modify it either  with a text editor of your choice or by starting
 
@@ -123,7 +125,7 @@ and changing the kernel configuration interactively.
 
 <picture>
 
-If enabled as a configuration option you can read the kernel configuration of a running kernel by: 
+If enabled as a configuration option you can read the current kernel configuration of a running kernel by: 
 
 ```bash
 cat /proc/config.gz | gunzip | less
@@ -137,7 +139,7 @@ make savedefconfig
 
 This command creates a file called `defconfig` out of `.config` which contains only the changes with respect to the global kernel configuration defaults and reduces the file size to 15%-20% of the original `.config`. 
 
-The next step is to build the kernel image (`uImage`or `zImage`), the device tree binary and the kernel modules. This is the most time consuming task and even with parallel execution (`make -j 4`) it takes about one hour the compile the C1 Linux on the C1 itself:
+The next step is to build the kernel image (`uImage` or `zImage`), the device tree binary and the kernel modules. This is the most time consuming task and even with parallel execution (`make -j 4`) it takes about one hour the compile the C1 Linux on the C1 itself (and 20 minutes on the XU4):
 
 ```bash
 make -j 4 zImage uImage dtbs modules
@@ -159,7 +161,7 @@ The kernel image and the device tree binary are installed in the boot partition 
 
 # Examples
 
-## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
+## [ODROID-C1(+)](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
 ```bash
 $ git clone --depth 1 --single-branch -b odroidc-3.10.y https://github.com/hardkernel/linux
 $ cd linux
@@ -222,7 +224,7 @@ $ sudo make headers_install
 # Building a test kernel on ODROID boards 
 
 - Copy to contents of `/media/boot` to a new directory on your boot partition e.g. `/media/boot/backup`.  
-- If your test kernel has the same version as your productive one, you should define a naming extension(e.g. `CONFIG_LOCALVERSION="-dev"`) in the kernel configuration in order to prevent the kernel modules to be overwritten.
+- If your test kernel has the same version as your productive one, you should define a naming extension(e.g. `CONFIG_LOCALVERSION="-dev"`) in the kernel configuration `.config` in order to prevent the current kernel modules to be overwritten.
 - Copy the kernel image and the device tree binary to `/media/boot/test` instead of `/media/boot`
 - If you don't have serial console access, you may choose to tweak the file `/media/boot/boot.ini`. You can modify the path for loading the kernel and the device tree binary, e.g. for the ODROID C1:
 
