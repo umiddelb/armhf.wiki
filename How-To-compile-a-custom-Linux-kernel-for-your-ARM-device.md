@@ -121,9 +121,9 @@ Once the kernel configuration `.config` has been created you can modify it eithe
 make menuconfig
 ```
 
-and changing the kernel configuration interactively.
-
 ![sreenshot of make menuconfig](https://github.com/umiddelb/armhf/blob/master/img/make-menuconfig.png)
+
+and changing the kernel configuration interactively.
 
 If enabled as a configuration option you can read the current kernel configuration of a running kernel by: 
 
