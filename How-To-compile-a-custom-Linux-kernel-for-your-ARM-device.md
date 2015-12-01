@@ -26,7 +26,7 @@ e.g. for Ubuntu you need to install the following packages
 sudo apt-get -y install bc curl gcc git libncurses5-dev lzop make u-boot-tools
 ```
  
-## make gcc-5 your default compiler
+## Make gcc-5 your default compiler
 
 Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distribution still uses gcc version 4.8 as default you should consider to update at least to version 4.9, e.g. for Ubuntu 14.04:
 
