@@ -123,7 +123,7 @@ make menuconfig
 
 and changing the kernel configuration interactively.
 
-<picture>
+![sreenshot of make menuconfig](https://github.com/umiddelb/armhf/blob/master/img/make-menuconfig.png)
 
 If enabled as a configuration option you can read the current kernel configuration of a running kernel by: 
 
