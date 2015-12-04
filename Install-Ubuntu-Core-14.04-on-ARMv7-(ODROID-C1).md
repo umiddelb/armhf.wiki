@@ -45,6 +45,8 @@ echo "nameserver 8.8.8.8" > /etc/resolv.conf
 dpkg-divert --local --rename --add /sbin/initctl
 ln -s /bin/true /sbin/initctl
 
+apt-get -q=2 -y install python-software-properties;
+add-apt-repository -y ppa:ubuntu-toolchain-r/test;
 apt-get update
 apt-get -y upgrade
 apt-get -y install gcc-5 g++-5
