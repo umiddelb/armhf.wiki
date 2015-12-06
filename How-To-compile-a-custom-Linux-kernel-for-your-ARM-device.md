@@ -13,7 +13,6 @@ The Linux kernel consists of the following components:
 - Device tree binary, a low level device description, specific to your device (`<boot-partition>/<board>.dtb`)
 - Kernel modules (`/lib/modules/<kernel-version>/*`)
 - Device firmware (`/lib/firmware/*`)
-- C header files (`/usr/include/linux/*`)
 
 Theses components are build out of the kernel sources with the help of the `make` utility. Usually the kernel image and the device tree binary are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the root file system.
 
@@ -150,10 +149,9 @@ When you're done with testing, you can install the new kernel as the system defa
 sudo cp ./auch/arm/boot/[u|z]Image ./auch/arm/boot/dts/*.dtb <boot-partition>
 sudo make modules_install
 sudo make firmware_install
-sudo make headers_install
 ```
 
-The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules (e.g. by `sudo make modules_install INSTALL_MOD_PATH=...`), the device firmware (`sudo make firmware_install INSTALL_FW_PATH=...`) and the C header files (`sudo make headers_install INSTALL_HDR_PATH=...`) on each of this partitions. You can get a list of all make targets and parameters by typing `make help`.    
+The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules and the device firmware are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules (e.g. by `sudo make modules_install INSTALL_MOD_PATH=...`) and the device firmware (`sudo make firmware_install INSTALL_FW_PATH=...`) on each of this partitions. You can get a list of all make targets and parameters by typing `make help`.    
 
 # Examples
 
@@ -166,7 +164,6 @@ $ make -j 4 uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
-$ sudo make headers_install
 ```
 
 ## [ODROID-C1 mainline (experimental!)](http://linux-meson.com/doku.php)
@@ -178,7 +175,6 @@ $ make -j 4 LOADADDR=0x00208000 uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
-$ sudo make headers_install
 ```
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
@@ -190,7 +186,6 @@ $ make -j 4 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
-$ sudo make headers_install
 ```
 
 ## [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
@@ -202,7 +197,6 @@ $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
-$ sudo make headers_install
 ```
 
 ## [ODROID-XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu4_building_kernel)
@@ -214,7 +208,6 @@ $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
-$ sudo make headers_install
 ```
  
 # Building a test kernel on ODROID boards 
