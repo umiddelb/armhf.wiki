@@ -39,18 +39,11 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
     $ git clone --depth 1 --single-branch -b 'utilite/devel' https://github.com/utilite-computer/linux-kernel 
     $ make cm_fx6_defconfig
-
-    $ make menuconfig
-
     $ make clean                                                          
-    $ make -j 4 zImage 
-    $ make -j 4 modules
+    $ make -j 4 zImage dtbs modules
+    $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb > /boot
     $ make modules_install
     $ make firmware_install
-    $ make headers_install
-    $ make imx6q-sbc-fx6m.dtb
-    $ cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /boot/zImage-cm-fx6
-    $ (cd /boot; mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta2-aufs -d zImage-cm-fx6 uImage-cm-fx6; rm -f zImage-cm-fx6)
 
 ## [CuBox-i Pro](http://www.solid-run.com/wiki/index.php?title=Building_the_kernel_and_u-boot_for_the_CuBox-i_and_the_HummingBoard)
 This kernel config has already enabled everything you need in order to run docker (with the exception of aufs) when `make imx_v7_cbi_hb_defconfig` has finished.  
@@ -59,12 +52,9 @@ This kernel config has already enabled everything you need in order to run docke
     $ cd linux-fslc 
     $ make imx_v7_cbi_hb_defconfig
     $ make clean
-    $ make -j 4 zImage
-    $ make -j 4 imx6q-cubox-i.dtb imx6dl-cubox-i.dtb imx6dl-hummingboard.dtb imx6q-hummingboard.dtb
-    $ make -j 4 modules
+    $ make -j 4 zImage dtbs modules
     $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /boot
     $ sudo make modules_install
-    $ sudo make headers_install
     $ sudo make firmware_install
 
 ## [ODROID-C1](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
@@ -75,11 +65,10 @@ _In the meantime, the default ODROID images and kernel packages contain docker e
     $ cd linux
     $ make odroidc_defconfig
     $ make clean
-    $ make -j 4 uImage modules
-    $ make dtbs
+    $ make -j 4 uImage dtbs modules
+    $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
     $ sudo make modules_install
-    $ sudo cp arch/arm/boot/uImage /media/boot
-    $ sudo cp arch/arm/boot/dts/meson8b_odroidc.dtb /media/boot
+    $ sudo make firmware_install
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
 The ODROID kernel sources for U3 have integrated support for Docker and aufs. There is no need to alter any of the kernel options via `make menuconfig`. 
