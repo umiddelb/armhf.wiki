@@ -35,7 +35,7 @@ Many vendors publish their (slightly) modified kernel sources for their ARM devi
 
 `make menuconfig` gives you a much more user-friendly interface then editing the `.config` with you preferred text editor.
 
-## [Utilite Pro](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel)
+## [Utilite Pro](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel_3.10)
 
     $ git clone --depth 1 --single-branch -b 'utilite/devel' https://github.com/utilite-computer/linux-kernel 
     $ make cm_fx6_defconfig
