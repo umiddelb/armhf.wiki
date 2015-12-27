@@ -14,7 +14,7 @@
 
 # Unpack Ubuntu Core
 
-    curl -sSL http://cdimage.ubuntu.com/ubuntu-core/releases/14.04.2/release/ubuntu-core-14.04-core-armhf.tar.gz | sudo tar --numeric-owner -xpzvf - -C rootfs/
+    curl -sSL http://cdimage.ubuntu.com/ubuntu-core/releases/14.04.3/release/ubuntu-core-14.04-core-armhf.tar.gz | sudo tar --numeric-owner -xpzvf - -C rootfs/
 
 # Prepare chroot environment
 
