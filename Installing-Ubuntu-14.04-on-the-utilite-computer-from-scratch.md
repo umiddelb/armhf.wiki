@@ -161,7 +161,7 @@ will compile and install the kernel and the kernel modules. If you want to insta
 
     INSTALL_MOD_PATH=/mnt/ make modules_install
 
-### 3.10.17 ([Link](http://www.utilite-computer.com/forum/viewtopic.php?f=67&t=1863))
+### 3.10.17 ([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel_3.10))
 This version is still under development, I've integrated docker support in my fork:
 ```
 git clone -b 'utilite/devel' --single-branch https://github.com/umiddelb/linux-kernel
@@ -171,45 +171,15 @@ make -j 4 zImage modules
 sudo make modules_install
 sudo make firmware_install
 sudo make headers_install
-make imx6q-sbc-fx6m.dtb
-cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /tmp/zImage-cm-fx6
-sudo mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta2-aufs -d /tmp/zImage-cm-fx6 /boot/uImage-cm-fx6
+make imx6q-sbc-fx6m.dtb imx6dl-sbc-fx6m.dtb
+# Please uncomment one the following lines below
+#  imx6q-sbc-fx6m.dtb: is used by the Utilite Pro
+#  imx6dl-sbc-fx6m.dtb: is used by the Utilite Standard 
+#cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /tmp/zImage-cm-fx6
+#cat arch/arm/boot/zImage arch/arm/boot/dts/imx6dl-sbc-fx6m.dtb > /tmp/zImage-cm-fx6
+sudo mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta4-aufs -d /tmp/zImage-cm-fx6 /boot/uImage-cm-fx6
 rm -f /tmp/zImage-cm-fx6
 ````
-
-### 3.16 ([Link](http://www.kernel.org))
-Building the latest standard Linux kernel from source requires some rework of some files for certain reasons. This kernel doesn’t support all of the utilite’s HW devices. At this time, SATA, USB, uSD, eth0(fec), eth1(igb) and serial is supported, WLAN still doesn’t work. I haven’t tried video and audio so far, but it’s very likely that these devices will not work. 
-
-### (Exhibit) Download a prebuilt archive with kernels included
-If you don't want to start at the very beginning, you may just download the archive (trusty.tar.bz2) file instead of building your own one ([Link](http://utilite.middelberg.de))
-This archive comes with the following settings:
-
-    login: utilite
-    passwd: 111111
-
-    eth0: dhcp
-    eth1: dhcp (but not actived by default)
-    mlan0: not actived by default (not working with the uImage-cm-fx6_3.16.1 kernel)
-
-    serial (ttymxc3): active
-
-You may choose between the kernels
-* uImage-cm-fx6_3.0.35-6.3
-* uImage-cm-fx6_3.10.17b2 with [aufs](http://aufs.sourceforge.net/) support (default) 
-* uImage-cm-fx6_3.16.1
-
-You can extract the archive like this:
-
-    sudo mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=1024 -b 4096 -L rootfs /dev/sdb1
-    sudo mount /dev/sdb1 /mnt
-    curl -L https://www.dropbox.com/s/o2f7smyu3kb263d/trusty.tar.bz2?dl=0 | sudo tar --numeric-owner -xpjf - -C /mnt
-
-Please do not forget to regenerate the ssh host keys after booting into the new environment:
-
-    sudo rm -fr /etc/ssh/ssh_host_*_key
-    sudo dpkg-reconfigure openssh-server
-
-The archive comes with [docker](https://www.docker.com/) support (version 1.4.0) included. You may find more interesting things about running docker ARMv7 devices [here](https://github.com/umiddelb/armhf/wiki/Installing,-running,-using-docker-on-armhf-(ARMv7)-devices).  
 
 ### (Exhibit) Download a minimal rootfs (userland only)
 The [Ubuntu Core](https://wiki.ubuntu.com/Core) project offers a minimal root fs for [download](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04/release/) if you feel more comfortable with an official download source. After extracting the archive into `./rootfs` you may continue [here] (https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#step-2--configure-the-new-userland-from-inside), skipping the `/debootstrap/debootstrap --second-stage` step. 
