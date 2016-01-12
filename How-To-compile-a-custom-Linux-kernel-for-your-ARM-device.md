@@ -209,7 +209,19 @@ $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
 ```
- 
+
+## ODROID-XU4 mainline
+```bash
+$ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz | tar -xJf -
+$ cd linux 
+$ curl -sSL https://github.com/ioft/linux/raw/v4.4/arch/arm/configs/odroidxu4_defconfig > arch/arm/configs/odroidxu4_defconfig 
+$ make odroidxu4_defconfig
+$ make -j 8 zImage dtbs modules
+$ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
+$ sudo make modules_install
+$ sudo make firmware_install
+```
+
 # Building a test kernel on ODROID boards 
 
 - Copy to contents of `/media/boot` to a new directory on your boot partition e.g. `/media/boot/backup`.  
