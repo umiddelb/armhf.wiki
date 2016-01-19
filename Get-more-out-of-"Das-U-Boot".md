@@ -311,6 +311,8 @@ Which then allows you to boot from USB by typing the following at the u-boot she
     run m_boot_usb
 
 at the u-boot shell. 
+# References
+* [Porting Linux on ARM] (http://free-electrons.com/pub/conferences/2015/captronic/captronic-porting-linux-on-arm.pdf)
 
 # To be continued ...
 * boot from network
