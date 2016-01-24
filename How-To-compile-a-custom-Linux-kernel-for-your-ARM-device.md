@@ -5,6 +5,8 @@ Beside of this you may want to include a specific feature set which is provided 
 Some use cases impose special requirements, e.g. you prefer to switch off loadable kernel modules support in security relevant environments and build a monolithic kernel instead. Or you have to cope with restricted resources and need to build a very tiny kernel image.
 
 Recent ARM devices have become quite powerful, so I prefer to compile the kernel on the target device directly instead of cross compiling (which adds some extra level of complexity).
+
+The people from the ODROID Magazine kindly published this article in their [2016-01 issue](http://magazine.odroid.com/201601).
  
 # Kernel components
 The Linux kernel consists of the following components:
