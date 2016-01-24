@@ -218,10 +218,18 @@ $ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz | tar 
 $ cd linux 
 $ curl -sSL https://github.com/ioft/linux/raw/v4.4/arch/arm/configs/odroidxu4_defconfig > arch/arm/configs/odroidxu4_defconfig 
 $ make odroidxu4_defconfig
+$ kver=`make kernelrelease`
 $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
+$ sudo cp .config /media/boot/config
+$ sudo cp .config /boot/config-${kver}
 $ sudo make modules_install
 $ sudo make firmware_install
+$ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ cd /boot
+$ sudo update-initramfs -c -k ${kver}
+$ sudo mkimage -A arm -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
+$ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
 # Building a test kernel on ODROID boards 
