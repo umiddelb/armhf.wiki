@@ -166,6 +166,13 @@ $ make -j 4 uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
+$ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ kver=`make kernelrelease`
+$ sudo cp .config /boot/config-${kver}
+$ cd /boot
+$ sudo update-initramfs -c -k ${kver}
+$ sudo mkimage -A arm -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
+$ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
 ## [ODROID-C1 mainline (experimental!)](http://linux-meson.com/doku.php)
@@ -188,6 +195,13 @@ $ make -j 4 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
+$ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ kver=`make kernelrelease`
+$ sudo cp .config /boot/config-${kver}
+$ cd /boot
+$ sudo update-initramfs -c -k ${kver}
+$ sudo mkimage -A arm -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
+$ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
 ## [ODROID-XU3](http://odroid.com/dokuwiki/doku.php?id=en:xu3_building_kernel)
@@ -199,6 +213,13 @@ $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
+$ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ kver=`make kernelrelease`
+$ sudo cp .config /boot/config-${kver}
+$ cd /boot
+$ sudo update-initramfs -c -k ${kver}
+$ sudo mkimage -A arm -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
+$ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
 ## [ODROID-XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu4_building_kernel)
@@ -210,6 +231,13 @@ $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
+$ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ kver=`make kernelrelease`
+$ sudo cp .config /boot/config-${kver}
+$ cd /boot
+$ sudo update-initramfs -c -k ${kver}
+$ sudo mkimage -A arm -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
+$ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
 ## ODROID-XU4 mainline
@@ -218,14 +246,14 @@ $ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz | tar 
 $ cd linux 
 $ curl -sSL https://github.com/ioft/linux/raw/v4.4/arch/arm/configs/odroidxu4_defconfig > arch/arm/configs/odroidxu4_defconfig 
 $ make odroidxu4_defconfig
-$ kver=`make kernelrelease`
 $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo cp .config /media/boot/config
-$ sudo cp .config /boot/config-${kver}
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ kver=`make kernelrelease`
+$ sudo cp .config /boot/config-${kver}
 $ cd /boot
 $ sudo update-initramfs -c -k ${kver}
 $ sudo mkimage -A arm -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
