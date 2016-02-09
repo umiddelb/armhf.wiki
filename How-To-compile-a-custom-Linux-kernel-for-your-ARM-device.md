@@ -12,7 +12,7 @@ The people from the ODROID Magazine kindly published this article in their [2016
 The Linux kernel consists of the following components:
  
 - Kernel image 
-  - 32 bit platform: `<boot-partition>/zImage` or `<boot-partition>/uImage`, depending on your u-boot's capabilites and configuration
+  - 32 bit platform: `<boot-partition>/zImage` or `<boot-partition>/uImage`, depending on your u-boot's capabilities and configuration
   - 64 bit platform: `<boot-partition>/Image.gz`
 - Device tree binary, a low level device description, specific to your device (`<boot-partition>/<board>.dtb`)
 - Kernel modules (`/lib/modules/<kernel-version>/*`)
@@ -162,7 +162,7 @@ sudo make headers_install INSTALL_HDR_PATH=/usr
 The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules (e.g. by `sudo make modules_install INSTALL_MOD_PATH=...`), the device firmware (`sudo make firmware_install INSTALL_FW_PATH=...`) and the C header files on each of this partitions. You can get a list of all make targets and parameters by typing `make help`.    
 
 # Update you initramfs/initrd image
-Some configurations require a ramdisk image (`<boot-partition>/uInitrd`) to be loaded during startup before entering the 'real' root filesystem. This ramdisk image contains some startup scripts and the kernel modules for a particular kernel. The command `update-initramfs` creates or updates this image. Please make sure that the kernel modules don't contain debug information (remove `CONFIG_DEBUG_INFO=y` from your kernel configuration), otherwise the ramdisk image size will grow significantly and might break space limitations imposed by the boot loader. 
+Some configurations require a ramdisk image (`<boot-partition>/uInitrd`) to be loaded during startup before entering the 'real' root file system. This ramdisk image contains some startup scripts and the kernel modules for a particular kernel. The command `update-initramfs` creates or updates this image. Please make sure that the kernel modules don't contain debug information (remove `CONFIG_DEBUG_INFO=y` from your kernel configuration), otherwise the ramdisk image size will grow significantly and might break space limitations imposed by the boot loader. 
 
 Instead of building the kernel modules again you can remove the debug information by executing:
 
