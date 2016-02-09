@@ -11,10 +11,13 @@ The people from the ODROID Magazine kindly published this article in their [2016
 # Kernel components
 The Linux kernel consists of the following components:
  
-- Kernel image (`<boot-partition>/zImage` or `<boot-partition>/uImage`, depending on your u-boot capabilites and configuration)
+- Kernel image 
+  - 32 bit platform: `<boot-partition>/zImage` or `<boot-partition>/uImage`, depending on your u-boot's capabilites and configuration
+  - 64 bit platform: `<boot-partition>/Image.gz`
 - Device tree binary, a low level device description, specific to your device (`<boot-partition>/<board>.dtb`)
 - Kernel modules (`/lib/modules/<kernel-version>/*`)
 - Device firmware (`/lib/firmware/*`)
+- Kernel C header files (`/usr/include/linux`)
 
 Theses components are build out of the kernel sources with the help of the `make` utility. Usually the kernel image and the device tree binary are loaded from a small vfat boot partition (mounted as `/boot` or `/media/boot`), whereas the rest resides in the root file system.
 
@@ -64,15 +67,16 @@ You can get the most recent releases there, but only a few ARM devices are able 
 To get a kernel with extensive support for your ARM board, you need to fetch the kernel sources provided by the board vendor. In most cases these sources contain additional patches for a kernel version with long term support. Today many vendors use [github](https://github.com/) to provide and manage their specific kernel sources, which makes it very easy to add back own contributions. 
 Usually the vendors organize the kernel sources for particular boards in designated github branches:
 
-|   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.3 |
+|   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.4 |
 | -------:|----------:|-----------:|-----------:|----------:|----------:|
 | Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|-|
-| CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.6.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
-| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.3.y](https://github.com/raspberrypi/linux)|
+| CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.6.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|
+| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.4.y](https://github.com/raspberrypi/linux)|
 |ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|[(mainline)](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
+|ODROID C2|-|-|[odroidc2-3.14.y](https://github.com/hardkernel/linux)|-|-|
 |ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
 |ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
-|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[(mainline)](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
+|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|
 
 
 The `git clone` command creates a local copy of the origin repository by  
@@ -101,16 +105,17 @@ less .config
 
 You can find the default configuration available for your ARM device in the directory `./arch/arm/configs/`. These are for the boards mentioned above:
 
-|   Device     | default configuration |
-|-------------:|----------------------:|
-|Utilite       |`cm_fx6_defconfig`|
+|   Device     | default configuration   |
+|-------------:|------------------------:|
+|Utilite       |`cm_fx6_defconfig`       |
 |CuBox-i       |`imx_v7_cbi_hb_defconfig`|
-|RaspberryPi 1 |`bcmrpi_defconfig`|
-|RaspberryPi 2 |`bcm2709_defconfig`|
-|ODROID C1(+)  |`odroidc_defconfig`|
-|ODROID U3     |`odroidu_defconfig`|
-|ODROID XU3    |`odroidxu3_defconfig`|
-|ODROID XU4    |`odroidxu4_defconfig`|
+|RaspberryPi 1 |`bcmrpi_defconfig`       |
+|RaspberryPi 2 |`bcm2709_defconfig`      |
+|ODROID C1(+)  |`odroidc_defconfig`      |
+|ODROID C2     |`odroidc2_defconfig`     |
+|ODROID U3     |`odroidu_defconfig`      |
+|ODROID XU3    |`odroidxu3_defconfig`    |
+|ODROID XU4    |`odroidxu4_defconfig`    |
 
 Once the kernel configuration `.config` has been created you can modify it either  with a text editor of your choice or by starting
 
@@ -139,11 +144,11 @@ This command creates a file called `defconfig` out of `.config` which contains o
 The next step is to build the kernel image (`uImage` or `zImage`), the device tree binary and the kernel modules. This is the most time consuming task and even with parallel execution (`make -j 4`) it takes about one hour the compile the C1 Linux on the C1 itself (and 20 minutes on the XU4):
 
 ```bash
-make -j 4 zImage uImage dtbs modules
+make -j 4 [u|z]Image dtbs modules
 ```
 
 # Install your custom kernel
-As mentioned above, you might want to test your new kernel before replacing your existing one. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. 
+As mentioned earlier, you might want to test your new kernel before replacing your existing one. This step requires some knowledge about u-boot and the particular u-boot configuration for your board. You need to define an u-boot macro which boots your custom kernel instead of the system default. 
 
 When you're done with testing, you can install the new kernel as the system default.    
 
@@ -151,9 +156,22 @@ When you're done with testing, you can install the new kernel as the system defa
 sudo cp ./auch/arm/boot/[u|z]Image ./auch/arm/boot/dts/*.dtb <boot-partition>
 sudo make modules_install
 sudo make firmware_install
+sudo make headers_install INSTALL_HDR_PATH=/usr
 ```
 
-The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules and the device firmware are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules (e.g. by `sudo make modules_install INSTALL_MOD_PATH=...`) and the device firmware (`sudo make firmware_install INSTALL_FW_PATH=...`) on each of this partitions. You can get a list of all make targets and parameters by typing `make help`.    
+The kernel image and the device tree binary are installed in the boot partition whereas the kernel modules, the device firmware and the C header files are copied to the root file system. If you are running different Linux installations on different partitions of your eMMC or SD storage device with the same kernel image you need to install the kernel modules (e.g. by `sudo make modules_install INSTALL_MOD_PATH=...`), the device firmware (`sudo make firmware_install INSTALL_FW_PATH=...`) and the C header files on each of this partitions. You can get a list of all make targets and parameters by typing `make help`.    
+
+# Update you initramfs/initrd image
+Some configurations require a ramdisk image (`<boot-partition>/uInitrd`) to be loaded during startup before entering the 'real' root filesystem. This ramdisk image contains some startup scripts and the kernel modules for a particular kernel. The command `update-initramfs` creates or updates this image. Please make sure that the kernel modules don't contain debug information (remove `CONFIG_DEBUG_INFO=y` from your kernel configuration), otherwise the ramdisk image size will grow significantly and might break space limitations imposed by the boot loader. 
+
+Instead of building the kernel modules again you can remove the debug information by executing:
+
+```
+cd /lib/modules/<kernel version>
+sudo find . -type f -name '*.ko' | sudo xargs -n 1 objcopy --strip-unneeded       
+```
+
+The image created by `update-initramfs` has to be translated into an u-boot loadable image via `mkimage` and to be copied to the boot partition, see the examples section for further details. 
 
 # Examples
 
@@ -184,6 +202,24 @@ $ make -j 4 LOADADDR=0x00208000 uImage dtbs modules
 $ sudo cp arch/arm/boot/uImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
+```
+
+## [ODROID-C2](http://odroid.com/dokuwiki/doku.php?id=en:c2_ubuntu_release_note_v1.0)
+```bash
+$ git clone --depth 1 --single-branch -b odroidc2-3.14.y https://github.com/hardkernel/linux
+$ cd linux
+$ make odroidc2_defconfig
+$ make -j 4 Image dtbs modules
+$ sudo cp arch/arm/boot/Image arch/arm/boot/dts/meson64_odroidc2.dtb /media/boot
+$ sudo make modules_install
+$ sudo make firmware_install
+$ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ kver=`make kernelrelease`
+$ sudo cp .config /boot/config-${kver}
+$ cd /boot
+$ sudo update-initramfs -c -k ${kver}
+$ sudo mkimage -A arm64 -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
+$ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
@@ -242,9 +278,9 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 
 ## ODROID-XU4 mainline
 ```bash
-$ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz | tar -xJf -
+$ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.1.tar.xz | tar -xJf -
 $ cd linux 
-$ curl -sSL https://github.com/ioft/linux/raw/v4.4/arch/arm/configs/odroidxu4_defconfig > arch/arm/configs/odroidxu4_defconfig 
+$ curl -sSL https://raw.githubusercontent.com/ioft/linux/v4.4-dev/arch/arm/configs/odroidxu4_defconfig > arch/arm/configs/odroidxu4_defconfig 
 $ make odroidxu4_defconfig
 $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
