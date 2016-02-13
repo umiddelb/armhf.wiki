@@ -316,6 +316,6 @@ at the u-boot shell.
 
 # To be continued ...
 * boot from network
-* refactor existing macros
+* [refactor existing macros](https://github.com/umiddelb/u-571)
 * make the boot process platform aware in order to support multiple boards with one image 
 * Boot a different OS (e.g. Android, FreeBSD)
