@@ -107,12 +107,12 @@ Many ARM boards use a uSD/eMMC module to store the different u-boot components (
 
 The u-boot components are stored on reserved areas of the uSD/eMMC, before the first partition starts (all numbers denote the start and the end sector):
 
-| Area               | ODROID-[C1(+)](http://odroid.com/dokuwiki/doku.php?id=en:c1_partition_table) | ODROID-[C2](http://odroid.com/dokuwiki/doku.php?id=en:c2_partition_table) | ODROID-[U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_partition_table)/[XU3/XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu3_partition_table) | [CuBox-i](http://wiki.solid-run.com/doku.php?id=products:imx6:software:development:u-boot) |
-|:---                    |         ---:|         ---:|         ---:|         ---:|
-| SPL (BL1/BL2)          |    0 -    6 |    0 -   96 |    1 -   62 |    1 -   83 | 
-| U-boot executable      |   64 - 1023 |   97 -  1431|   63 -  718 |   84 -  767 |
-| **U-boot environment** | **1024 - 1087** | **1440 - 1503** | **1231 - 1262** |  **768 -  783** |
-| 1st partition          | 3072 -  ... | 3072 -  ... | 3072 -  ... | 2048 -  ... |
+| Area               | ODROID-[C1(+)](http://odroid.com/dokuwiki/doku.php?id=en:c1_partition_table) | ODROID-[C2](http://odroid.com/dokuwiki/doku.php?id=en:c2_partition_table) | ODROID-[U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_partition_table)/[XU3/XU4](http://odroid.com/dokuwiki/doku.php?id=en:xu3_partition_table) | [CuBox-i](http://wiki.solid-run.com/doku.php?id=products:imx6:software:development:u-boot) | [PINE64(+)](https://www.pine64.com/product)
+|:---                    |         ---:|         ---:|         ---:|         ---:|           ---:|
+| SPL (BL1/BL2)          |    0 -    6 |    0 -   96 |    1 -   62 |    1 -   83 | 16 - 79       |
+| U-boot executable      |   64 - 1023 |   97 -  1431|   63 -  718 |   84 -  767 | 38192 - 40959 |
+| **U-boot environment** | **1024 - 1087** | **1440 - 1503** | **1231 - 1262** |  **file based** |
+| 1st partition          | 3072 -  ... | 3072 -  ... | 3072 -  ... | 2048 -  ... | 40960 - ...   |
 
 As you can see, there is no common canonical layout for the u-boot components across different boards. If you want to modify the partitioning with tools like `fdisk(8)`, you may keep in mind that `fdisk` always tries to create new partitions starting form sector 2048 by default.
 
