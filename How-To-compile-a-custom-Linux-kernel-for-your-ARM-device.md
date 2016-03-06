@@ -312,6 +312,7 @@ $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install INSTALL_HDR_PATH=/usr
 ```
+The recent U-Boot implementation on the PINE64 only boots Android flavoured kernel images in 64 bit mode. Therefore you need add an Android wrapper around the kernel image with the help of `mkbootimg`.  
 
 # Building a test kernel on ODROID boards 
 
