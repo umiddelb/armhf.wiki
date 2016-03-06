@@ -107,16 +107,17 @@ less .config
 You can find the default configuration available for your ARM device in the directory `./arch/arm/configs/`. These are for the boards mentioned above:
 
 |   Device     | default configuration   |
-|-------------:|------------------------:|
-|Utilite       |`cm_fx6_defconfig`       |
-|CuBox-i       |`imx_v7_cbi_hb_defconfig`|
-|RaspberryPi 1 |`bcmrpi_defconfig`       |
-|RaspberryPi 2 |`bcm2709_defconfig`      |
-|ODROID C1(+)  |`odroidc_defconfig`      |
-|ODROID C2     |`odroidc2_defconfig`     |
-|ODROID U3     |`odroidu_defconfig`      |
-|ODROID XU3    |`odroidxu3_defconfig`    |
-|ODROID XU4    |`odroidxu4_defconfig`    |
+|-------------:|------------------------------:|
+|Utilite       |`cm_fx6_defconfig`             |
+|CuBox-i       |`imx_v7_cbi_hb_defconfig`      |
+|RaspberryPi 1 |`bcmrpi_defconfig`             |
+|RaspberryPi 2 |`bcm2709_defconfig`            |
+|ODROID C1(+)  |`odroidc_defconfig`            |
+|ODROID C2     |`odroidc2_defconfig`           |
+|ODROID U3     |`odroidu_defconfig`            |
+|ODROID XU3    |`odroidxu3_defconfig`          |
+|ODROID XU4    |`odroidxu4_defconfig`          |
+|PINE64        |`sun50iw1p1smp_linux_defconfig`|
 
 Once the kernel configuration `.config` has been created you can modify it either  with a text editor of your choice or by starting
 
@@ -299,18 +300,18 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 
 ## [PINE64](https://www.pine64.com/product) 
 ```
-git clone --depth 1 --single-branch -b pine64-hacks-1.2 https://github.com/longsleep/linux-pine64
-curl -sSL https://github.com/longsleep/build-pine64-image/raw/master/blobs/pine64.dts > linux-pine64/arch/arm64/boot/dts/sun50i-a64-pine64-plus.dts
-curl -sSL https://android.googlesource.com/platform/system/core/+archive/master/mkbootimg.tar.gz | tar -xzvf - mkbootimg
-cd linux-pine64
-make sun50iw1p1smp_linux_defconfig
-make clean
-make -j 4 Image sun50i-a64-pine64-plus.dtb modules
+$ git clone --depth 1 --single-branch -b pine64-hacks-1.2 https://github.com/longsleep/linux-pine64
+$ curl -sSL https://github.com/longsleep/build-pine64-image/raw/master/blobs/pine64.dts > linux-pine64/arch/arm64/boot/dts/sun50i-a64-pine64-plus.dts
+$ curl -sSL https://android.googlesource.com/platform/system/core/+archive/master/mkbootimg.tar.gz | tar -xzvf - mkbootimg
+$ cd linux-pine64
+$ make sun50iw1p1smp_linux_defconfig
+$ make clean
+$ make -j 4 Image sun50i-a64-pine64-plus.dtb modules
 ../mkbootimg --kernel arch/arm64/boot/Image --base 0x40000000 --kernel_offset 0x01080000 --board Pine64 --pagesize 2048 -o arch/arm64/boot/kernel.img
-sudo cp arch/arm64/boot/dts/sun50i-a64-pine64-plus.dtb arch/arm64/boot/kernel.img /boot
-sudo make modules_install
-sudo make firmware_install
-sudo make headers_install INSTALL_HDR_PATH=/usr
+$ sudo cp arch/arm64/boot/dts/sun50i-a64-pine64-plus.dtb arch/arm64/boot/kernel.img /boot
+$ sudo make modules_install
+$ sudo make firmware_install
+$ sudo make headers_install INSTALL_HDR_PATH=/usr
 ```
 
 # Building a test kernel on ODROID boards 
