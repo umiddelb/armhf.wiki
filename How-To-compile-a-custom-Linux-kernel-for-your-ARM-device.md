@@ -13,7 +13,7 @@ The Linux kernel consists of the following components:
  
 - Kernel image 
   - 32 bit platform: `<boot-partition>/zImage` or `<boot-partition>/uImage`, depending on your u-boot's capabilities and configuration
-  - 64 bit platform: `<boot-partition>/Image.gz` or `<boot-partition>/Image`
+  - 64 bit platform: `<boot-partition>/Image`
 - Device tree binary, a low level device description, specific to your device (`<boot-partition>/<board>.dtb`)
 - Kernel modules (`/lib/modules/<kernel-version>/*`)
 - Device firmware (`/lib/firmware/*`)
