@@ -309,6 +309,12 @@ $ sudo cp arch/arm64/boot/dts/sun50i-a64-pine64-plus.dtb arch/arm64/boot/Image /
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ kver=`make kernelrelease`
+$ sudo cp .config /boot/config-${kver}
+$ cd /boot
+$ sudo update-initramfs -c -k ${kver}
+$ sudo mv initrd.img-${kver} initrd.img
+$ sudo mv config-${kver} /boot/pine64
 ```
 
 # Building a test kernel on ODROID boards 
