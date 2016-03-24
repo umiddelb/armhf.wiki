@@ -143,7 +143,7 @@ make savedefconfig
 
 This command creates a file called `defconfig` out of `.config` which contains only the changes with respect to the global kernel configuration defaults and reduces the file size to 15%-20% of the original `.config`. 
 
-The next step is to build the kernel image (`uImage` or `zImage`), the device tree binary and the kernel modules. This is the most time consuming task and even with parallel execution (`make -j 4`) it takes about one hour the compile the C1 Linux on the C1 itself (and 20 minutes on the XU4):
+The next step is to build the kernel image (`Image`, `uImage` or `zImage`), the device tree binary and the kernel modules. This is the most time consuming task and even with parallel execution (`make -j 4`) it takes about one hour the compile the C1 Linux on the C1 itself (and 20 minutes on the XU4):
 
 ```bash
 make -j 4 [u|z]Image dtbs modules
