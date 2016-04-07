@@ -212,7 +212,7 @@ $ git clone --depth 1 --single-branch -b odroidc2-3.14.y https://github.com/hard
 $ cd linux
 $ make odroidc2_defconfig
 $ make -j 4 Image dtbs modules
-$ sudo cp arch/arm/boot/Image arch/arm/boot/dts/meson64_odroidc2.dtb /media/boot
+$ sudo cp arch/arm64/boot/Image arch/arm64/boot/dts/meson64_odroidc2.dtb /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install INSTALL_HDR_PATH=/usr
