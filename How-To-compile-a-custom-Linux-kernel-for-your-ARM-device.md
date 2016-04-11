@@ -235,6 +235,7 @@ $ git clone --depth 1 --single-branch -b odroid-3.8.y https://github.com/hardker
 $ cd linux 
 $ make odroidu_defconfig
 $ make -j 4 zImage modules
+$ sudo cp arch/arm/boot/zImage /media/boot
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install INSTALL_HDR_PATH=/usr
