@@ -229,8 +229,7 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 $ git clone --depth 1 --single-branch -b odroid-3.8.y https://github.com/hardkernel/linux
 $ cd linux 
 $ make odroidu_defconfig
-$ make -j 4 zImage dtbs modules
-$ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
+$ make -j 4 zImage modules
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install INSTALL_HDR_PATH=/usr
