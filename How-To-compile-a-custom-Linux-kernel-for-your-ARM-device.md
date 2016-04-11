@@ -74,6 +74,7 @@ Usually the vendors organize the kernel sources for particular boards in designa
 | RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.4.y](https://github.com/raspberrypi/linux)|
 |ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|[(mainline)](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
 |ODROID C2|-|-|[odroidc2-3.14.y](https://github.com/hardkernel/linux)|-|-|
+|ODROID X2|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|[odroid-4.4.y]https://github.com/tobiasjakobi/linux-odroid-public/odroid-4.4.y)|
 |ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
 |ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
 |ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|
@@ -114,6 +115,7 @@ You can find the default configuration available for your ARM device in the dire
 |RaspberryPi 2 |`bcm2709_defconfig`            |
 |ODROID C1(+)  |`odroidc_defconfig`            |
 |ODROID C2     |`odroidc2_defconfig`           |
+|ODROID X2     |`exynos_defconfig`             |
 |ODROID U3     |`odroidu_defconfig`            |
 |ODROID XU3    |`odroidxu3_defconfig`          |
 |ODROID XU4    |`odroidxu4_defconfig`          |
@@ -223,6 +225,9 @@ $ sudo update-initramfs -c -k ${kver}
 $ sudo mkimage -A arm64 -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
 $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
+
+## [ODROID-X2](http://linux-exynos.org/wiki/Hardkernel_ODROID-X2)
+See **kernel setup and build** in the Wiki for build instructions of both kernel and u-boot.
 
 ## [ODROID-U3](http://odroid.com/dokuwiki/doku.php?id=en:u3_building_kernel)
 ```bash
