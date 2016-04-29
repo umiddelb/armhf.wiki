@@ -215,7 +215,9 @@ The u-boot environment stored on disk contains a CRC checksum. If offset/length 
 
 To create an environment that can be modified with `u-boot-tools` halt the boot process during the early u-boot phase (you'll need to do this via an attached serial connection). At the u-boot prompt type 'saveenv'. u-boot will reply with a message of confirmation. Then `reset` to boot. When you next try `sudo fw_printenv` you should get a listing without the warning.
 
-## Important. Do not attempt to modify the u-boot environment if you are getting the CRC error. In all likelihood you will render your device unbootable.
+### Important. 
+
+Do not attempt to modify the u-boot environment if you are getting the CRC error. In all likelihood you will render your device unbootable.
 
 # Typical use cases for the ODROID C1
 
