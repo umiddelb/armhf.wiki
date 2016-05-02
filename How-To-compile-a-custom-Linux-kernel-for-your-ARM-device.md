@@ -285,9 +285,8 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 
 ## ODROID-XU4 mainline
 ```bash
-$ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.1.tar.xz | tar -xJf -
-$ cd linux 
-$ curl -sSL https://raw.githubusercontent.com/ioft/linux/v4.4-dev/arch/arm/configs/odroidxu4_defconfig > arch/arm/configs/odroidxu4_defconfig 
+$ git clone --depth 1 --single-branch -b v4.6 https://github.com/ioft/linux/
+$ cd linux  
 $ make odroidxu4_defconfig
 $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
