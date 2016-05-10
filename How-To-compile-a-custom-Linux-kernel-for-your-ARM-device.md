@@ -285,7 +285,7 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 
 ## ODROID-XU4 mainline
 ```bash
-$ git clone --depth 1 --single-branch -b v4.6 https://github.com/ioft/linux/
+$ git clone --depth 1 --single-branch -b master https://github.com/ioft/linux/
 $ cd linux  
 $ make odroidxu4_defconfig
 $ make -j 8 zImage dtbs modules
