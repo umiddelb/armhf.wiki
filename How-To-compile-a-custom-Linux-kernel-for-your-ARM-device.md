@@ -74,7 +74,7 @@ Usually the vendors organize the kernel sources for particular boards in designa
 | RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.4.y](https://github.com/raspberrypi/linux)|
 |ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|[(mainline)](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
 |ODROID C2|-|-|[odroidc2-3.14.y](https://github.com/hardkernel/linux)|-|-|
-|ODROID X2|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|[odroid-4.4.y](https://github.com/tobiasjakobi/linux-odroid-public/tree/odroid-4.4.y)|
+|ODROID X2|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|[odroid-4.6.y](https://github.com/tobiasjakobi/linux-odroid-public/tree/odroid-4.6.y)|
 |ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
 |ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
 |ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|
