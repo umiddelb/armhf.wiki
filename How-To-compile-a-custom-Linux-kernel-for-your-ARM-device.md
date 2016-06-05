@@ -321,7 +321,7 @@ $ sudo mv initrd.img-${kver} initrd.img
 $ sudo mv config-${kver} /boot/pine64
 ```
 
-## [PINE64 4.7 mainline kernel ](https://www.pine64.com/product) 
+## [PINE64 mainline kernel ](https://www.pine64.com/product) 
 ```
 $ git clone --depth 1 --single-branch -b a64-v5 https://github.com/apritzel/linux
 $ cd linux
