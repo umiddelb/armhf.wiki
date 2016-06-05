@@ -302,7 +302,7 @@ $ sudo mkimage -A arm -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d
 $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
-## [PINE64](https://www.pine64.com/product) 
+## [PINE64 3.10 BSP kernel ](https://www.pine64.com/product) 
 ```
 $ git clone --depth 1 --single-branch -b pine64-hacks-1.2 https://github.com/longsleep/linux-pine64
 $ curl -sSL https://github.com/longsleep/build-pine64-image/raw/master/blobs/pine64.dts > linux-pine64/arch/arm64/boot/dts/sun50i-a64-pine64-plus.dts
@@ -310,6 +310,24 @@ $ cd linux-pine64
 $ make sun50iw1p1smp_linux_defconfig
 $ make -j 4 Image sun50i-a64-pine64-plus.dtb modules
 $ sudo cp arch/arm64/boot/dts/sun50i-a64-pine64-plus.dtb arch/arm64/boot/Image /boot/pine64
+$ sudo make modules_install
+$ sudo make firmware_install
+$ sudo make headers_install INSTALL_HDR_PATH=/usr
+$ kver=`make kernelrelease`
+$ sudo cp .config /boot/config-${kver}
+$ cd /boot
+$ sudo update-initramfs -c -k ${kver}
+$ sudo mv initrd.img-${kver} initrd.img
+$ sudo mv config-${kver} /boot/pine64
+```
+
+## [PINE64 4.7 mainline kernel ](https://www.pine64.com/product) 
+```
+$ git clone --depth 1 --single-branch -b a64-v5 https://github.com/apritzel/linux
+$ cd linux
+$ make defconfig
+$ make -j 4 Image modules dtbs
+$ sudo cp arch/arm64/boot/dts/*.dtb arch/arm64/boot/Image /boot/pine64
 $ sudo make modules_install
 $ sudo make firmware_install
 $ sudo make headers_install INSTALL_HDR_PATH=/usr
