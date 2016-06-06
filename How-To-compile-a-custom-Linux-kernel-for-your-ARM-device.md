@@ -67,18 +67,18 @@ You can get the most recent releases there, but only a few ARM devices are able 
 To get a kernel with extensive support for your ARM board, you need to fetch the kernel sources provided by the board vendor. In most cases these sources contain additional patches for a kernel version with long term support. Today many vendors use [github](https://github.com/) to provide and manage their specific kernel sources, which makes it very easy to add back own contributions. 
 Usually the vendors organize the kernel sources for particular boards in designated github branches:
 
-|   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.4 |
-| -------:|----------:|-----------:|-----------:|----------:|----------:|
-| Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|-|
-| CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.6.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|
-| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.4.y](https://github.com/raspberrypi/linux)|
-|ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|[(mainline)](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|
-|ODROID C2|-|-|[odroidc2-3.14.y](https://github.com/hardkernel/linux)|-|-|
-|ODROID X2|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|[odroid-4.6.y](https://github.com/tobiasjakobi/linux-odroid-public/tree/odroid-4.6.y)|
-|ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
-|ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
-|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|
-|PINE64|-|[pine64-hacks-1.2](https://github.com/longsleep/linux-pine64)|-|-|-| 
+|   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.4 | Linux 4.6 |
+| -------:|----------:|-----------:|-----------:|----------:|----------:|----------:|
+| Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|-|-|
+| CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.6.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|-|
+| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.4.y](https://github.com/raspberrypi/linux)|-|
+|ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|[(mainline)](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|-|
+|ODROID C2|-|-|[odroidc2-3.14.y](https://github.com/hardkernel/linux)|-|-|-|
+|ODROID X2|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|[odroid-4.4.y](https://github.com/tobiasjakobi/linux-odroid-public/tree/odroid-4.4.y)||[odroid-4.6.y](https://github.com/tobiasjakobi/linux-odroid-public/tree/odroid-4.6.y)|
+|ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|-|
+|ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|-|
+|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|-|
+|PINE64|-|[pine64-hacks-1.2](https://github.com/longsleep/linux-pine64)|-|-|-|-|
 
 
 The `git clone` command creates a local copy of the origin repository by  
