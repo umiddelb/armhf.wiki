@@ -100,6 +100,19 @@ Server:
  Built:        Thu Aug 13 07:53:24 UTC 2015
  OS/Arch:      linux/arm
 
+Note that if you get the following output:
+
+Client:
+ Version:      1.10.3
+ API version:  1.22
+ Go version:   go1.4.3
+ Git commit:   20f81dd
+ Built:        Thu Mar 10 22:23:48 2016
+ OS/Arch:      linux/arm
+Cannot connect to the Docker daemon. Is the docker daemon running on this host?
+
+You may have to restart your Raspberry Pi (sudo reboot).
+
 $ docker run -i -t resin/rpi-raspbian
 Unable to find image 'resin/rpi-raspbian:latest' locally
 latest: Pulling from resin/rpi-raspbian
