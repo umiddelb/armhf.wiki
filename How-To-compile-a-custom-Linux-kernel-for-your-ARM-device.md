@@ -59,7 +59,7 @@ Compiling a custom kernel always comes with the risk that your new kernel won't 
 The site [www.kernel.org](http://www.kernel.org) offers the mainline Linux kernel sources for download, e.g.:
 
 ```bash
-curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz | unxz | tar -xvf -
+curl -sSL https://www.kernel.org/pub/linux/kernel/v4.x/linux-4.7.5.tar.xz | unxz | tar -xvf -
 ```
 
 You can get the most recent releases there, but only a few ARM devices are able to boot a mainline kernel out of the box, and even if they have successfully started Linux, it is very likely that some devices still lack of support, e.g. graphics acceleration. 
@@ -67,18 +67,18 @@ You can get the most recent releases there, but only a few ARM devices are able 
 To get a kernel with extensive support for your ARM board, you need to fetch the kernel sources provided by the board vendor. In most cases these sources contain additional patches for a kernel version with long term support. Today many vendors use [github](https://github.com/) to provide and manage their specific kernel sources, which makes it very easy to add back own contributions. 
 Usually the vendors organize the kernel sources for particular boards in designated github branches:
 
-|   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.4 | Linux 4.6 |
+|   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.8 |
 | -------:|----------:|-----------:|-----------:|----------:|----------:|----------:|
-| Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|-|-|
-| CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.6.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|-|
-| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.4.y](https://github.com/raspberrypi/linux)|-|
-|ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|[(mainline)](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.3.tar.xz)|-|
-|ODROID C2|-|-|[odroidc2-3.14.y](https://github.com/hardkernel/linux)|-|-|-|
-|ODROID X2|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|[odroid-4.4.y](https://github.com/tobiasjakobi/linux-odroid-public/tree/odroid-4.4.y)|[odroid-4.6.y](https://github.com/tobiasjakobi/linux-odroid-public/tree/odroid-4.6.y)|
-|ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|-|
-|ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|-|
-|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz)|-|
-|PINE64|-|[pine64-hacks-1.2](https://github.com/longsleep/linux-pine64)|-|-|-|-|
+| Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.tar.xz)|
+| CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.8.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.tar.xz)|
+| RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.8.y](https://github.com/raspberrypi/linux)|
+|ODROID C1(+)|-|[odroidc-3.10.y](https://github.com/hardkernel/linux)|-|-|[(mainline)](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.tar.xz)|
+|ODROID C2|-|-|[odroidc2-3.14.y](https://github.com/hardkernel/linux)|-|[(mainline)](https://github.com/xdarklight/linux/tree/meson-gxbb-integration-4.8-20160923)
+|ODROID X2|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|[odroid-4.8.y](https://github.com/tobiasjakobi/linux-odroid-public/tree/odroid-4.8.y)
+|ODROID U3|[odroid-3.8.y](https://github.com/hardkernel/linux)|-|-|-|-|
+|ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
+|ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.tar.xz)|
+|PINE64|-|[pine64-hacks-1.2](https://github.com/longsleep/linux-pine64)|-|-|[(mainline)](https://github.com/apritzel/linux/tree/a64-v5)|
 
 
 The `git clone` command creates a local copy of the origin repository by  
@@ -157,7 +157,7 @@ As mentioned earlier, you might want to test your new kernel before replacing yo
 When you're done with testing, you can install the new kernel as the system default.    
 
 ```bash
-sudo cp ./auch/arm/boot/[u|z]Image ./auch/arm/boot/dts/*.dtb <boot-partition>
+sudo cp ./auch/arm/boot/*(u)*(z)Image ./auch/arm/boot/dts/*.dtb <boot-partition>
 sudo make modules_install
 sudo make firmware_install
 sudo make headers_install INSTALL_HDR_PATH=/usr
@@ -199,7 +199,7 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 
 ## [ODROID-C1 mainline (experimental!)](http://linux-meson.com/doku.php)
 ```bash
-$ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/testing/linux-4.4-rc2.tar.xz | unxz | tar -xvf -
+$ curl -sSL https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.tar.xz | unxz | tar -xvf -
 $ cd linux
 $ make multi_v7_defconfig
 $ make -j 4 LOADADDR=0x00208000 uImage dtbs modules
