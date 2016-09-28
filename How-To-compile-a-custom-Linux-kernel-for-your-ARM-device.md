@@ -177,6 +177,9 @@ sudo find . -type f -name '*.ko' | sudo xargs -n 1 objcopy --strip-unneeded
 
 The image created by `update-initramfs` has to be translated into an u-boot loadable image via `mkimage` and to be copied to the boot partition, see the examples section for further details. 
 
+# How-To contribute
+GitHub makes it very easy to manage you own fork of the kernel sources and to suggest changes to the upstream repository. This [guide here](https://guides.github.com/activities/forking/) is a good starting point for inexperienced GitHub Users.   
+ 
 # Examples
 
 ## [ODROID-C1(+)](http://odroid.com/dokuwiki/doku.php?id=en:c1_ubuntu_release_note_v1.2)
