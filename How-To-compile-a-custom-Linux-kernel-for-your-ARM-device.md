@@ -326,7 +326,7 @@ $ sudo mv config-${kver} /boot/pine64
 
 ## [PINE64 mainline kernel ](https://www.pine64.com/product) 
 ```
-$ git clone --depth 1 --single-branch -b a64-v5 https://github.com/apritzel/linux
+$ git clone --depth 1 --single-branch -b a64-v6-wip https://github.com/apritzel/linux
 $ cd linux
 $ make defconfig
 $ make -j 4 Image modules dtbs
