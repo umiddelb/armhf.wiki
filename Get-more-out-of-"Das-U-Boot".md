@@ -7,13 +7,13 @@ The people from the ODROID Magazine kindly published this artice in their [2015-
 
 U-boot is a boot loader similar to [lilo](http://lilo.alioth.debian.org/) or [grub](https://www.gnu.org/software/grub/), but is specifically designed for embedded devices. U-boot is maintained by [denx](http://www.denx.de/wiki/U-Boot/WebHome) and published under the GNU General Public License version 2 (GPL-2.0+). Compared to grub, u-boot doesn’t offer a high level of selfconfiguration or end-user friendliness, but it does offer a much smaller footprint. 
 
-The most convenient way to interact with u-boot is via serial console. Many ARM devices offer serial access via USB, which makes it easy to manage console access. Just connect the serial console via USB to another Linux box,  and you have remote serial access to your ARM device.To do so, login to your Linux box via ssh and open the serial connection via minicom(1):
+The most convenient way to interact with u-boot is via serial console. Many ARM devices offer serial access via USB, which makes it easy to manage console access. Just connect the serial console via USB to another Linux box,  and you have remote serial access to your ARM device. To do so, log in to your Linux box via ssh and open the serial connection via minicom(1):
 
     sudo minicom -b 115200 -D /dev/ttyUSB0
 
 Press `^A z` to open the interactive help/configuration screen, press `^A x` to exit your minicom session. 
 
-`minicom` isn't the only terminal emulator for serial access, screen(1) and picocom (8) are popular alternatives:
+`minicom` isn't the only terminal emulator for serial access, screen(1) and picocom(8) are popular alternatives:
 
     sudo picocom -b 115200 /dev/ttyUSB0
 
@@ -29,7 +29,7 @@ The first stage of the boot process is the Secondary Program Loader (SPL).  This
 The secondary program loader (SPL) and the u-boot binary reside in a special on-board flash memory region or on the first sectors of the uSD/eMMC card.  ODROID devices use microSD or eMMC modules for storing the SPL and u-boot binary. The individual disk regions are detailed in the disk layout and [partitioning section](https://github.com/umiddelb/armhf/wiki/Get-more-out-of-%22Das-U-Boot%22#disk-layout-and-partitioning) below.
 
 ## Stage 2 (u-boot)
-At the second stage of the boot process, the u-boot main program is executed.  U-boot first looks for a custom environment stored at a reserved space on the microSD or eMMC module, or falls back to the compile time default environment if needed.  At this time, you can interrupt the automatic boot process by pressing a key on your serial console, which starts an interactive u-boot shell.  The u-boot variable called `bootdelay` specifies the number of seconds to wait for a keypress before continuing automatic boot.
+At the second stage of the boot process, the u-boot main program is executed.  U-boot first looks for a custom environment stored at a reserved space on the microSD or eMMC module, or falls back to the compile-time default environment if needed.  At this time, you can interrupt the automatic boot process by pressing a key on your serial console, which starts an interactive u-boot shell.  The u-boot variable called `bootdelay` specifies the number of seconds to wait for a keypress before continuing automatic boot.
 
 ```
 CPU : AMLogic S805
@@ -75,7 +75,7 @@ exit abortboot: 1
 odroidc#
 ```
 
-The automatic boot process executes a special u-boot macro, called bootcmd, which loads and executes the following procedures:
+The automatic boot process executes a special u-boot macro called `bootcmd`, which loads and executes the following procedures:
 
 1. (opt.) a custom u-boot environment: `uEnv.txt`
 - (opt.) a precompiled u-boot macro: `boot.scr`
@@ -92,11 +92,11 @@ $ cat /proc/cmdline
 root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200n8 console=tty0 no_console_suspend vdaccfg=0xa000 logo=osd1,loaded,0x7900000,720p,full dmfc=3 cvbsmode=576cvbs hdmimode=1080p m_bpp=32 vout=hdmi disablehpd=true
 ```
 
-The kernel initializes the hardware, mount the root filesystem (according to the `root=...` kernel parameter) and passes the control flow to `/sbin/init`. 
+The kernel initializes the hardware, mounts the root filesystem (according to the `root=...` kernel parameter) and passes the control flow to `/sbin/init`. 
 
 ## The shortcut
-Hardkernel makes uses a special u-boot command, called `cfgload` which bypasses the ordinary boot process and provides a simplified u-boot configuration facility in a single file called `boot.ini`.
-Configuration changes can be done easily by editing the file `boot.ini`, rather than modifying the u-boot environment), but this extension doesn’t provide any access to the interactive u-boot shell. 
+Hardkernel makes use of a special u-boot command called `cfgload`, which bypasses the ordinary boot process and provides a simplified u-boot configuration facility in a single file called `boot.ini`.
+Configuration changes can be done easily by editing the `boot.ini` file, rather than modifying the u-boot environment, but this extension doesn’t provide any access to the interactive u-boot shell. 
 
 You can boot one configuration at a time only by default. If a particular configuration change causes the system to hang during boot, you will need to remove the uSD or eMMC module from your device and revert this change by editing `boot.ini` on your notebook or PC.
 
