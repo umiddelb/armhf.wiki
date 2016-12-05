@@ -157,7 +157,7 @@ As mentioned earlier, you might want to test your new kernel before replacing yo
 When you're done with testing, you can install the new kernel as the system default.    
 
 ```bash
-sudo cp ./auch/arm/boot/*(u)*(z)Image ./auch/arm/boot/dts/*.dtb <boot-partition>
+sudo cp ./arch/arm/boot/*(u)*(z)Image ./arch/arm/boot/dts/*.dtb <boot-partition>
 sudo make modules_install
 sudo make firmware_install
 sudo make headers_install INSTALL_HDR_PATH=/usr
