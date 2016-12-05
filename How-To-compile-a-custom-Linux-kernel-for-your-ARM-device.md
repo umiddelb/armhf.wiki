@@ -345,7 +345,7 @@ $ sudo mv config-${kver} /boot/pine64
 # Building a test kernel on ODROID boards 
 
 - Copy to contents of `/media/boot` to a new directory on your boot partition e.g. `/media/boot/backup`.  
-- If your test kernel has the same version as your productive one, you should define a naming extension(e.g. `CONFIG_LOCALVERSION="-dev"`) in the kernel configuration `.config` in order to prevent the current kernel modules to be overwritten.
+- If your test kernel has the same version as your productive one, you should define a naming extension (e.g. `CONFIG_LOCALVERSION="-dev"`) in the kernel configuration `.config` in order to prevent the current kernel modules to be overwritten.
 - Copy the kernel image and the device tree binary to `/media/boot/test` instead of `/media/boot`
 - If you don't have serial console access, you may choose to tweak the file `/media/boot/boot.ini`. You can modify the path for loading the kernel and the device tree binary, e.g. for the ODROID C1:
 
