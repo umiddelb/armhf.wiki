@@ -303,6 +303,22 @@ Server:
  OS/Arch:      linux/arm
 ```
 
+# Docker 1.11 runC and containerd
+
+Docker 1.11 introduced OCI technologies runC and containerd (see the [Blog Post](https://blog.docker.com/2016/04/docker-engine-1-11-runc/). As the upgrade requires additional daemon services to start, it is necessary to replace the service start/stop script in addition to the docker binary. You can build 1.11.2 as follows
+
+    $ git clone -b 'v1.11.2' --depth 1 --single-branch https://github.com/docker/docker.git
+    $ cd docker
+    $ curl -L https://github.com/umiddelb/armhf/raw/master/Dockerfile.armv7 > Dockerfile
+    $ sudo make build
+    $ sudo make binary
+    $ sudo service docker stop
+    $ sudo cp bundles/1.11.2/binary/docker-1.11.2 /usr/bin
+    $ (cd /usr/bin; sudo mv docker _docker; sudo ln -sf docker-1.11.2 docker) 
+    $ (cd bundles/1.11.2/binary; sudo cp docker-containerd docker-containerd-shim docker-runc /usr/bin) 
+    $ sudo cp contrib/init/upstart/docker.conf /etc/init 
+    $ sudo service docker start
+
 # Installing Docker on Fedora 22 (armhfp)
 
 The Fedora developers issued a Docker rpm package for armhfp recently, thanks to @vpavlin:
