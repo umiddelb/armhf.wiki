@@ -305,7 +305,7 @@ Server:
 
 # Docker 1.11 runC and containerd
 
-Docker 1.11 introduced OCI technologies runC and containerd (see the [Blog Post](https://blog.docker.com/2016/04/docker-engine-1-11-runc/). As the upgrade requires additional daemon services to start, it is necessary to replace the service start/stop script in addition to the docker binary. You can build 1.11.2 as follows
+Docker 1.11 introduced OCI technologies runC and containerd (see the [Blog Post](https://blog.docker.com/2016/04/docker-engine-1-11-runc/) ). As the upgrade requires additional daemon services to start, it is necessary to replace the service start/stop script in addition to the docker binary. You can build 1.11.2 as follows
 
     $ git clone -b 'v1.11.2' --depth 1 --single-branch https://github.com/docker/docker.git
     $ cd docker
