@@ -114,7 +114,7 @@ The u-boot components are stored on reserved areas of the uSD/eMMC, before the f
 | **U-boot environment** | **1024 - 1087** | **1440 - 1503** | **1231 - 1262** | **768 - 783** | **file based** |
 | 1st partition          | 3072 -  ... | 3072 -  ... | 3072 -  ... | 2048 -  ... | 40960 - ...   |
 
-As you can see, there is no common canonical layout for the u-boot components across different boards. If you want to modify the partitioning with tools like `fdisk(8)`, you may keep in mind that `fdisk` always tries to create new partitions starting form sector 2048 by default.
+As you can see, there is no common canonical layout for the u-boot components across different boards. If you want to modify the partitioning with tools like `fdisk(8)`, you may keep in mind that `fdisk` always tries to create new partitions starting from sector 2048 by default.
 
 U-boot tries to load the kernel image and additional files from the first partition of the designated boot device. Earlier u-boot versions supported only the vfat file system, which resulted in this typical partition layout:
 
@@ -138,10 +138,10 @@ and
 For further information please refer to the very extensive [official documentation](http://www.denx.de/wiki/view/DULG/UBootCommandLineInterface). 
 
 ## u-boot environment
-The u-boot environment stores a set of variables in the form `<variable>=<value>`. If a saved environment is available u-boots initializes the working environment with these values or falls back to the build-in default environment. Variables are referenced by `${variable}`.
+The u-boot environment stores a set of variables in the form `<variable>=<value>`. If a saved environment is available u-boot initializes the working environment with these values or falls back to the built-in default environment. Variables are referenced by `${variable}`.
 
     printenv
-prints out the whole set of variables, where as
+prints out the whole set of variables, whereas
  
     printenv variable
 prints the value of a single variable
@@ -153,7 +153,7 @@ sets a certain variable with the designated value
 deletes a variable from the environment
 
     env -a
-resets the u-boot environment with the build-in defaults
+resets the u-boot environment with the built-in defaults
 
     saveenv
 stores the current environment on the uSD or eMMC module. 
@@ -173,10 +173,10 @@ The most prominent macro is `bootcmd` which is run by default. Macros return a v
 
 ## Typical boot sequence
 
-The macro `bootcmd` implements the boot sequence, executed  in non-interactive mode. Prior to executing `bootcmd`, u-boot initializes the u-boot environment containing the configuration variables and macros. The typical steps inside `bootcmd` are:
+The macro `bootcmd` implements the boot sequence, executed in non-interactive mode. Prior to executing `bootcmd`, u-boot initializes the u-boot environment containing the configuration variables and macros. The typical steps inside `bootcmd` are:
 
 ### Load a custom environment from the boot partition
-`bootcmd` looks for a text file called `uEnv.txt` on the boot partition, load it and merge its contents with the existing u-boot environment by overriding values of existing variables. This step is optional.
+`bootcmd` looks for a text file called `uEnv.txt` on the boot partition, loads it and merges its contents with the existing u-boot environment by overriding values of existing variables. This step is optional.
 
 ### Load a custom environment from the boot partition
 `bootcmd` will then look for a file called `boot.scr` on the boot partition, load the file and execute its contents without returning back to `bootcmd`. `boot.scr` contains compiled u-boot commands in a binary format. This step is optional.
@@ -185,7 +185,7 @@ The macro `bootcmd` implements the boot sequence, executed  in non-interactive m
 `bootcmd` looks for the kernel image. The u-boot variable `kernel` contains the actual filename, usually `zImage`. You can boot an alternate kernel image by changing the variable `kernel`.
 
 ### Load the device tree binary from the boot partition
-The Linux kernel an ARM needs a low level device description (device tree) in binary format, either appended to the kernel image or as a separate file. Many platforms prefer loading the device tree binary as a separate file, which offers more flexibility, allowing distribution of a single installation image for different platforms, or tweaking of the device tree for different use cases. Some vendors let `bootcmd` decide on the actual device tree binary to load, depending on the board discovery performed by u-boot.
+The Linux kernel on ARM needs a low level device description (device tree) in binary format, either appended to the kernel image or as a separate file. Many platforms prefer loading the device tree binary as a separate file, which offers more flexibility, allowing distribution of a single installation image for different platforms, or tweaking of the device tree for different use cases. Some vendors let `bootcmd` decide on the actual device tree binary to load, depending on the board discovery performed by u-boot.
 
 ### Load the initial ramdisk archive from the boot partition
 The bootcmd macro will finally try to load the initial ramdisk archive from a file called `uInitrd`.  This archive is created and updated by using the update-initramfs utility, which is usually done when a new kernel image has been installed. This step is optional.
