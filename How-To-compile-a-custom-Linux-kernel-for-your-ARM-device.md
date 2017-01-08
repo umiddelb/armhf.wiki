@@ -229,6 +229,38 @@ $ sudo mkimage -A arm64 -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} 
 $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
+## [ODROID-C2 mainline (experimental!)](http://linux-meson.com/doku.php)
+```bash
+git clone --depth 1 --single-branch -b master https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+img="Image"
+arch="arm64"
+dtbs="dtbs"
+make defconfig
+make clean
+make -j 4 ${img} modules ${dtbs}
+kver=`make kernelrelease`
+dest="/boot/kernel.d/linux-${kver}"
+sudo rm -rf ${dest}
+sudo mkdir -p ${dest}
+sudo rm -rf /boot/kernel.d/test
+sudo ln -s ${dest} /boot/kernel.d/test
+sudo cp System.map arch/${arch}/boot/${img} arch/${arch}/boot/dts/amlogic/*.dtb ${dest}
+sudo mkimage -A ${arch} -O linux -T kernel -C none -a 0x1080000 -e 0x1080000 -n ${kver} -d arch/${arch}/boot/${img} ${dest}/uImage
+sudo cp .config ${dest}/config-${kver}
+sudo make modules_install
+sudo make firmware_install
+sudo make headers_install INSTALL_HDR_PATH=/usr
+cd /boot
+sudo rm -f config-${kver}
+sudo rm -f initrd.img-${kver}
+sudo ln -s ${dest}/config-${kver} .
+sudo update-initramfs -c -k ${kver}
+sudo mkimage -A ${arch} -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd-${kver}.img -d initrd.img-${kver} uInitrd-${kver}
+sudo mv initrd.img-${kver} ${dest}
+sudo mv uInitrd-${kver} ${dest}/uInitrd
+sudo rm config-${kver}
+```
+
 ## [ODROID-X2](http://linux-exynos.org/wiki/Hardkernel_ODROID-X2)
 See **kernel setup and build** in the Wiki for build instructions of both kernel and u-boot.
 
