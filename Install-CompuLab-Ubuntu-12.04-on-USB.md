@@ -5,7 +5,7 @@ sudo apt install kpartx
 sudo kpartx -g -a -v cl-installer_utilite-2_kernel-6.3_2014-12-17.img
 sudo mount /dev/mapper/loop1p2 /mnt
 sudo mount /dev/mapper/loop1p1 /mnt/boot/
-sudo fdisk /dev/sdb
+/bin/echo -e "o\nn\np\n1\n2048\n\nw\n" | sudo fdisk /dev/sdb
 sudo mkfs.ext4 -O ^has_journal -b 4096 -L precise /dev/sdb1
 sudo mount /dev/sdb1 /media/usb/
 cd /mnt
