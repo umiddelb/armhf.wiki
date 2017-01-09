@@ -17,3 +17,15 @@ cd /media/usb/boot
 sudo mkdir -p conf.d/default
 cd conf.d/default/
 sudo ln -s ../.. kernel
+
+echo 'bootscr=
+fdt=
+ramdisk=
+kernel=uImage-cm-fx6
+k_rootfs=root=/dev/sdb1 rootwait rw
+k_console=console=tty0 console=ttymxc3,115200
+k_governor=governor=conservative
+k_video=mxcfb0:dev=hdmi,1920x1080M-24@50,if=RGB24
+m_set_bootargs=setenv bootargs "${k_console} ${k_rootfs} ${k_governor} ${k_video} net.ifnames=0 apparmor=1 security=apparmor";
+run_pre_boot=0' | sudo dd of=uEnv.txt 
+
