@@ -17,7 +17,6 @@ cd /media/usb/boot
 sudo mkdir -p conf.d/default
 cd conf.d/default/
 sudo ln -s ../.. kernel
-
 echo 'bootscr=
 fdt=
 ramdisk=
