@@ -1,6 +1,7 @@
 ```bash
 wget http://compulab.co.il/utilite-computer/download/utilite/installer/cl-installer_utilite-2_kernel-6.3_2014-12-17.img.xz
 unxz cl-installer_utilite-2_kernel-6.3_2014-12-17.img.xz
+sudo apt install kpartx
 sudo kpartx -g -a -v cl-installer_utilite-2_kernel-6.3_2014-12-17.img
 sudo mount /dev/mapper/loop1p2 /mnt
 sudo mount /dev/mapper/loop1p1 /mnt/boot/
