@@ -50,9 +50,8 @@ You will find the docker install package in ./dist/docker-hypriot_1.8.1-1_armhf.
 The Hypriot team offers the [installation package for download](http://blog.hypriot.com/downloads/) now, you don't need to create the installation package by yourself. 
 
 ```
-$ curl -sSL http://downloads.hypriot.com/docker-hypriot_1.10.3-1_armhf.deb >/tmp/docker-hypriot_1.10.3-1_armhf.deb
-$ sudo dpkg -i /tmp/docker-hypriot_1.10.3-1_armhf.deb
-$ rm -f /tmp/docker-hypriot_1.10.3-1_armhf.deb
+$ curl -s https://packagecloud.io/install/repositories/Hypriot/Schatzkiste/script.deb.sh | sudo bash
+$ sudo apt-get install docker-hypriot=1.10.3-1
 $ sudo sh -c 'usermod -aG docker $SUDO_USER'
 $ sudo systemctl enable docker.service
 ```
