@@ -231,11 +231,11 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 
 ## [ODROID-C2 mainline (experimental!)](http://linux-meson.com/doku.php)
 ```bash
-git clone --depth 1 --single-branch -b c2 https://github.com/ioft/linux
+git clone --depth 1 --single-branch -b master https://github.com/ioft/linux
 img="Image"
 arch="arm64"
 dtbs="dtbs"
-make odroidc2_defconfig
+make gx_defconfig
 make clean
 make -j 4 ${img} modules ${dtbs}
 kver=`make kernelrelease`
