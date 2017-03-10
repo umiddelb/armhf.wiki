@@ -320,9 +320,9 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 
 ## ODROID-XU4 mainline
 ```bash
-$ git clone --depth 1 --single-branch -b master https://github.com/ioft/linux/
+$ git clone --depth 1 --single-branch -b odroidxu4-4.9.y https://github.com/hardkernel/linux
 $ cd linux  
-$ make odroidxu4_defconfig
+$ make odroidxu3_defconfig
 $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo cp .config /media/boot/config
