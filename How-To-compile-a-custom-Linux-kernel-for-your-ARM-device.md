@@ -32,7 +32,7 @@ sudo apt-get -y install bc curl gcc git libncurses5-dev lzop make u-boot-tools
  
 ## Make gcc-5 your default compiler
 
-Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distribution still uses gcc version 4.8 as default you should consider to gcc version 5, e.g. for Ubuntu 14.04:
+Most Linux distributions are updating their default compiler to gcc version 5 as time of this writing. If your distribution still uses gcc version 4.8 as default you should consider updating to gcc version 5, e.g. for Ubuntu 14.04:
 
 ```bash
 apt-get -y install python-software-properties;
