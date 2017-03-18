@@ -67,8 +67,8 @@ You can get the most recent releases there, but only a few ARM devices are able 
 To get a kernel with extensive support for your ARM board, you need to fetch the kernel sources provided by the board vendor. In most cases these sources contain additional patches for a kernel version with long term support. Today many vendors use [github](https://github.com/) to provide and manage their specific kernel sources, which makes it very easy to add back own contributions. 
 Usually the vendors organize the kernel sources for particular boards in designated github branches:
 
-|   Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.8 |
-| -------:|----------:|-----------:|-----------:|----------:|----------:|----------:|
+| Board | Linux 3.8 | Linux 3.10 | Linux 3.14 | Linux 4.2 | Linux 4.8 |
+|   ---:|       ---:|        ---:|        ---:|       ---:|       ---:|
 | Utilite |-|[utilite/devel](https://github.com/utilite-computer/linux-kernel) | [3.14-1.0.x-mx6-sr](https://github.com/umiddelb/linux-fslc)|-|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.tar.xz)|
 | CuBox-i |-|[linux-linaro-lsk-3.10.42-mx6](https://github.com/SolidRun/linux-imx6-3.14)| [3.14-1.0.x-mx6-sr](https://github.com/SolidRun/linux-fslc.git)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.2.8.tar.xz)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.tar.xz)|
 | RaspberryPi 1/2|[rpi-3.8.y](https://github.com/raspberrypi/linux)|[rpi-3.10.y](https://github.com/raspberrypi/linux)|[rpi-3.14.y](https://github.com/raspberrypi/linux)|[rpi-4.2.y](https://github.com/raspberrypi/linux)|[rpi-4.8.y](https://github.com/raspberrypi/linux)|
