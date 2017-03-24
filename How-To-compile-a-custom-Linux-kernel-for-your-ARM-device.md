@@ -229,7 +229,7 @@ $ sudo mkimage -A arm64 -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} 
 $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 ```
 
-## [ODROID-C2 mainline (experimental!)](http://linux-meson.com/doku.php)
+## [ODROID-C2 / Khadas VIM mainline (experimental!)](http://linux-meson.com/doku.php)
 ```bash
 git clone --depth 1 --single-branch -b master https://github.com/ioft/linux
 img="Image"
