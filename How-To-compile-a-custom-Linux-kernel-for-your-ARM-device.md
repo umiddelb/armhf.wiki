@@ -172,7 +172,7 @@ Instead of building the kernel modules again you can remove the debug informatio
 
 ```
 cd /lib/modules/<kernel version>
-sudo find . -type f -name '*.ko' | sudo xargs -n 1 objcopy --strip-unneeded       
+sudo find . -type f -name '*.ko' | xargs -n 1 objcopy --strip-unneeded       
 ```
 
 The image created by `update-initramfs` has to be translated into an u-boot loadable image via `mkimage` and to be copied to the boot partition, see the examples section for further details. 
