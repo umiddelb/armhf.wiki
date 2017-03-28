@@ -247,6 +247,7 @@ sudo ln -s ${dest} /boot/kernel.d/test
 sudo cp System.map arch/${arch}/boot/${img} arch/${arch}/boot/dts/amlogic/*.dtb ${dest}
 sudo mkimage -A ${arch} -O linux -T kernel -C none -a 0x1080000 -e 0x1080000 -n ${kver} -d arch/${arch}/boot/${img} ${dest}/uImage
 sudo cp .config ${dest}/config-${kver}
+find . -type f -name '*.ko' | sudo xargs -n 1 objcopy --strip-unneeded
 sudo make modules_install
 sudo make firmware_install
 sudo make headers_install INSTALL_HDR_PATH=/usr
