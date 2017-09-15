@@ -200,6 +200,11 @@ you need to configure the storage device and address information in the file `/e
     # <device>   <offset> <length>
     /dev/mmcblk0 0x80000   0x8000
 
+for the ODROID-C2:
+
+    # <device>   <offset> <length>
+    /dev/mmcblk0 0xB4000   0x8000 
+
 and for the ODROID-XU3/XU4:
 
     # <device>   <offset> <length>
