@@ -27,7 +27,7 @@ Beside of `make`, several other utilities are needed to compile the Linux kernel
 e.g. for Ubuntu you need to install the following packages
 
 ```bash
-sudo apt-get -y install bc curl gcc git libncurses5-dev lzop make u-boot-tools
+sudo apt-get -y install bc curl gcc git libssl-dev libncurses5-dev lzop make u-boot-tools
 ```
  
 ## Make gcc-5 your default compiler
@@ -321,14 +321,13 @@ $ sudo cp uInitrd-${kver} /media/boot/uInitrd
 
 ## ODROID-XU4 mainline
 ```bash
-$ git clone --depth 1 --single-branch -b odroidxu4-4.9.y https://github.com/hardkernel/linux
+$ git clone --depth 1 --single-branch -b odroidxu4-4.14.y https://github.com/hardkernel/linux
 $ cd linux  
-$ make odroidxu3_defconfig
+$ make odroidxu4_defconfig
 $ make -j 8 zImage dtbs modules
 $ sudo cp arch/arm/boot/zImage arch/arm/boot/dts/*.dtb /media/boot
 $ sudo cp .config /media/boot/config
 $ sudo make modules_install
-$ sudo make firmware_install
 $ sudo make headers_install INSTALL_HDR_PATH=/usr
 $ kver=`make kernelrelease`
 $ sudo cp .config /boot/config-${kver}
