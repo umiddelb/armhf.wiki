@@ -249,7 +249,6 @@ sudo mkimage -A ${arch} -O linux -T kernel -C none -a 0x1080000 -e 0x1080000 -n 
 sudo cp .config ${dest}/config-${kver}
 find . -type f -name '*.ko' | sudo xargs -n 1 objcopy --strip-unneeded
 sudo make modules_install
-sudo make firmware_install
 sudo make headers_install INSTALL_HDR_PATH=/usr
 cd /boot
 sudo rm -f config-${kver}
