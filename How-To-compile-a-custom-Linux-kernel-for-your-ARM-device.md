@@ -79,6 +79,7 @@ Usually the vendors organize the kernel sources for particular boards in designa
 |ODROID XU3|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|-|-|
 |ODROID XU4|-|[odroidxu3-3.10.y](https://github.com/hardkernel/linux)|-|[odroidxu4-v4.2](https://github.com/tobetter/linux)|[mainline](https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.tar.xz)|
 |PINE64|-|[pine64-hacks-1.2](https://github.com/longsleep/linux-pine64)|-|-|[(mainline)](https://github.com/apritzel/linux/tree/a64-v5)|
+|ODROID N1|-|-|-|[odroidn1-v4.4](https://github.com/mad-ady/linux)|-|
 
 
 The `git clone` command creates a local copy of the origin repository by  
@@ -120,6 +121,7 @@ You can find the default configuration available for your ARM device in the dire
 |ODROID XU3    |`odroidxu3_defconfig`          |
 |ODROID XU4    |`odroidxu4_defconfig`          |
 |PINE64        |`sun50iw1p1smp_linux_defconfig`|
+|Odroid N1     |`odroidn1_defconfig`           |
 
 Once the kernel configuration `.config` has been created you can modify it either  with a text editor of your choice or by starting
 
@@ -372,6 +374,25 @@ $ sudo update-initramfs -c -k ${kver}
 $ sudo mv initrd.img-${kver} initrd.img
 $ sudo mv config-${kver} /boot/pine64
 ```
+## Odroid N1 4.4.114 kernel
+Compiles with gcc-7.3.0 on Ubuntu 18.04, contains some fixes compared to the stock Hardkernel release.
+```
+git clone --depth 1 --single-branch -b odroidn1-4.4.y https://github.com/mad-ady/linux
+cd linux
+make odroidn1_defconfig
+make -j 6 Image dtbs modules
+sudo cp arch/arm64/boot/Image arch/arm64/boot/dts/rockchip/rk3399-odroidn1-linux.dt* /media/boot/
+sudo make modules_install
+sudo make firmware_install
+sudo make headers_install INSTALL_HDR_PATH=/usr
+kver=`make kernelrelease`
+sudo cp .config /boot/config-${kver}
+cd /boot
+sudo update-initramfs -c -k ${kver}
+sudo mkimage -A arm64 -O linux -T ramdisk -a 0x0 -e 0x0 -n initrd.img-${kver} -d initrd.img-${kver} uInitrd-${kver}
+sudo cp uInitrd-${kver} /media/boot/uInitrd
+```
+
 
 # Building a test kernel on ODROID boards 
 
