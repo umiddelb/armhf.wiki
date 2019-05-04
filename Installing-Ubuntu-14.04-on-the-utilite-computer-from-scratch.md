@@ -163,11 +163,11 @@ will compile and install the kernel and the kernel modules. If you want to insta
 
     INSTALL_MOD_PATH=/mnt/ make modules_install
 
-### 3.10.17 ([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php?title=Utilite_Linux_Kernel_3.10))
+### 3.14.79
 This version is still under development, I've integrated docker support in my fork:
 ```
-git clone -b 'utilite/devel' --single-branch https://github.com/umiddelb/linux-kernel
-cd linux-kernel
+git clone -b 'utilite/devel' --single-branch https://github.com/umiddelb/linux-fslc linux
+cd linux
 make cm_fx6_defconfig
 make -j 4 zImage modules
 sudo make modules_install
@@ -179,7 +179,7 @@ make imx6q-sbc-fx6m.dtb imx6dl-sbc-fx6m.dtb
 #  imx6dl-sbc-fx6m.dtb: is used by the Utilite Standard 
 #cat arch/arm/boot/zImage arch/arm/boot/dts/imx6q-sbc-fx6m.dtb > /tmp/zImage-cm-fx6
 #cat arch/arm/boot/zImage arch/arm/boot/dts/imx6dl-sbc-fx6m.dtb > /tmp/zImage-cm-fx6
-sudo mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.10.17-cm-fx6-1-beta4-aufs -d /tmp/zImage-cm-fx6 /boot/uImage-cm-fx6
+sudo mkimage -A arm -O linux -T kernel -C none -a 0x10008000 -e 0x10008000 -n 3.14.79-cm-fx6 -d /tmp/zImage-cm-fx6 /boot/uImage-cm-fx6
 rm -f /tmp/zImage-cm-fx6
 ````
 
