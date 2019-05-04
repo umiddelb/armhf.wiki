@@ -139,7 +139,7 @@ Building the linux kernel from the source, differs from version to version and r
 
 `sudo update-alternatives --config gcc` will give you the choice which compiler version should be used when issuing `gcc`
 
-### 3.0.35-cm-fx6 ([Link](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel))
+### 3.0.35-cm-fx6 ([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php?title=Utilite_Linux_Kernel_3.0))
 The default kernel configuration will yield a running kernel, so this is a good starting point for further experiments. The following steps will help you to compile the kernel:
 
     git clone git://gitorious.org/utilite/utilite.git
@@ -163,7 +163,7 @@ will compile and install the kernel and the kernel modules. If you want to insta
 
     INSTALL_MOD_PATH=/mnt/ make modules_install
 
-### 3.10.17 ([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel_3.10))
+### 3.10.17 ([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php?title=Utilite_Linux_Kernel_3.10))
 This version is still under development, I've integrated docker support in my fork:
 ```
 git clone -b 'utilite/devel' --single-branch https://github.com/umiddelb/linux-kernel
