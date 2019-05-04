@@ -115,9 +115,9 @@ You may enter it again via chroot, as often as you need to (e.g. install the ker
 
 # Installing the Linux kernel image and kernel modules
 You may choose between different options:
-* Custom Linux kernel provided by utilite and freescale (3.0.35-cm-fx6) ([Link](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Installation_and_Update)), either as package ([Link](http://utilite-computer.com/download/utilite/kernel/linux-image-imx6_3.0.35-cm-fx6-6.1_all.deb)), or as custom build from the source ([Link](http://www.utilite-computer.com/wiki/index.php/Utilite_Linux_Kernel))
+* Custom Linux kernel provided by utilite and freescale (3.0.35-cm-fx6) ([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php?title=Utilite_Linux_Installation_and_Update)), either as package ([Link](http://www.compulab.co.il/utilite-computer/download/utilite/kernel/linux-image-imx6_3.0.35-cm-fx6-6.1_all.deb)), or as custom build from the source ([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php?title=Utilite_Linux_Kernel_3.0))
 * Development custom Linux Kernel provided by utilite (3.10.17) either as package or as custom build from the source 
-([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php/Utilite_Linux_Kernel_3.10))
+([Link](http://www.compulab.co.il/utilite-computer/wiki/index.php?title=Utilite_Linux_Kernel_3.10))
 * Development custom Linux Kernel provided by freescale/SolidRun (3.14.y) as custom build from the source ([Link](https://github.com/SolidRun/linux-fslc))
 
   
