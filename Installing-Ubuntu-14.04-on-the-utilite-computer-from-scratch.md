@@ -5,7 +5,7 @@ This How-To describes a way to built and install Ubuntu 14.04 from scratch on th
 
 ## Get a serial connection to the utilite computer
 The utilite has two serial connectors, one at the front (`/dev/ttymxc3`) and one at the rear side (`/dev/ttymxc1`).  The one at the front (`/dev/ttymxc3`) is the default console for the firmware (U-Boot), kernel messages und the Linux environment.  I strongly recommend having a serial connection in place; otherwise you cannot interact with the firmware or see what happed when something went wrong. You need a null modem cable (and a serial to USB converter if you computers doesn't have a serial connector).  I’m using `minicom` (Linux) and `putty` (Windows) as terminal emulators when I connect to a serial console. You may read these links als well
-* [Serial console connection with putty](http://www.utilite-computer.com/wiki/index.php/Utilite:_Android:_Serial_console_connection)
+* [Serial console connection with putty](http://www.compulab.co.il/utilite-computer/wiki/index.php?title=Utilite:_Android:_Serial_console_connection)
 * [How-to use the serial connection](http://www.utilite-computer.com/forum/viewtopic.php?p=6766&sid=13f54968083de0f1fef9dbb0cfc78b8d#p6766)
 
 ## Have an ARMv7 build environment
