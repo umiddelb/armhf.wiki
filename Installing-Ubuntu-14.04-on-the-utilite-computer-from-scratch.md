@@ -184,7 +184,7 @@ rm -f /tmp/zImage-cm-fx6
 ````
 
 ### (Exhibit) Download a minimal rootfs (userland only)
-The [Ubuntu Core](https://wiki.ubuntu.com/Core) project offers a minimal root fs for [download](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04/release/) if you feel more comfortable with an official download source. After extracting the archive into `./rootfs` you may continue [here] (https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#step-2--configure-the-new-userland-from-inside), skipping the `/debootstrap/debootstrap --second-stage` step. 
+The [Ubuntu Base](https://wiki.ubuntu.com/Base) project offers a minimal root fs for [download](http://cdimage.ubuntu.com/ubuntu-base/releases/14.04/release/) if you feel more comfortable with an official download source. After extracting the archive into `./rootfs` you may continue [here] (https://github.com/umiddelb/armhf/wiki/Installing-Ubuntu-14.04-on-the-utilite-computer-from-scatch#step-2--configure-the-new-userland-from-inside), skipping the `/debootstrap/debootstrap --second-stage` step. 
 
 # Preparing your boot media
 ## Create a tar.bz2 archive from your Ubuntu installation 
